@@ -43,10 +43,12 @@ SECRET_KEY = get_env(
 
 DEBUG = get_bool_env("DEBUG", "True")
 
-ALLOWED_HOSTS = get_env(
-    "ALLOWED_HOSTS",
-    "sellfast.pythonanywhere.com,localhost,127.0.0.1"
-).split(",")
+ALLOWED_HOSTS = [
+    "negofficial.com",
+    "www.negofficial.com",
+    "admin.negofficial.com",
+    "staff.negofficial.com",
+    "69.164.253.5", ]
 
 CSRF_TRUSTED_ORIGINS = get_env(
     "CSRF_TRUSTED_ORIGINS",
@@ -95,6 +97,10 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     # Security
     "django.middleware.security.SecurityMiddleware",
+  
+"accounts.subdomain_middleware.SubdomainRedirectMiddleware",
+
+   "django.middleware.common.CommonMiddleware",
 
     # Sessions
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -119,6 +125,7 @@ MIDDLEWARE = [
 
     # Mobile/Desktop Detection
     "django_user_agents.middleware.UserAgentMiddleware",
+   
 ]
 
 
