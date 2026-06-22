@@ -1,0 +1,385 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Customer Notifications
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.customer-page{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.page-header{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.page-title{
+    font-size:30px;
+    font-weight:800;
+    color:#111;
+}
+
+.page-subtitle{
+    margin-top:8px;
+    color:#666;
+    font-size:15px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.stat-label{
+    font-size:13px;
+    color:#777;
+    margin-bottom:8px;
+}
+
+.stat-value{
+    font-size:28px;
+    font-weight:800;
+    color:#111;
+}
+
+.notifications-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.card-header{
+    padding:24px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.card-title{
+    font-size:22px;
+    font-weight:800;
+}
+
+.notifications-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.notifications-table th{
+    text-align:left;
+    background:#fafafa;
+    padding:18px;
+    font-size:13px;
+    color:#666;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.notifications-table td{
+    padding:20px 18px;
+    border-top:1px solid #f1f1f1;
+    vertical-align:top;
+}
+
+.notifications-table tr:hover{
+    background:#fafafa;
+}
+
+.notification-title{
+    font-weight:700;
+    color:#111;
+    margin-bottom:4px;
+}
+
+.notification-message{
+    color:#666;
+    font-size:14px;
+    line-height:1.6;
+    max-width:600px;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:7px 14px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.badge-order{
+    background:#fff3e8;
+    color:#f77c1f;
+}
+
+.badge-wallet{
+    background:#eef7ff;
+    color:#1677ff;
+}
+
+.badge-security{
+    background:#ffeaea;
+    color:#dc2626;
+}
+
+.badge-system{
+    background:#f4f4f4;
+    color:#555;
+}
+
+.badge-seller{
+    background:#eefdf3;
+    color:#16a34a;
+}
+
+.status-read{
+    color:#16a34a;
+    font-weight:700;
+}
+
+.status-unread{
+    color:#f77c1f;
+    font-weight:700;
+}
+
+.empty-state{
+    padding:80px 30px;
+    text-align:center;
+}
+
+.empty-state h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.empty-state p{
+    color:#777;
+}
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px;
+    border-radius:10px;
+    background:#f77c1f;
+    color:#fff;
+    font-weight:700;
+    text-decoration:none;
+}
+
+@media(max-width:768px){
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .notifications-table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .page-title{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+<div class="customer-page">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            Customer Notifications
+        </div>
+
+        <div class="page-subtitle">
+            View all notifications sent to
+            <strong>{{ customer.user.email }}</strong>
+        </div>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-label">
+                Total Notifications
+            </div>
+            <div class="stat-value">
+                {{ notifications|length }}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">
+                Unread
+            </div>
+            <div class="stat-value">
+                {{ unread_count }}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">
+                Read
+            </div>
+            <div class="stat-value">
+                {{ read_count }}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">
+                Customer
+            </div>
+            <div class="stat-value">
+                {{ customer.user.username }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="notifications-card">
+
+        <div class="card-header">
+
+            <div class="card-title">
+                Notification History
+            </div>
+
+            <a
+                href="{% url 'staff_dashboard:customer_detail' customer.user.id %}"
+                class="back-btn"
+            >
+                Back To Customer
+            </a>
+
+        </div>
+
+        {% if notifications %}
+
+        <table class="notifications-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <th>Type</th>
+
+                    <th>Status</th>
+
+                    <th>Created</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for notification in notifications %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="notification-title">
+                            {{ notification.title }}
+                        </div>
+
+                        <div class="notification-message">
+                            {{ notification.message }}
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge badge-{{ notification.notification_type }}">
+                            {{ notification.get_notification_type_display }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {% if notification.is_read %}
+
+                            <span class="status-read">
+                                Read
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-unread">
+                                Unread
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ notification.created_at|date:"M d, Y" }}
+
+                        <br>
+
+                        <small>
+                            {{ notification.created_at|time:"H:i" }}
+                        </small>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <h3>
+                No Notifications Found
+            </h3>
+
+            <p>
+                This customer has not received any notifications yet.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

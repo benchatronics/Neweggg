@@ -1,0 +1,532 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Order Review
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.order-wrapper{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.order-header{
+    background:linear-gradient(
+        135deg,
+        #ff8c1a,
+        #ff6b00
+    );
+    color:#fff;
+    border-radius:24px;
+    padding:32px;
+    box-shadow:0 12px 30px rgba(255,107,0,.15);
+}
+
+.order-title{
+    font-size:34px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.order-subtitle{
+    color:rgba(255,255,255,.85);
+    font-size:15px;
+}
+
+/* =========================================
+GRID
+========================================= */
+
+.order-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+}
+
+/* =========================================
+CARDS
+========================================= */
+
+.order-card,
+.action-card,
+.items-card{
+    background:#fff;
+    border-radius:24px;
+    border:1px solid #ececec;
+    box-shadow:0 8px 24px rgba(0,0,0,.04);
+}
+
+.order-card{
+    padding:28px;
+}
+
+.action-card{
+    padding:28px;
+}
+
+.card-title{
+    font-size:22px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:24px;
+}
+
+/* =========================================
+INFO ROWS
+========================================= */
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:16px 0;
+    border-bottom:1px solid #f3f4f6;
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+.info-label{
+    color:#6b7280;
+    font-weight:600;
+}
+
+.info-value{
+    color:#111827;
+    font-weight:700;
+    text-align:right;
+}
+
+/* =========================================
+STATUS BADGES
+========================================= */
+
+.status-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.status-active{
+    background:#fff7ed;
+    color:#ea580c;
+}
+
+.status-paid{
+    background:#ecfdf5;
+    color:#15803d;
+}
+
+.status-completed{
+    background:#eff6ff;
+    color:#1d4ed8;
+}
+
+/* =========================================
+TABLE
+========================================= */
+
+.items-card{
+    overflow-x:auto;
+}
+
+.items-table{
+    width:100%;
+    min-width:1000px;
+    border-collapse:collapse;
+}
+
+.items-table thead th{
+    background:#f8fafc;
+    color:#374151;
+    font-size:14px;
+    font-weight:700;
+    padding:18px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.items-table td{
+    padding:18px;
+    border-bottom:1px solid #f3f4f6;
+    color:#374151;
+}
+
+.items-table tbody tr:hover{
+    background:#fafafa;
+}
+
+/* =========================================
+MONEY HIGHLIGHT
+========================================= */
+
+.money{
+    color:#ff6b00;
+    font-weight:800;
+}
+
+/* =========================================
+ACTION CARD
+========================================= */
+
+.action-card{
+    border-left:5px solid #ff6b00;
+}
+
+.action-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+/* =========================================
+BUTTONS
+========================================= */
+
+.approve-btn,
+.complete-btn{
+    border:none;
+    cursor:pointer;
+    border-radius:12px;
+    padding:14px 22px;
+    font-weight:700;
+    transition:.25s;
+}
+
+.approve-btn{
+    background:#ff6b00;
+    color:#fff;
+}
+
+.approve-btn:hover{
+    transform:translateY(-2px);
+    background:#e65f00;
+}
+
+.complete-btn{
+    background:#2563eb;
+    color:#fff;
+}
+
+.complete-btn:hover{
+    transform:translateY(-2px);
+    background:#1d4ed8;
+}
+
+/* =========================================
+EMPTY STATE
+========================================= */
+
+.empty-row{
+    text-align:center;
+    padding:50px;
+    color:#9ca3af;
+    font-weight:600;
+}
+
+/* =========================================
+MOBILE
+========================================= */
+
+@media(max-width:768px){
+
+    .order-grid{
+        grid-template-columns:1fr;
+    }
+
+    .order-header{
+        padding:24px;
+    }
+
+    .order-title{
+        font-size:26px;
+    }
+
+    .card-title{
+        font-size:18px;
+    }
+
+    .info-row{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:6px;
+    }
+
+    .info-value{
+        text-align:left;
+    }
+
+    .action-buttons{
+        flex-direction:column;
+    }
+
+    .approve-btn,
+    .complete-btn{
+        width:100%;
+    }
+
+    .items-table th,
+    .items-table td{
+        white-space:nowrap;
+    }
+}
+
+</style>
+
+<div class="order-wrapper">
+
+    <div class="order-header">
+
+        <div class="order-title">
+            Order Review
+        </div>
+
+        <div class="order-subtitle">
+            Review customer order and manage fulfillment.
+        </div>
+
+    </div>
+
+    <div class="order-grid">
+
+        <div class="order-card">
+
+            <div class="card-title">
+                Customer Information
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Customer</div>
+                <div class="info-value">
+                    {{ order.user.email }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Order ID</div>
+                <div class="info-value">
+                    {{ order.id }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Created</div>
+                <div class="info-value">
+                    {{ order.created_at }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Status</div>
+                <div class="info-value">
+
+                    {% if order.status == "completed" %}
+
+                        <span class="status-badge status-completed">
+                            Completed
+                        </span>
+
+                    {% elif order.status == "customer_paid" %}
+
+                        <span class="status-badge status-paid">
+                            Customer Paid
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge status-active">
+                            {{ order.status }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="order-card">
+
+            <div class="card-title">
+                Financial Summary
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Total Items</div>
+                <div class="info-value">
+                    {{ order.total_items }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Quantity</div>
+                <div class="info-value">
+                    {{ order.total_quantity }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Staff Cost</div>
+                <div class="info-value money">
+                    ${{ order.total_staff_cost }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Profit</div>
+                <div class="info-value money">
+                    ${{ order.total_profit }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Customer Total</div>
+                <div class="info-value money">
+                    ${{ order.customer_total }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="items-card">
+
+        <table class="items-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Size</th>
+                    <th>Color</th>
+                    <th>Staff Cost</th>
+                    <th>Customer Price</th>
+                    <th>Total</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+
+                <tr>
+
+                    <td>
+                        {{ item.store_product.name }}
+                    </td>
+
+                    <td>
+                        {{ item.quantity }}
+                    </td>
+
+                    <td>
+                        {{ item.size|default:"-" }}
+                    </td>
+
+                    <td>
+                        {{ item.color|default:"-" }}
+                    </td>
+
+                    <td>
+                        ${{ item.staff_cost }}
+                    </td>
+
+                    <td>
+                        ${{ item.customer_price }}
+                    </td>
+
+                    <td>
+                        ${{ item.total_price }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7">
+                        No items found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="action-card">
+
+        <div class="card-title">
+            Order Actions
+        </div>
+
+        <div class="action-buttons">
+
+            {% if order.status != "customer_paid" and order.status != "completed" %}
+
+            <form
+                method="post"
+                action="{% url 'staff_dashboard:approve_order' order.id %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="approve-btn"
+                >
+                    Approve Order
+                </button>
+
+            </form>
+
+            {% endif %}
+
+            {% if order.status != "completed" %}
+
+            <form
+                method="post"
+                action="{% url 'staff_dashboard:complete_order' order.id %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="complete-btn"
+                >
+                    Mark Completed
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

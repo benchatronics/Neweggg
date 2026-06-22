@@ -1,0 +1,483 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.mobile-profile-page{
+    width:100%;
+    min-height:100vh;
+    background:#f5f5f5;
+    padding:24px 14px 120px;
+}
+
+/* =========================================
+TITLE
+========================================= */
+
+.profile-page-title{
+    text-align:center;
+    font-size:34px;
+    font-weight:800;
+    color:#111;
+    margin-bottom:28px;
+}
+
+/* =========================================
+CARD
+========================================= */
+
+.profile-card{
+    width:100%;
+    background:#fff;
+    border-radius:26px;
+    padding:24px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.03);
+}
+
+/* =========================================
+PROFILE TOP
+========================================= */
+
+.profile-top{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    margin-bottom:38px;
+}
+
+.profile-image{
+    width:74px;
+    height:74px;
+    border-radius:50%;
+    overflow:hidden;
+    flex-shrink:0;
+    background:#f3f3f3;
+}
+
+.profile-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-top-right{
+    flex:1;
+}
+
+.profile-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:10px;
+}
+
+.upload-btn{
+    height:48px;
+    padding:0 20px;
+    border-radius:15px;
+    border:2px solid #111;
+    background:#fff;
+    color:#111;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.delete-btn{
+    height:48px;
+    padding:0 20px;
+    border-radius:15px;
+    border:2px solid #ff3b30;
+    background:#fff;
+    color:#ff3b30;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.profile-note{
+    font-size:13px;
+    color:#8c8c8c;
+    line-height:1.4;
+}
+
+/* =========================================
+FORM
+========================================= */
+
+.profile-form{
+    width:100%;
+}
+
+.form-field{
+    margin-bottom:30px;
+}
+
+.form-field label{
+    display:block;
+    font-size:17px;
+    font-weight:700;
+    color:#111;
+    margin-bottom:14px;
+}
+
+.required{
+    color:#ff3b30;
+}
+
+.form-field input{
+    width:100%;
+    height:64px;
+    border:1px solid #dddddd;
+    border-radius:18px;
+    background:#fff;
+    padding:0 20px;
+    outline:none;
+    font-size:17px;
+    color:#111;
+}
+
+.form-field input::placeholder{
+    color:#b3b3b3;
+}
+
+/* =========================================
+SAVE BUTTON
+========================================= */
+
+.save-btn-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin-top:10px;
+}
+
+.save-btn{
+    width:220px;
+    height:60px;
+    border:none;
+    border-radius:16px;
+    background:#f58220;
+    color:#fff;
+    font-size:20px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.form-field select{
+    width:100%;
+    height:64px;
+    border:1px solid #dddddd;
+    border-radius:18px;
+    background:#fff;
+    padding:0 20px;
+    outline:none;
+    font-size:17px;
+    color:#111;
+}
+/* =========================================
+DESKTOP HIDE
+========================================= */
+
+@media(min-width:992px){
+
+    .mobile-profile-page{
+        display:none;
+    }
+
+}
+
+</style>
+
+<div class="mobile-profile-page">
+
+    <div class="profile-page-title">
+        My Profile
+    </div>
+
+    <div class="profile-card">
+
+        <form
+            method="post"
+            enctype="multipart/form-data"
+            class="profile-form"
+        >
+
+            {% csrf_token %}
+
+            <div class="profile-top">
+
+                <div class="profile-image">
+
+                    {% if profile.shop_logo %}
+                        <img
+                            src="{{ profile.shop_logo.url }}"
+                            id="profilePreview"
+                        >
+                    {% else %}
+                        <img
+                            src="{% static 'images/default-avatar.png' %}"
+                            id="profilePreview"
+                        >
+                    {% endif %}
+
+                </div>
+
+                <div class="profile-top-right">
+
+                    <div class="profile-actions">
+
+                        <label
+                            for="id_shop_logo"
+                            class="upload-btn"
+                            style="
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                                cursor:pointer;
+                            "
+                        >
+                            Upload image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="id_shop_logo"
+                            name="shop_logo"
+                            hidden
+                        >
+
+                        <button
+                            type="submit"
+                            name="delete_image"
+                            value="1"
+                            class="delete-btn"
+                            onclick="return confirm('Delete profile image?');"
+                        >
+                            Delete image
+                        </button>
+
+                    </div>
+
+                    <div class="profile-note">
+                        JPG, PNG will be resized to 300px by 300px
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FULL NAME -->
+
+            <div class="form-field">
+
+                <label>
+                    Full Name
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="legal_name"
+                    value="{{ profile.legal_name|default:'' }}"
+                    placeholder="Full Name"
+                    required
+                >
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-field">
+
+                <label>
+                    Email Address
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="email"
+                    value="{{ request.user.email }}"
+                    readonly
+                >
+
+            </div>
+
+            <!-- STORE NAME -->
+
+            <div class="form-field">
+
+                <label>
+                    Store Name
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="store_name"
+                    value="{{ store.name }}"
+                    placeholder="Store Name"
+                >
+
+            </div>
+
+            <!-- CREDIT SCORE -->
+
+            <div class="form-field">
+
+                <label>
+                    Credit Score
+                </label>
+
+                <input
+                    type="text"
+                    value="{{ store.credit_score }}"
+                    readonly
+                >
+
+            </div>
+
+            <!-- COUNTRY CODE -->
+
+            <div class="form-field">
+
+                <label>
+                    Country Code
+                    <span class="required">*</span>
+                </label>
+
+                {{ form.country_code }}
+
+            </div>
+
+            <!-- PHONE -->
+
+            <div class="form-field">
+
+                <label>
+                    Phone Number
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    value="{{ profile.phone|default:'' }}"
+                    placeholder="+234xxxxxxxxxx"
+                >
+
+            </div>
+
+            <!-- GENDER -->
+
+            <div class="form-field">
+
+                <label>
+                    Gender
+                    <span class="required">*</span>
+                </label>
+
+                {{ form.gender }}
+
+            </div>
+
+            <!-- NATIONALITY -->
+
+            <div class="form-field">
+
+                <label>
+                    Nationality
+                    <span class="required">*</span>
+                </label>
+
+                {{ form.nationality }}
+
+            </div>
+
+            <div class="save-btn-wrapper">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Change
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+document
+.getElementById("id_shop_logo")
+.addEventListener(
+    "change",
+    function(){
+
+        const file = this.files[0];
+
+        if(!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            document
+            .getElementById(
+                "profilePreview"
+            )
+            .src = e.target.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+</script>
+<script>
+
+document
+.getElementById("id_shop_logo")
+.addEventListener(
+    "change",
+    function(){
+
+        const file = this.files[0];
+
+        if(!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            document
+            .getElementById(
+                "profilePreview"
+            )
+            .src = e.target.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1625 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{% block title %}Dashboard Base{% endblock %}</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f7f7f8;
+      color: #111;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+
+/* =====================================================
+  global css TOAST NOTIFICATIONS
+===================================================== */
+
+#notification-container{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:420px;
+    max-width:calc(100vw - 40px);
+    z-index:9999999;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    pointer-events:none;
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast-notification{
+    width:100%;
+    padding:16px 20px;
+    border-radius:14px;
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.5;
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+    word-break:break-word;
+    pointer-events:auto;
+    animation:notificationSlide .3s ease;
+}
+
+/* SUCCESS */
+
+.toast-notification.notification-success{
+    background:#16a34a;
+}
+
+/* ERROR */
+
+.toast-notification.notification-error{
+    background:#dc2626;
+}
+
+/* WARNING */
+
+.toast-notification.notification-warning{
+    background:#f59e0b;
+}
+
+/* INFO */
+
+.toast-notification.notification-info{
+    background:#1677ff;
+}
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+@keyframes notificationSlide{
+
+    from{
+        opacity:0;
+        transform:translateX(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:768px){
+
+    #notification-container{
+        top:12px;
+        left:12px;
+        right:12px;
+        width:auto;
+        max-width:none;
+    }
+
+    .toast-notification{
+        font-size:13px;
+        padding:14px 16px;
+    }
+}
+/* end here */
+
+
+    /*
+      DESKTOP FIGMA CANVAS
+      1728px total width = 438px sidebar + 1290px main area.
+      Do not make this fluid on desktop, otherwise the Figma layout compresses.
+    */
+    .dashboard-page {
+      width: 1728px;
+      min-width: 1728px;
+      min-height: 1117px;
+      margin: 0 auto;
+      display: flex;
+      background: #f7f7f8;
+    }
+
+    /* ================= DESKTOP SIDEBAR ================= */
+
+    .sidebar {
+      width: 438px;
+      min-width: 438px;
+      min-height: 1117px;
+      background: #f7f7f8;
+      padding: 72px 40px 40px;
+      flex: 0 0 438px;
+    }
+
+    .profile-row {
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 62px 156px 1fr;
+      align-items: start;
+      column-gap: 14px;
+    }
+
+    .profile-img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ddd;
+    }
+
+    .profile-info {
+      padding-top: 2px;
+    }
+
+    .profile-info h3 {
+      font-size: 21px;
+      line-height: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .profile-info p {
+      margin-top: 3px;
+      font-size: 14px;
+      color: #5f5f5f;
+    }
+
+    .verified-dot {
+      color: #087cff;
+      font-size: 10px;
+    }
+
+    .store-rating {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 18px;
+      color: #222;
+    }
+
+    .store-rating svg {
+      width: 15px;
+      height: 15px;
+      fill: #ffc400;
+      stroke: #ffc400;
+    }
+
+    .store-rating small {
+      font-size: 11px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding-top: 0;
+    }
+
+    .follow-btn {
+      width: 122px;
+      height: 36px;
+      border: 0;
+      border-radius: 6px;
+      background: #f57b20;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .credit-score {
+      font-size: 11px;
+      color: #9b9b9b;
+      white-space: nowrap;
+    }
+
+    .credit-score::before {
+      content: "◉";
+      color: #21c45a;
+      margin-right: 6px;
+    }
+
+    .credit-score b {
+      color: #111;
+      font-size: 14px;
+    }
+
+    .store-card {
+      width: 380px;
+      height: 150px;
+      margin-top: 66px;
+      border-radius: 10px;
+      background: #f77c1f;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .sidebar-grid {
+      width: 380px;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 8px;
+    }
+
+    .sidebar-card {
+      height: 148px;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      font-size: 20px;
+      font-weight: 500;
+      color: #111;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .sidebar-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .sidebar-card.active {
+      border: 2px solid #f77c1f;
+      color: #f77c1f;
+    }
+
+    .sidebar-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .order-badge {
+      position: absolute;
+      top: 54px;
+      right: 56px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #d8343a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      z-index: 3;
+      font-style: normal;
+    }
+
+    .help-card {
+      width: 380px;
+      height: 397px;
+      margin-top: 52px;
+      border-radius: 10px;
+      background: #d8ebff;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding-top: 38px;
+    }
+
+    .help-card h2 {
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .support-btn {
+      width: 178px;
+      height: 50px;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 6px;
+      background: #087cff;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .help-illustration {
+      position: absolute;
+      left: 40px;
+      bottom: 0;
+      width: 300px;
+      height: auto;
+      z-index: 2;
+      display: block;
+    }
+
+    .logout-card {
+      width: 380px;
+      height: 67px;
+      margin-top: 51px;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-left: 64px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #111;
+      text-decoration: none;
+    }
+
+    /* ================= MAIN DESKTOP ================= */
+
+    .main-content {
+      width: 1290px;
+      min-width: 1290px;
+      min-height: 1117px;
+      flex: 0 0 1290px;
+      padding: 36px 40px 40px 32px;
+    }
+
+    .topbar {
+      height: 70px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 0;
+    }
+
+    .mobile-header-row,
+    .mobile-logo {
+      display: none;
+    }
+
+    .topbar-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .search-form {
+      width: 370px;
+    }
+
+    .search-box {
+      width: 100%;
+      height: 50px;
+      border-radius: 30px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 22px 0 27px;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .search-box button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .search-box button svg {
+      width: 22px;
+      height: 22px;
+    }
+
+
+/*
+    .notification {
+      width: 30px;
+      height: 30px;
+      position: relative;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+*/
+    .notification{
+    width:30px;
+    height:30px;
+    position:relative;
+    color:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.notification span{
+    position:absolute;
+    top:-6px;
+    right:-10px;
+    min-width:18px;
+    height:18px;
+    padding:0 4px;
+    border-radius:20px;
+    background:#df0000;
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+    z-index:10;
+}
+
+.notification::after{
+    display:none;
+}
+
+    .notification svg {
+      width: 25px;
+      height: 25px;
+    }
+
+ /*   .notification::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      right: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #df0000;
+      border: 2px solid #fff;
+    } */
+
+    .page-content {
+      margin-top: 24px;
+      min-height: calc(1117px - 130px);
+      background: transparent;
+      overflow: visible;
+    }
+
+    .mobile-bottom-nav,
+    .mobile-drawer-overlay,
+    .mobile-drawer {
+      display: none;
+    }
+
+    /* ================= TABLET / SMALL DESKTOP SCROLL SAFETY ================= */
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      html,
+      body {
+        overflow-x: auto;
+        overflow-y: auto;
+      }
+
+      .dashboard-page {
+        margin: 0;
+      }
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 768px) {
+      html,
+      body {
+        width: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .dashboard-page {
+        width: 100%;
+        min-width: 0;
+        min-height: 100vh;
+        margin: 0;
+        display: block;
+        padding-bottom: 116px;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .main-content {
+        width: 100%;
+        min-width: 0;
+        min-height: 100vh;
+        padding: 0;
+        flex: none;
+      }
+
+      .topbar {
+        width: 100%;
+        height: 184px;
+        padding: 0 16px;
+        display: block;
+        background: #f7f7f8;
+        position: relative;
+      }
+
+      .mobile-header-row {
+        height: 100px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 48px 1fr 48px;
+        align-items: center;
+      }
+
+      .mobile-menu-btn {
+        width: 48px;
+        height: 48px;
+        border: 0;
+        background: transparent;
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        cursor: pointer;
+      }
+
+      .mobile-menu-btn svg {
+        width: 25px;
+        height: 25px;
+      }
+
+     .mobile-logo-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mobile-logo {
+        display: block;
+        width: 250px;
+        height: auto;
+        max-height: 120px;
+        object-fit: contain;
+      }
+
+
+      .mobile-header-row .topbar-right {
+        width: 48px;
+        height: 48px;
+        margin-left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0;
+      }
+
+      .desktop-topbar-right {
+        width: 100%;
+        margin-left: 0;
+        display: block;
+      }
+
+      .desktop-topbar-right .notification {
+        display: none;
+      }
+
+      .notification {
+        width: 32px;
+        height: 32px;
+      }
+
+      .notification svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .notification::after {
+        top: 2px;
+        right: 0;
+        width: 9px;
+        height: 9px;
+      }
+
+      .search-form {
+        width: 100%;
+      }
+
+      .search-box {
+        width: 100%;
+        height: 44px;
+        border-radius: 24px;
+        padding: 0 16px 0 22px;
+      }
+
+      .search-box input {
+        font-size: 12px;
+      }
+
+      .page-content {
+        width: 100%;
+        margin-top: 0;
+        min-height: auto;
+        padding: 0 16px;
+      }
+
+      /* ================= MOBILE DRAWER ================= */
+
+      .mobile-drawer-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.25s ease;
+        z-index: 1500;
+      }
+
+      .mobile-drawer-overlay.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .mobile-drawer {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 438px;
+        max-width: 92vw;
+        height: 100vh;
+        background: #f7f7f8;
+        z-index: 1600;
+        transform: translateX(-100%);
+        transition: 0.25s ease;
+        padding: 28px 24px 40px;
+        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.12);
+        overflow-y: auto;
+      }
+
+      .mobile-drawer.open {
+        transform: translateX(0);
+      }
+
+      .mobile-drawer-close {
+        width: 42px;
+        height: 42px;
+        margin-left: auto;
+        margin-bottom: 24px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mobile-drawer-close svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .mobile-drawer .profile-row {
+        grid-template-columns: 54px minmax(120px, 1fr);
+        column-gap: 12px;
+        min-height: auto;
+      }
+
+      .mobile-drawer .profile-img {
+        width: 54px;
+        height: 54px;
+      }
+
+      .mobile-drawer .profile-info h3 {
+        font-size: 18px;
+        line-height: 22px;
+      }
+
+      .mobile-drawer .profile-info p {
+        font-size: 12px;
+      }
+
+      .mobile-drawer .store-rating {
+        font-size: 15px;
+      }
+
+      .mobile-drawer .store-rating small {
+        font-size: 10px;
+      }
+
+      .mobile-drawer .profile-actions {
+        grid-column: 1 / -1;
+        margin-top: 16px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .mobile-drawer .store-card,
+      .mobile-drawer .sidebar-grid,
+      .mobile-drawer .help-card,
+      .mobile-drawer .logout-card {
+        width: 100%;
+      }
+
+      .mobile-drawer .store-card {
+        height: 126px;
+        margin-top: 32px;
+      }
+
+      .mobile-drawer .sidebar-card {
+        height: 116px;
+        font-size: 16px;
+      }
+
+      .mobile-drawer .order-badge {
+        top: 42px;
+        right: 38px;
+      }
+
+      .mobile-drawer .help-card {
+        height: 330px;
+        margin-top: 34px;
+      }
+
+      .mobile-drawer .help-card h2 {
+        font-size: 30px;
+        line-height: 34px;
+      }
+
+      .mobile-drawer .support-btn {
+        width: 150px;
+        height: 46px;
+        font-size: 18px;
+      }
+
+      .mobile-drawer .help-illustration {
+        left: 50%;
+        width: 260px;
+        transform: translateX(-50%);
+      }
+
+      .mobile-drawer .logout-card {
+        height: 64px;
+        margin-top: 32px;
+        padding-left: 42px;
+      }
+
+      /* ================= MOBILE BOTTOM NAV ================= */
+
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 96px;
+        background: #fff;
+        border-radius: 34px 34px 0 0;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        z-index: 1000;
+      }
+
+      .mobile-nav-item {
+        height: 56px;
+        min-width: 48px;
+        color: #111;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s ease;
+      }
+
+      .mobile-nav-item svg {
+        width: 25px;
+        height: 25px;
+        stroke-width: 1.8;
+        stroke: currentColor;
+        flex-shrink: 0;
+      }
+
+      .mobile-nav-item.active {
+        min-width: 132px;
+        height: 56px;
+        border-radius: 32px;
+        background: #f77c1f;
+        color: #fff;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 0 18px;
+      }
+
+      .mobile-nav-item span {
+        line-height: 1;
+        white-space: nowrap;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+
+<div class="dashboard-page">
+
+  <!-- ================= DESKTOP SIDEBAR ================= -->
+
+  <aside class="sidebar">
+
+    <div class="profile-row">
+
+      {% if profile and profile.shop_logo %}
+        <img class="profile-img" src="{{ profile.shop_logo.url }}" alt="Profile">
+
+      {% elif store.logo %}
+        <img class="profile-img" src="{{ store.logo.url }}" alt="{{ store.name }}">
+
+      {% else %}
+        <img
+          class="profile-img"
+          src="{% static 'newegg/images/profile.png' %}"
+          onerror="this.src='https://i.pravatar.cc/120?img=12'"
+          alt="Profile"
+        >
+      {% endif %}
+
+      <div class="profile-info">
+        <h3>{{ request.user.first_name|default:request.user.username }}</h3>
+
+        <p>
+          {{ store.name|default:"My Store" }}
+          {% if store.is_verified %}
+            <span class="verified-dot">●</span>
+          {% endif %}
+        </p>
+
+        <div class="store-rating">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5l2.9 6 6.6.9-4.8 4.7 1.1 6.6L12 17.6l-5.8 3.1 1.1-6.6-4.8-4.7 6.6-.9L12 2.5z"/>
+          </svg>
+          <b>{{ store.rating|default:"0.0" }}</b>
+          <small>(Store Rating)</small>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="follow-btn">Follow ({{ store.followers|default:0 }})</button>
+
+        <div class="credit-score">
+          Credit Score:
+          <b>{{ store.credit_score|default:300 }}</b>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="{% url 'newegg_app:dashboard' %}" class="store-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 10h16l-1-5H5l-1 5z"/>
+        <path d="M5 10v9h14v-9"/>
+        <path d="M9 19v-5h6v5"/>
+      </svg>
+      Store
+    </a>
+
+    <div class="sidebar-grid">
+
+      <a href="{% url 'newegg_app:my_products' %}" class="sidebar-card {% if active_tab == 'my_products' or active_tab == 'warehouse' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <rect x="5" y="4" width="14" height="16" rx="3"/>
+            <path d="M9 4v4a3 3 0 0 0 6 0V4"/>
+          </svg>
+        </div>
+        <span>Products</span>
+      </a>
+
+     {% if request.user.is_staff or request.user.is_superuser %}
+
+
+    <a href="{% url 'newegg_app:staff_carts' %}" class="sidebar-card {% if active_tab == 'staff_carts' or active_tab == 'warehouse' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <rect x="5" y="4" width="14" height="16" rx="3"/>
+            <path d="M9 4v4a3 3 0 0 0 6 0V4"/>
+          </svg>
+        </div>
+        <span>Products</span>
+      </a>
+      {% endif %}
+
+
+
+      <a href="{% url 'orders:list' %}" class="sidebar-card {% if active_tab == 'orders' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <path d="M7 7h13l-1.5 8.5H8.5L7 7z"/>
+            <path d="M7 7 6.4 4H3"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+          </svg>
+        </div>
+        <span>Orders</span>
+        {% if pending_count > 0 %}
+        <i class="order-badge">{{ pending_count }}</i>
+        {% endif %}
+        </a>
+
+      <a href="{% url 'wallet:dashboard' %}" class="sidebar-card {% if active_tab == 'wallet' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="6" width="16" height="12" rx="2"/>
+            <path d="M16 12h4"/>
+            <path d="M7 9h5"/>
+          </svg>
+        </div>
+        <span>Wallet</span>
+      </a>
+
+      {% if request.user.is_staff or request.user.is_superuser %}
+
+      <a href="{% url 'newegg_app:marketplace' %}" class="sidebar-card {% if active_tab == 'wallet' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="6" width="16" height="12" rx="2"/>
+            <path d="M16 12h4"/>
+            <path d="M7 9h5"/>
+          </svg>
+        </div>
+        <span>Carts</span>
+      </a>
+      {% endif %}
+
+
+
+      <a href="{% url 'accounts:settings' %}" class="sidebar-card {% if active_tab == 'settings' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a8 8 0 0 0 .1-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.7-1L15 5.5h-4l-.4 2.6a8 8 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a8 8 0 0 0 .1 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.4 2.6h4l.4-2.6a8 8 0 0 0 1.7-1l2.4 1 2-3.4-2.2-1.5z"/>
+          </svg>
+        </div>
+        <span>Settings</span>
+      </a>
+
+            {% if request.user.is_superuser %}
+
+
+      <!-- superuserdashboard-->
+            <a href="{% url 'admin:index' %}" class="sidebar-card {% if active_tab == 'admin' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="6" width="16" height="12" rx="2"/>
+            <path d="M16 12h4"/>
+            <path d="M7 9h5"/>
+          </svg>
+        </div>
+        <span>Admin Dashboard</span>
+      </a>
+      {% endif %}
+
+    {% if request.user.is_staff %}
+
+
+      <!-- superuserdashboard-->
+        <a href="{% url 'staff_dashboard:dash_links' %}" class="sidebar-card {% if active_tab == 'staff_dashbaord' %}active{% endif %}">
+        <div class="sidebar-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+
+            <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/>
+
+            <path d="M9 12l2 2 4-4"/>
+
+        </svg>
+
+        </div>
+        <span>Staff Dashboard</span>
+      </a>
+
+      {% endif %}
+
+
+
+
+    </div>
+
+    <div class="help-card">
+      <h2>Need Help?</h2>
+
+      <button class="support-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 12a8 8 0 0 1 16 0"/>
+          <path d="M5 12v4a2 2 0 0 0 2 2h1v-6H5z"/>
+          <path d="M19 12v4a2 2 0 0 1-2 2h-1v-6h3z"/>
+          <path d="M9 20h3"/>
+        </svg>
+        Support
+      </button>
+
+      <img
+        class="help-illustration"
+        src="https://cdn.twovar.com/IMG_3889%201.png"
+        alt="Support illustration"
+      >
+    </div>
+
+    <a href="{% url 'accounts:logout' %}" class="logout-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+        <path d="M10 17l5-5-5-5"/>
+        <path d="M15 12H3"/>
+        <path d="M21 4v16"/>
+      </svg>
+      Logout
+    </a>
+
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+
+  <main class="main-content">
+
+    <div class="topbar">
+
+      <div class="mobile-header-row">
+
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          id="mobileMenuOpen"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <path d="M4 7h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
+
+        <div class="mobile-logo-wrap">
+            <a href="{% url 'home' %}" >
+          <img
+            class="mobile-logo"
+            src="https://cdn.twovar.com/newegg/logo%203.png"
+            alt="Newegg"
+          >
+          </a>
+
+        </div>
+        <div class="topbar-right">
+            <a href="{% url 'notifications:list' %}">
+                <div class="notification" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                        <path d="M10 21h4"/>
+                    </svg>
+                    {% if unread_notifications > 99 %}
+                <span>99+</span>
+                {% else %}
+                 <span>{{ unread_notifications }}</span>
+                {% endif %}
+
+       </div>
+       </a>
+     </div>
+
+      </div>
+
+      <div class="topbar-right desktop-topbar-right">
+        <form method="get" class="search-form">
+          <div class="search-box">
+
+            <input
+              type="text"
+              name="q"
+              placeholder="Search for products..."
+              value="{{ request.GET.q }}"
+            >
+
+            <button type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M16.5 16.5 21 21"/>
+              </svg>
+            </button>
+
+          </div>
+        </form>
+
+     <a href="{% url 'notifications:list' %}" class="notification-link">
+    <div class="notification" aria-label="Notifications">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+        </svg>
+
+        {% if unread_notifications %}
+            <span class="notification-badge">
+                {% if unread_notifications > 99 %}
+                    99+
+                {% else %}
+                    {{ unread_notifications }}
+                {% endif %}
+            </span>
+        {% endif %}
+
+    </div>
+</a>
+      </div>
+
+    </div>
+
+    <div class="page-content">
+
+      {% block content %}{% endblock %}
+    </div>
+
+  </main>
+
+</div>
+
+<!-- ================= MOBILE DRAWER ================= -->
+
+<div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+
+<aside class="mobile-drawer" id="mobileDrawer">
+
+  <button
+    class="mobile-drawer-close"
+    type="button"
+    id="mobileMenuClose"
+    aria-label="Close menu"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+      <path d="M6 6l12 12"/>
+      <path d="M18 6L6 18"/>
+    </svg>
+  </button>
+
+  <div class="profile-row">
+
+    {% if profile and profile.shop_logo %}
+      <img class="profile-img" src="{{ profile.shop_logo.url }}" alt="Profile">
+
+    {% elif store.logo %}
+      <img class="profile-img" src="{{ store.logo.url }}" alt="{{ store.name }}">
+
+    {% else %}
+      <img
+        class="profile-img"
+        src="{% static 'newegg/images/profile.png' %}"
+        onerror="this.src='https://i.pravatar.cc/120?img=12'"
+        alt="Profile"
+      >
+    {% endif %}
+
+    <div class="profile-info">
+      <h3>{{ request.user.first_name|default:request.user.username }}</h3>
+
+      <p>
+        {{ store.name|default:"My Store" }}
+        {% if store.is_verified %}
+          <span class="verified-dot">●</span>
+        {% endif %}
+      </p>
+
+      <div class="store-rating">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5l2.9 6 6.6.9-4.8 4.7 1.1 6.6L12 17.6l-5.8 3.1 1.1-6.6-4.8-4.7 6.6-.9L12 2.5z"/>
+        </svg>
+        <b>{{ store.rating|default:"0.0" }}</b>
+        <small>(Store Rating)</small>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <button class="follow-btn">Follow ({{ store.followers|default:0 }})</button>
+
+      <div class="credit-score">
+        Credit Score:
+        <b>{{ store.credit_score|default:300 }}</b>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="{% url 'newegg_app:dashboard' %}" class="store-card">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+      <path d="M4 10h16l-1-5H5l-1 5z"/>
+      <path d="M5 10v9h14v-9"/>
+      <path d="M9 19v-5h6v5"/>
+    </svg>
+    Store
+  </a>
+
+  <div class="sidebar-grid">
+
+    <a href="{% url 'newegg_app:my_products' %}" class="sidebar-card {% if active_tab == 'my_products' or active_tab == 'warehouse' %}active{% endif %}">
+      <div class="sidebar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+          <rect x="5" y="4" width="14" height="16" rx="3"/>
+          <path d="M9 4v4a3 3 0 0 0 6 0V4"/>
+        </svg>
+      </div>
+      <span>Products</span>
+    </a>
+
+    <a href="{% url 'orders:list' %}" class="sidebar-card {% if active_tab == 'orders' %}active{% endif %}">
+      <div class="sidebar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 7h13l-1.5 8.5H8.5L7 7z"/>
+          <path d="M7 7 6.4 4H3"/>
+          <circle cx="9" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+        </svg>
+      </div>
+      <span>Orders</span>
+      {% if pending_count > 0 %}
+<i class="order-badge">{{ pending_count }}</i>
+{% endif %}
+    </a>
+
+    <a href="{% url 'wallet:dashboard' %}" class="sidebar-card {% if active_tab == 'wallet' %}active{% endif %}">
+      <div class="sidebar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="12" rx="2"/>
+          <path d="M16 12h4"/>
+          <path d="M7 9h5"/>
+        </svg>
+      </div>
+      <span>Wallet</span>
+    </a>
+
+    {% if request.user.is_staff or request.user.is_superuser %}
+
+        <a href="{% url 'newegg_app:marketplace' %}" class="sidebar-card {% if active_tab == 'wallet' %}active{% endif %}">
+      <div class="sidebar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="12" rx="2"/>
+          <path d="M16 12h4"/>
+          <path d="M7 9h5"/>
+        </svg>
+      </div>
+      <span>Add-Carts</span>
+    </a>
+    {% endif %}
+
+        {% if request.user.is_staff or request.user.is_superuser %}
+
+    <a href="{% url 'newegg_app:staff_carts' %}" class="sidebar-card {% if active_tab == 'staff_carts' %}active{% endif %}">
+      <div class="sidebar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="12" rx="2"/>
+          <path d="M16 12h4"/>
+          <path d="M7 9h5"/>
+        </svg>
+      </div>
+      <span>View Carts</span>
+    </a>
+    {% endif %}
+
+    <a href="{% url 'accounts:settings' %}" class="sidebar-card {% if active_tab == 'settings' %}active{% endif %}">
+      <div class="sidebar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a8 8 0 0 0 .1-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.7-1L15 5.5h-4l-.4 2.6a8 8 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a8 8 0 0 0 .1 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.4 2.6h4l.4-2.6a8 8 0 0 0 1.7-1l2.4 1 2-3.4-2.2-1.5z"/>
+        </svg>
+      </div>
+      <span>Settings</span>
+    </a>
+
+
+      {% if request.user.is_superuser %}
+
+
+      <!-- superuserdashboard-->
+            <a href="{% url 'admin:index' %}" class="sidebar-card {% if active_tab == 'admin' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="6" width="16" height="12" rx="2"/>
+            <path d="M16 12h4"/>
+            <path d="M7 9h5"/>
+          </svg>
+        </div>
+        <span>Admin Dashboard</span>
+      </a>
+      {% endif %}
+
+       {% if request.user.is_staff %}
+
+
+      <!-- staff user dashboard-->
+            <a href="{% url 'staff_dashboard:dash_links' %}" class="sidebar-card {% if active_tab == 'staff_dashboard' %}active{% endif %}">
+        <div class="sidebar-icon">
+         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+
+            <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/>
+
+            <path d="M9 12l2 2 4-4"/>
+
+        </svg>
+
+        </div>
+        <span>Staff Dashboard</span>
+      </a>
+      {% endif %}
+
+
+
+
+
+  </div>
+
+  <div class="help-card">
+    <h2>Need Help?</h2>
+
+    <button class="support-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 12a8 8 0 0 1 16 0"/>
+        <path d="M5 12v4a2 2 0 0 0 2 2h1v-6H5z"/>
+        <path d="M19 12v4a2 2 0 0 1-2 2h-1v-6h3z"/>
+        <path d="M9 20h3"/>
+      </svg>
+      Support
+    </button>
+
+    <img
+      class="help-illustration"
+      src="https://cdn.twovar.com/IMG_3889%201.png"
+      alt="Support illustration"
+    >
+  </div>
+
+  <a href="{% url 'accounts:logout' %}" class="logout-card">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+      <path d="M10 17l5-5-5-5"/>
+      <path d="M15 12H3"/>
+      <path d="M21 4v16"/>
+    </svg>
+    Logout
+  </a>
+
+</aside>
+
+<!-- ================= MOBILE BOTTOM NAV ================= -->
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+
+  <a
+    href="{% url 'newegg_app:dashboard' %}"
+    class="mobile-nav-item {% if active_tab == 'store' %}active{% endif %}"
+    aria-label="Store"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+      <path d="M5 10h14l-1-5H6l-1 5z"/>
+      <path d="M6 10v9h12v-9"/>
+      <path d="M9 19v-5h6v5"/>
+    </svg>
+
+    {% if active_tab == 'store' %}
+      <span>Store</span>
+    {% endif %}
+  </a>
+
+  <a
+    href="{% url 'newegg_app:my_products' %}"
+    class="mobile-nav-item {% if active_tab == 'my_products' or active_tab == 'warehouse' %}active{% endif %}"
+    aria-label="Products"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+      <rect x="5" y="4" width="14" height="16" rx="3"/>
+      <path d="M9 4v4a3 3 0 0 0 6 0V4"/>
+    </svg>
+
+    {% if active_tab == 'my_products' or active_tab == 'warehouse' %}
+      <span>Product</span>
+    {% endif %}
+  </a>
+
+  <a
+    href="{% url 'orders:list' %}"
+    class="mobile-nav-item {% if active_tab == 'orders' %}active{% endif %}"
+    aria-label="Orders"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+      <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+      <path d="M12 12 4 7.5"/>
+      <path d="M12 12v9"/>
+      <path d="m12 12 8-4.5"/>
+    </svg>
+
+    {% if active_tab == 'orders' %}
+      <span>Orders</span>
+    {% endif %}
+  </a>
+
+  <a
+    href="{% url 'wallet:dashboard' %}"
+    class="mobile-nav-item {% if active_tab == 'wallet' %}active{% endif %}"
+    aria-label="Wallet"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+      <rect x="4" y="6" width="16" height="12" rx="2"/>
+      <path d="M16 12h4"/>
+      <path d="M7 9h5"/>
+    </svg>
+
+    {% if active_tab == 'wallet' %}
+      <span>Wallet</span>
+    {% endif %}
+  </a>
+
+</nav>
+
+<div id="notification-container"></div>
+
+
+<script>
+  const mobileMenuOpen = document.getElementById("mobileMenuOpen");
+  const mobileMenuClose = document.getElementById("mobileMenuClose");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const mobileDrawerOverlay = document.getElementById("mobileDrawerOverlay");
+
+  function openMobileDrawer() {
+    mobileDrawer.classList.add("open");
+    mobileDrawerOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMobileDrawer() {
+    mobileDrawer.classList.remove("open");
+    mobileDrawerOverlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  if (
+    mobileMenuOpen &&
+    mobileMenuClose &&
+    mobileDrawer &&
+    mobileDrawerOverlay
+  ) {
+    mobileMenuOpen.addEventListener("click", openMobileDrawer);
+    mobileMenuClose.addEventListener("click", closeMobileDrawer);
+    mobileDrawerOverlay.addEventListener("click", closeMobileDrawer);
+  }
+</script>
+
+<script>
+
+function showNotification(
+    message,
+    type = "success"
+){
+
+    const container = document.getElementById(
+        "notification-container"
+    );
+
+    if (!container) {
+        return;
+    }
+
+    const notification = document.createElement(
+        "div"
+    );
+
+    notification.className =
+        `toast-notification notification-${type}`;
+
+    notification.textContent = message;
+
+    container.appendChild(
+        notification
+    );
+
+    setTimeout(() => {
+
+        notification.style.opacity = "0";
+        notification.style.transform =
+            "translateX(30px)";
+
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+
+    }, 5000);
+
+}
+
+</script>
+
+{% if messages %}
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        {% for message in messages %}
+
+        showNotification(
+            "{{ message|escapejs }}",
+            "{% if message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% elif message.tags == 'info' %}info{% else %}success{% endif %}"
+        );
+
+        {% endfor %}
+
+    }
+);
+
+</script>
+
+{% endif %}
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% load i18n %}
+
+<div class="language-card">
+
+    {% for code, lang in LANGUAGE_CONFIG.items %}
+
+    <form
+        action="{% url 'set_language' %}"
+        method="post"
+        class="language-form"
+    >
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="language"
+            value="{{ code }}"
+        >
+
+        <button
+            type="submit"
+            class="language-item {% if CURRENT_LANGUAGE == code %}active{% endif %}"
+        >
+
+            <div class="language-flag">
+                <img
+                    src="https://flagcdn.com/w80/{{ lang.country_code }}.png"
+                    alt="{{ lang.name }}"
+                >
+            </div>
+
+            <div class="language-name">
+                {{ lang.name }}
+            </div>
+
+            {% if CURRENT_LANGUAGE == code %}
+            <div class="language-check">
+                ✓
+            </div>
+            {% endif %}
+
+        </button>
+
+    </form>
+
+    {% endfor %}
+
+</div>

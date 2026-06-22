@@ -1,0 +1,431 @@
+{% extends "base/base.html" %}
+
+{% block title %}Add Address{% endblock %}
+
+{% block content %}
+
+<style>
+
+.address-page{
+
+    max-width:1000px;
+
+    margin:0 auto;
+
+}
+
+.address-header{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    margin-bottom:24px;
+
+}
+
+.address-header h1{
+
+    margin:0;
+
+    font-size:34px;
+
+    font-weight:800;
+
+    color:#111;
+
+}
+
+.address-header p{
+
+    margin:8px 0 0;
+
+    color:#777;
+
+    font-size:15px;
+
+}
+
+.address-card{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:30px;
+
+}
+
+.address-form{
+
+    display:grid;
+
+    gap:22px;
+
+}
+
+.form-row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+
+}
+
+.form-row-three{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr 1fr;
+
+    gap:20px;
+
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.form-label{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:#111;
+
+    margin-bottom:10px;
+
+}
+
+.form-input{
+
+    width:100%;
+
+    height:58px;
+
+    border:1px solid #e7e7e7;
+
+    border-radius:14px;
+
+    background:#fafafa;
+
+    padding:0 18px;
+
+    font-size:15px;
+
+    color:#111;
+
+    outline:none;
+
+    transition:.25s ease;
+
+}
+
+.form-input:focus{
+
+    background:#fff;
+
+    border-color:#f67f1f;
+
+    box-shadow:0 0 0 4px rgba(246,127,31,.12);
+
+}
+
+.address-submit{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#f67f1f;
+
+    color:#fff;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+}
+
+.address-submit:hover{
+
+    background:#e56f14;
+
+}
+
+.address-icon{
+
+    width:72px;
+
+    height:72px;
+
+    border-radius:18px;
+
+    background:#fff7ed;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin-bottom:20px;
+
+}
+
+.address-icon svg{
+
+    width:34px;
+
+    height:34px;
+
+    stroke:#f67f1f;
+
+}
+
+@media(max-width:768px){
+
+    .address-header{
+
+        padding:22px;
+
+    }
+
+    .address-header h1{
+
+        font-size:28px;
+
+    }
+
+    .address-card{
+
+        padding:20px;
+
+    }
+
+    .form-row,
+
+    .form-row-three{
+
+        grid-template-columns:1fr;
+
+        gap:18px;
+
+    }
+
+}
+
+</style>
+
+<div class="address-page">
+
+
+<div class="address-header">
+
+    <h1>
+        Delivery Address
+    </h1>
+
+    <p>
+        Add a shipping address for receiving customer orders.
+    </p>
+
+</div>
+
+<div class="address-card">
+
+    <div class="address-icon">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+
+            <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/>
+
+            <circle cx="12" cy="11" r="2"/>
+
+        </svg>
+
+    </div>
+
+    {% if is_staff_mode %}
+
+<div class="alert alert-warning">
+
+    Adding address for:
+
+    <strong>
+
+        {{ cart.user.username }}
+
+    </strong>
+
+</div>
+
+{% endif %}
+
+    <form method="POST" class="address-form">
+
+        {% csrf_token %}
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    class="form-input"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Phone Number
+                </label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    class="form-input"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-row-three">
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Country
+                </label>
+
+                <input
+                    type="text"
+                    name="country"
+                    class="form-input"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    State
+                </label>
+
+                <input
+                    type="text"
+                    name="state"
+                    class="form-input"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    City
+                </label>
+
+                <input
+                    type="text"
+                    name="city"
+                    class="form-input"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Address Line 1
+            </label>
+
+            <input
+                type="text"
+                name="address_line_1"
+                class="form-input"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Address Line 2
+            </label>
+
+            <input
+                type="text"
+                name="address_line_2"
+                class="form-input"
+            >
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Postal Code
+                </label>
+
+                <input
+                    type="text"
+                    name="postal_code"
+                    class="form-input"
+                >
+
+            </div>
+
+            <div></div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="address-submit"
+        >
+            Save Address
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+
+{% endblock %}

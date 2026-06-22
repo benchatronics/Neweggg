@@ -1,0 +1,380 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Customer Withdrawals
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.withdraw-page{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.page-header{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.page-title{
+    font-size:30px;
+    font-weight:800;
+    color:#111;
+}
+
+.page-subtitle{
+    margin-top:8px;
+    color:#666;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.stat-label{
+    color:#777;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.stat-value{
+    font-size:28px;
+    font-weight:800;
+    color:#111;
+}
+
+.withdraw-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.card-header{
+    padding:24px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.card-title{
+    font-size:22px;
+    font-weight:800;
+}
+
+.back-btn{
+    background:#f77c1f;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.withdraw-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.withdraw-table th{
+    background:#fafafa;
+    padding:18px;
+    text-align:left;
+    font-size:13px;
+    color:#666;
+    text-transform:uppercase;
+}
+
+.withdraw-table td{
+    padding:20px 18px;
+    border-top:1px solid #f1f1f1;
+}
+
+.withdraw-table tr:hover{
+    background:#fafafa;
+}
+
+.amount{
+    font-weight:800;
+    color:#dc2626;
+}
+
+.wallet-address{
+    max-width:260px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.pending{
+    background:#fff3e8;
+    color:#f77c1f;
+}
+
+.completed{
+    background:#eefdf3;
+    color:#16a34a;
+}
+
+.rejected{
+    background:#ffecec;
+    color:#dc2626;
+}
+
+.empty-state{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.empty-state h2{
+    margin-bottom:10px;
+}
+
+.empty-state p{
+    color:#666;
+}
+
+@media(max-width:768px){
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .withdraw-table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .page-title{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+<div class="withdraw-page">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            Customer Withdrawals
+        </div>
+
+        <div class="page-subtitle">
+            Withdrawal history for {{ customer.user.email }}
+        </div>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Total Withdrawals
+            </div>
+
+            <div class="stat-value">
+                {{ withdrawals.count }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Customer
+            </div>
+
+            <div class="stat-value">
+                {{ customer.user.username }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Wallet Balance
+            </div>
+
+            <div class="stat-value">
+                ${{ wallet.available_balance }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Account Status
+            </div>
+
+            <div class="stat-value">
+                Active
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="withdraw-card">
+
+        <div class="card-header">
+
+            <div class="card-title">
+                Withdrawal Records
+            </div>
+
+            <a
+                href="{% url 'staff_dashboard:customer_detail' customer.user.id %}"
+                class="back-btn"
+            >
+                Back To Customer
+            </a>
+
+        </div>
+
+        {% if withdrawals %}
+
+        <table class="withdraw-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Amount</th>
+                    <th>Crypto</th>
+                    <th>Wallet Address</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Approved</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for withdrawal in withdrawals %}
+
+                <tr>
+
+                    <td>
+                        #{{ withdrawal.id }}
+                    </td>
+
+                    <td class="amount">
+                        ${{ withdrawal.amount_usd }}
+                    </td>
+
+                    <td>
+                        {{ withdrawal.crypto_type }}
+                    </td>
+
+                    <td>
+
+                        <div class="wallet-address">
+
+                            {{ withdrawal.wallet_address }}
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge {{ withdrawal.status }}">
+                            {{ withdrawal.status|title }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{ withdrawal.created_at|date:"M d, Y" }}
+
+                        <br>
+
+                        <small>
+                            {{ withdrawal.created_at|time:"H:i" }}
+                        </small>
+
+                    </td>
+
+                    <td>
+
+                        {% if withdrawal.approved_at %}
+
+                            {{ withdrawal.approved_at|date:"M d, Y" }}
+
+                            <br>
+
+                            <small>
+                                {{ withdrawal.approved_at|time:"H:i" }}
+                            </small>
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <h2>
+                No Withdrawals Found
+            </h2>
+
+            <p>
+                This customer has not submitted any withdrawal requests.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

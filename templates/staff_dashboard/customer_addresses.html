@@ -1,0 +1,251 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Customer Addresses
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.address-page{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.page-header{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.page-title{
+    font-size:30px;
+    font-weight:800;
+    color:#111;
+}
+
+.page-subtitle{
+    margin-top:8px;
+    color:#666;
+}
+
+.address-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.address-card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    transition:.2s;
+}
+
+.address-card:hover{
+    transform:translateY(-3px);
+}
+
+.default-badge{
+    display:inline-flex;
+    padding:7px 14px;
+    border-radius:999px;
+    background:#fff3e8;
+    color:#f77c1f;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:16px;
+}
+
+.address-name{
+    font-size:22px;
+    font-weight:800;
+    color:#111;
+    margin-bottom:8px;
+}
+
+.address-phone{
+    color:#666;
+    margin-bottom:18px;
+}
+
+.address-line{
+    color:#333;
+    line-height:1.8;
+}
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px;
+    border-radius:10px;
+    background:#f77c1f;
+    color:#fff;
+    font-weight:700;
+    text-decoration:none;
+    margin-top:15px;
+}
+
+.empty-card{
+    background:#fff;
+    border-radius:20px;
+    padding:80px 30px;
+    text-align:center;
+}
+
+@media(max-width:768px){
+
+    .address-grid{
+        grid-template-columns:1fr;
+    }
+
+    .page-title{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+
+<div class="address-page">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            Customer Addresses
+        </div>
+
+        <div class="page-subtitle">
+            Delivery addresses for {{ customer.user.email }}
+        </div>
+
+        <div style="
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            margin-top:20px;
+        ">
+
+            <a
+                href="{% url 'staff_dashboard:customer_detail' customer.user.id %}"
+                class="back-btn"
+            >
+                ← Back To Customer
+            </a>
+
+            {% if cart %}
+
+            <a
+                href="{% url 'orders:customer-address-list' cart.id %}"
+                class="back-btn"
+                style="
+                    background:#111827;
+                "
+            >
+                Address Manager
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% if addresses %}
+
+    <div class="address-grid">
+
+        {% for address in addresses %}
+
+        <div class="address-card">
+
+            {% if address.is_default %}
+
+            <div class="default-badge">
+                Default Address
+            </div>
+
+            {% endif %}
+
+            <div class="address-name">
+                {{ address.full_name }}
+            </div>
+
+            <div class="address-phone">
+                {{ address.phone }}
+            </div>
+
+            <div class="address-line">
+                {{ address.address_line_1 }}
+            </div>
+
+            {% if address.address_line_2 %}
+
+            <div class="address-line">
+                {{ address.address_line_2 }}
+            </div>
+
+            {% endif %}
+
+            <div class="address-line">
+                {{ address.city }}, {{ address.state }}
+            </div>
+
+            <div class="address-line">
+                {{ address.country }}
+            </div>
+
+            {% if address.postal_code %}
+
+            <div class="address-line">
+                {{ address.postal_code }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-card">
+
+        <h2>
+            No Addresses Found
+        </h2>
+
+        <p>
+            This customer has not saved any addresses.
+        </p>
+
+        {% if cart %}
+
+        <div style="margin-top:20px;">
+
+            <a
+                href="{% url 'orders:customer-address-list' cart.id %}"
+                class="back-btn"
+            >
+                Open Address Manager
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

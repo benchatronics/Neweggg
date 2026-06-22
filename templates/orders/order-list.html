@@ -1,0 +1,559 @@
+{% extends "base/base.html" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+
+<div class="orders-wrapper">
+
+
+    <div class="orders-top">
+        <button class="filter-btn">
+            Filter
+        </button>
+    </div>
+
+    <div class="order-tabs">
+
+    <a href="?status=all"
+       class="order-tab {% if active_status == 'all' %}active{% endif %}">
+        All
+        <span class="order-count">
+            {{ all_count }}
+        </span>
+    </a>
+
+    <a href="?status=pending"
+       class="order-tab {% if active_status == 'pending' %}active{% endif %}">
+        Pending
+        <span class="order-count">
+            {{ pending_count }}
+        </span>
+    </a>
+
+    <a href="?status=purchased"
+       class="order-tab {% if active_status == 'purchased' %}active{% endif %}">
+        Purchased
+        <span class="order-count">
+            {{ purchased_count }}
+        </span>
+    </a>
+
+</div>
+
+    <div class="tabs-line"></div>
+
+    <!-- Desktop Table -->
+
+    <div class="orders-table">
+
+    <div class="orders-header">
+        <div>S/N</div>
+        <div>Product Name</div>
+        <div>Order Date</div>
+        <div>Price</div>
+        <div>Payment</div>
+        <div>Status</div>
+        <div>Action</div>
+    </div>
+
+    {% for order in orders %}
+
+    <div class="order-row">
+
+        <div>
+            {{ forloop.counter }}
+        </div>
+
+        <div class="product-cell">
+
+            {% with item=order.items.first %}
+
+                {% if item.store_product.product_image %}
+                    <img src="{{ item.store_product.product_image.url }}" alt="">
+                {% endif %}
+
+                <span>
+                    {{ item.store_product.name|default:"Product" }}
+                </span>
+
+            {% endwith %}
+
+        </div>
+
+        <div>
+            {{ order.created_at|date:"M d, Y" }}
+        </div>
+
+        <div>
+            ${{ order.customer_total }}
+        </div>
+
+        <div>
+
+            {% if order.customer_paid_at %}
+                <span class="payment-paid">Paid</span>
+            {% else %}
+                <span class="status-pending">Pending</span>
+            {% endif %}
+
+        </div>
+
+        <div>
+
+            {% if order.status == "completed" %}
+                <span class="status-purchased">
+                    Purchased
+                </span>
+            {% else %}
+                <span class="status-pending">
+                    Pending
+                </span>
+            {% endif %}
+
+        </div>
+
+        <div>
+
+            <a href="{% url 'orders:detail' order.id %}"
+               class="action-btn action-details">
+                Details
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div style="padding:40px;text-align:center;">
+        No orders found.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+    <!-- Mobile Cards -->
+
+    <div class="mobile-order-list">
+
+    {% for order in orders %}
+
+    <div class="mobile-order-card">
+
+        <div class="mobile-left">
+
+            {% with item=order.items.first %}
+
+                {% if item.store_product.product_image %}
+                    <img src="{{ item.store_product.product_image.url }}" alt="">
+                {% endif %}
+
+                <div>
+
+                    <div class="mobile-product-name">
+                        {{ item.store_product.name|default:"Product" }}
+                    </div>
+
+                    <div class="mobile-date">
+                        {{ order.created_at|date:"M d, Y" }}
+                    </div>
+
+                    <div class="mobile-action">
+
+                        <a href="{% url 'orders:detail' order.id %}"
+                           class="action-btn action-details">
+                            Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endwith %}
+
+        </div>
+
+        <div class="mobile-right">
+
+            <div class="mobile-price">
+                ${{ order.customer_total }}
+            </div>
+
+            <div class="mobile-status">
+
+                {% if order.status == "completed" %}
+                    <span class="status-purchased">
+                        Purchased
+                    </span>
+                {% else %}
+                    <span class="status-pending">
+                        Pending
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div style="padding:30px;text-align:center;">
+        No orders found.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+
+<style>
+.mobile-order-list{
+    display:none;
+}
+
+
+.order-tab{
+    text-decoration:none;
+}
+
+.action-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+}
+/* Desktop*/
+
+.orders-wrapper{
+    width:100%;
+    background:#fff;
+    border-radius:12px;
+    padding:40px;
+    min-height:930px;
+}
+
+/* FILTER */
+
+.orders-top{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:30px;
+}
+
+.filter-btn{
+    height:42px;
+    padding:0 18px;
+    border:1px solid #e5e5e5;
+    border-radius:10px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+/* TABS */
+
+.order-tabs{
+    width:560px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+}
+
+.order-tab{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:18px;
+    color:#bdbdbd;
+    cursor:pointer;
+}
+
+.order-tab.active{
+    color:#f77c1f;
+    font-weight:700;
+}
+
+.order-count{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#ececec;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.order-tab.active .order-count{
+    background:#f77c1f;
+    color:#fff;
+}
+
+
+.tabs-line{
+    width:560px;
+    height:4px;
+    background:#e6e6e6;
+    border-radius:20px;
+    position:relative;
+    margin-bottom:24px;
+}
+
+/* remove old orange line completely */
+
+.tabs-line::after{
+    display:none;
+}
+
+.order-tab{
+    position:relative;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:18px;
+    color:#bdbdbd;
+    cursor:pointer;
+    padding-bottom:18px;
+}
+
+.order-tab.active{
+    color:#f77c1f;
+    font-weight:700;
+}
+
+.order-tab.active::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-2px;
+    width:150px;
+    height:4px;
+    background:#f77c1f;
+    border-radius:20px;
+    z-index:2;
+}
+
+
+
+.order-tab{
+    position:relative;
+}
+
+.order-tab.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-18px;
+    height:4px;
+    background:#f77c1f;
+    border-radius:20px;
+}
+
+/* TABLE */
+
+.orders-table{
+    width:100%;
+}
+
+.orders-header,
+.order-row{
+    display:grid;
+    grid-template-columns:
+        80px
+        1.5fr
+        180px
+        120px
+        140px
+        140px
+        140px;
+    align-items:center;
+}
+
+.orders-header{
+    height:54px;
+    border-bottom:1px solid #ececec;
+    color:#8d8d8d;
+    font-size:13px;
+}
+
+.order-row{
+    min-height:92px;
+    border-bottom:1px solid #ececec;
+}
+
+.product-cell{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.product-cell img{
+    width:42px;
+    height:42px;
+    object-fit:contain;
+}
+
+.payment-paid{
+    color:#26b24b;
+    font-size:13px;
+}
+
+.status-purchased{
+    color:#26b24b;
+    font-size:13px;
+}
+
+.status-pending{
+    color:#f77c1f;
+    font-size:13px;
+}
+
+.action-btn{
+    height:34px;
+    border:none;
+    border-radius:20px;
+    padding:0 18px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.action-details{
+    background:#eaf3ff;
+    color:#1677ff;
+}
+
+.action-purchase{
+    background:#1677ff;
+    color:#fff;
+}
+
+/* end Desktop */
+
+@media(max-width:768px){
+
+    .orders-table{
+        display:none;
+    }
+
+    .mobile-order-list{
+        display:block;
+        margin-top:25px;
+    }
+
+}
+
+@media(max-width:768px){
+
+.orders-wrapper{
+    padding:18px;
+    min-height:auto;
+}
+
+.order-tabs{
+    width:100%;
+}
+
+.order-tab{
+    font-size:16px;
+}
+
+.order-count{
+    width:42px;
+    height:42px;
+}
+
+.orders-table{
+    display:none;
+}
+
+.mobile-order-list{
+    margin-top:25px;
+}
+
+.mobile-order-card{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 0;
+    border-bottom:1px solid #ececec;
+}
+
+.mobile-left{
+    display:flex;
+    gap:12px;
+}
+
+.mobile-left img{
+    width:52px;
+    height:52px;
+    object-fit:contain;
+}
+
+.mobile-product-name{
+    font-size:18px;
+    font-weight:600;
+}
+
+.mobile-date{
+    color:#8d8d8d;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.mobile-right{
+    text-align:right;
+}
+
+.mobile-price{
+    font-size:22px;
+    font-weight:700;
+}
+
+.mobile-status{
+    font-size:14px;
+    margin-top:4px;
+}
+
+.mobile-action{
+    margin-top:12px;
+}
+
+}
+
+/* tabs mobile dash */
+@media(max-width:768px){
+
+    .order-tabs{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .tabs-line{
+        width:100%;
+    }
+
+    .order-tab{
+        font-size:16px;
+        padding-bottom:16px;
+    }
+
+    .order-tab.active::after{
+        width:150px;
+        height:3px;
+    }
+
+}
+</style>
+
+{% endblock %}

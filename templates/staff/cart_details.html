@@ -1,0 +1,1068 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* =========================================
+   PAGE
+========================================= */
+
+.cart-page{
+    width:100%;
+    padding-bottom:60px;
+}
+
+.cart-header{
+    margin-bottom:34px;
+}
+
+.cart-title{
+    font-size:42px;
+    font-weight:800;
+    color:#111;
+    line-height:1;
+    margin-bottom:10px;
+}
+
+.cart-subtitle{
+    font-size:18px;
+    color:#8a8a8a;
+}
+
+.cart-wrapper{
+    display:grid;
+    grid-template-columns:1fr 470px;
+    gap:26px;
+    align-items:start;
+}
+
+/* =========================================
+   PRODUCTS
+========================================= */
+
+.section-title{
+    font-size:24px;
+    font-weight:700;
+    color:#111;
+    margin-bottom:18px;
+}
+
+.cart-item{
+    background:#fff;
+    border-radius:26px;
+    padding:22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    margin-bottom:18px;
+}
+
+.cart-item-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex:1;
+    min-width:0;
+}
+
+.cart-image{
+    width:120px;
+    height:120px;
+    border-radius:22px;
+    background:#f5f5f5;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.cart-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.cart-info{
+    flex:1;
+    min-width:0;
+}
+
+.cart-store{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:#888;
+    margin-bottom:8px;
+}
+
+.cart-store svg{
+    width:14px;
+    height:14px;
+}
+
+.product-title-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:14px;
+}
+
+.cart-product-name{
+    flex:1;
+    font-size:34px;
+    font-weight:700;
+    color:#111;
+    line-height:1;
+}
+
+.cart-price{
+    font-size:32px;
+    font-weight:800;
+    color:#111;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.cart-meta{
+    font-size:15px;
+    color:#777;
+    margin-bottom:16px;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.cart-actions{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.quantity-box{
+    width:140px;
+    height:50px;
+    border-radius:14px;
+    background:#f3f3f3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.qty-value{
+    font-size:16px;
+    font-weight:700;
+}
+
+.edit-item-btn,
+.delete-item-btn{
+    height:42px;
+    padding:0 16px;
+    border:none;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.edit-item-btn{
+    background:#1677ff;
+    color:#fff;
+}
+
+.delete-item-btn{
+    background:#e53935;
+    color:#fff;
+}
+
+.edit-item-btn:hover,
+.delete-item-btn:hover{
+    color:#fff;
+}
+
+.delete-item-form{
+    margin:0;
+}
+
+/* =========================================
+   ADDRESS
+========================================= */
+
+.address-section{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:24px;
+}
+
+.address-header-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+.address-title{
+    font-size:18px;
+    font-weight:700;
+    color:#111827;
+}
+
+.address-box{
+    background:#f9fafb;
+    border-radius:12px;
+    padding:16px;
+}
+
+.address-name{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.address-phone{
+    color:#6b7280;
+    margin-bottom:10px;
+}
+
+.address-details{
+    color:#374151;
+    line-height:1.8;
+}
+
+.address-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.no-address{
+    background:#fff7ed;
+    border:1px dashed #f77c1f;
+    border-radius:12px;
+    padding:18px;
+    color:#9a3412;
+}
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.cart-summary{
+    background:#fff;
+    border-radius:30px;
+    padding:24px;
+    position:sticky;
+    top:20px;
+}
+
+.cost-card{
+    border:1px solid #ededed;
+    border-radius:22px;
+    padding:20px;
+    margin-bottom:34px;
+}
+
+.cost-header{
+    margin-bottom:22px;
+}
+
+.cost-header h3{
+    font-size:28px;
+    font-weight:700;
+}
+
+.cost-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.cost-box{
+    height:100px;
+    border-radius:18px;
+    border:2px solid;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:10px;
+}
+
+.cost-box.orange{
+    border-color:#f57b20;
+    color:#f57b20;
+}
+
+.cost-box.red{
+    border-color:#e53935;
+    color:#e53935;
+}
+
+.cost-box.blue{
+    border-color:#1677ff;
+    color:#1677ff;
+}
+
+.cost-box h4{
+    font-size:24px;
+    font-weight:800;
+}
+
+.summary-title{
+    font-size:34px;
+    font-weight:800;
+    color:#111;
+    margin-bottom:24px;
+}
+
+.summary-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.summary-row,
+.total-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.summary-label{
+    color:#888;
+}
+
+.summary-value{
+    font-size:18px;
+    font-weight:700;
+}
+
+.summary-divider{
+    height:1px;
+    background:#ececec;
+    margin:28px 0;
+}
+
+.total-label{
+    font-size:22px;
+    font-weight:700;
+}
+
+.total-value{
+    font-size:42px;
+    font-weight:900;
+}
+
+.checkout-btn,
+.delete-cart-btn{
+    width:100%;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.checkout-btn{
+    height:72px;
+    border-radius:20px;
+    background:#f57b20;
+    color:#fff;
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.delete-cart-btn{
+    height:60px;
+    border-radius:18px;
+    background:#dc2626;
+    color:#fff;
+    font-size:18px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width:1100px){
+
+    .cart-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .cart-summary{
+        position:relative;
+        top:auto;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width:768px){
+
+    .cart-page{
+        padding-bottom:120px;
+    }
+
+    .cart-title{
+        font-size:32px;
+    }
+
+    .cart-subtitle{
+        font-size:15px;
+    }
+
+    .cart-item{
+        flex-direction:column;
+        align-items:flex-start;
+        padding:18px;
+    }
+
+    .cart-item-left{
+        width:100%;
+        align-items:flex-start;
+    }
+
+    .cart-image{
+        width:90px;
+        height:90px;
+    }
+
+    .cart-product-name{
+        font-size:22px;
+        line-height:1.2;
+    }
+
+    .cart-price{
+        font-size:22px;
+    }
+
+    .cart-meta{
+        font-size:13px;
+    }
+
+    .cart-actions{
+        width:100%;
+        gap:8px;
+        flex-wrap:nowrap;
+    }
+
+    .quantity-box{
+        width:80px;
+        height:40px;
+        flex-shrink:0;
+    }
+
+    .delete-item-form{
+        flex:1;
+    }
+
+    .edit-item-btn,
+    .delete-item-btn{
+        width:100%;
+        height:40px;
+        font-size:13px;
+    }
+
+    .cost-grid{
+        grid-template-columns:1fr;
+    }
+
+    .cost-box{
+        height:90px;
+    }
+
+    .cart-summary{
+        padding:18px;
+    }
+
+    .summary-title{
+        font-size:28px;
+    }
+
+    .total-value{
+        font-size:32px;
+    }
+
+    .checkout-btn{
+        height:60px;
+        font-size:18px;
+    }
+
+    .delete-cart-btn{
+        height:55px;
+        font-size:16px;
+    }
+
+    .address-header-row{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+</style>
+
+<div class="cart-page">
+
+
+
+    <div class="address-section">
+
+    <div class="address-header-row">
+
+        <h3 class="address-title">
+            Delivery Address
+        </h3>
+
+
+        {% if cart.shipping_address %}
+
+        <a
+            href="{% url 'orders:customer-address-list' cart.id %}"
+            class="btn btn-primary"
+        >
+            Manage Addresses
+        </a>
+
+        {% else %}
+
+        <a
+            href="{% url 'orders:add-customer-address' cart.id %}"
+            class="btn btn-primary"
+        >
+            Add Customer Address
+        </a>
+
+        <a href="{% url 'orders:customer-address-list' cart.id %}?next={{ request.get_full_path|urlencode }}">
+            Select Address
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% if cart.shipping_address %}
+
+    <div class="address-box">
+
+        <div class="address-name">
+            {{ cart.shipping_address.full_name }}
+        </div>
+
+        <div class="address-phone">
+            {{ cart.shipping_address.phone }}
+        </div>
+
+        <div class="address-details">
+
+            {{ cart.shipping_address.address_line_1 }}
+
+            {% if cart.shipping_address.address_line_2 %}
+                <br>
+                {{ cart.shipping_address.address_line_2 }}
+            {% endif %}
+
+            <br>
+
+            {{ cart.shipping_address.city }},
+            {{ cart.shipping_address.state }},
+            {{ cart.shipping_address.country }}
+
+            {% if cart.shipping_address.postal_code %}
+                <br>
+                {{ cart.shipping_address.postal_code }}
+            {% endif %}
+
+        </div>
+
+        <div class="address-actions">
+
+            <a
+                href="{% url 'orders:edit-customer-address' cart.id cart.shipping_address.id %}"
+                class="btn btn-light"
+            >
+                Edit Address
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="no-address">
+
+        No delivery address has been added yet.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+    <!-- =================================================
+    HEADER
+    ================================================== -->
+
+    <div class="cart-header">
+
+        <h1 class="cart-title">
+
+    {{ cart.user.username }} Cart
+
+</h1>
+
+<p class="cart-subtitle">
+
+    Products assigned to {{ cart.user.email }}
+
+</p>
+
+
+
+    </div>
+
+    <!-- =================================================
+    WRAPPER
+    ================================================== -->
+
+    <div class="cart-wrapper">
+
+        <!-- =============================================
+        LEFT
+        ============================================== -->
+
+        <div class="cart-products">
+
+    <h2 class="section-title">
+
+        Product Info
+
+    </h2>
+
+
+
+{% for item in cart_items %}
+
+<div class="cart-item">
+
+    <div class="cart-item-left">
+
+        <div class="cart-image">
+
+            {% if item.store_product.image %}
+
+                <img
+                    src="{{ item.store_product.image.url }}"
+                    alt="{{ item.store_product.name }}"
+                >
+
+            {% else %}
+
+                <img
+                    src="https://via.placeholder.com/300x300?text=No+Image"
+                    alt="No Image"
+                >
+
+            {% endif %}
+
+        </div>
+
+        <div class="cart-info">
+
+            <div class="cart-store">
+
+                <span>
+
+                    By {{ cart.store.name }}
+
+                </span>
+
+                <svg
+                    fill="#1677ff"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        d="M12 2l2.39 2.42L17.8 4l.6 3.39L22 9.79l-2.42 2.39L20 15.8l-3.39.6L14.21 20l-2.39-2.42L8.2 18l-.6-3.39L2 12.21l2.42-2.39L4 6.2l3.39-.6L9.79 2z"
+                    />
+                </svg>
+
+            </div>
+
+            <!-- PRODUCT NAME + PRICE -->
+
+            <div class="product-title-row">
+
+                <div class="cart-product-name">
+
+                    {{ item.store_product.name }}
+
+                </div>
+
+                <div class="cart-price">
+
+                    ${{ item.customer_price }}
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT META -->
+
+            <div class="cart-meta">
+
+                Qty: {{ item.quantity }}
+
+                {% if item.size %}
+                    | Size: {{ item.size }}
+                {% endif %}
+
+                {% if item.color %}
+                    | Color: {{ item.color }}
+                {% endif %}
+
+            </div>
+
+            <!-- ACTIONS -->
+
+            <div class="cart-actions">
+
+                <div class="quantity-box">
+
+                    <div class="qty-value">
+
+                        {{ item.quantity }}
+
+                    </div>
+
+                </div>
+
+                <a
+                    href="{% url 'cart:edit-cart-item' item.id %}"
+                    class="edit-item-btn"
+                >
+                    Edit
+                </a>
+
+                <form
+                    method="post"
+                    action="{% url 'cart:delete-cart-item' item.id %}"
+                    class="delete-item-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="delete-item-btn"
+                        onclick="return confirm('Remove this item from cart?')"
+                    >
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="cart-item">
+
+    No products found.
+
+</div>
+
+{% endfor %}
+
+
+  </div>
+
+
+        <!-- =============================================
+        RIGHT
+        ============================================== -->
+
+        <div class="cart-summary">
+
+    <div class="cost-card">
+
+        <div class="cost-header">
+
+            <h3>
+
+                Product Cost
+
+            </h3>
+
+        </div>
+
+        <div class="cost-grid">
+
+            <div class="cost-box orange">
+
+                <p>
+
+                    Customer Will Pay
+
+                </p>
+
+                <h4>
+
+                    ${{ cart.customer_total }}
+
+                </h4>
+
+            </div>
+
+            <div class="cost-box red">
+
+                <p>
+
+                    Your Cost
+
+                </p>
+
+                <h4>
+
+                    ${{ cart.total_staff_cost }}
+
+                </h4>
+
+            </div>
+
+            <div class="cost-box blue">
+
+                <p>
+
+                    Your Profit
+
+                </p>
+
+                <h4>
+
+                    ${{ cart.total_profit }}
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="summary-title">
+
+        Summary
+
+    </h2>
+
+    <div class="summary-list">
+
+        <div class="summary-row">
+
+            <div class="summary-label">
+
+                Customer Payment
+
+            </div>
+
+            <div class="summary-value">
+
+                ${{ cart.customer_total }}
+
+            </div>
+
+        </div>
+
+        <div class="summary-row">
+
+            <div class="summary-label">
+
+                Purchase Amount
+
+            </div>
+
+            <div class="summary-value">
+
+                ${{ cart.total_staff_cost }}
+
+            </div>
+
+        </div>
+
+        <div class="summary-row">
+
+            <div class="summary-label">
+
+                Profit
+
+            </div>
+
+            <div class="summary-value">
+
+                ${{ cart.total_profit }}
+
+            </div>
+
+        </div>
+
+        <div class="summary-row">
+
+            <div class="summary-label">
+
+                Total Quantity
+
+            </div>
+
+            <div class="summary-value">
+
+                {{ cart.total_quantity }}
+
+            </div>
+
+        </div>
+
+        <div class="summary-row">
+
+            <div class="summary-label">
+
+                Items
+
+            </div>
+
+            <div class="summary-value">
+
+                {{ cart.total_items }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="summary-divider"></div>
+
+    <div class="total-row">
+
+        <div class="total-label">
+
+            Amount To Pay
+
+        </div>
+
+        <div class="total-value">
+
+            ${{ cart.total_staff_cost }}
+
+        </div>
+
+    </div>
+
+{% if cart.status == "active" %}
+
+<form
+
+    method="post"
+
+    action="{% url 'cart:purchase-for-customer' cart.id %}"
+
+>
+
+    {% csrf_token %}
+
+    <button
+
+        type="submit"
+
+        class="checkout-btn"
+
+    >
+
+        Purchase For Customer
+
+    </button>
+
+</form>
+
+<form
+    method="post"
+    action="{% url 'cart:delete-cart' cart.id %}"
+    onsubmit="return confirm('Delete this cart permanently?');"
+>
+
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        class="delete-cart-btn"
+    >
+        Delete Cart
+    </button>
+
+</form>
+
+{% else %}
+
+<div class="payment-complete">
+
+    Purchase Completed
+
+</div>
+
+<form
+    method="post"
+    action="{% url 'cart:delete-cart' cart.id %}"
+    onsubmit="return confirm('Delete this cart permanently?');"
+>
+
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        class="delete-cart-btn"
+    >
+        Delete Cart
+    </button>
+
+</form>
+
+
+{% endif %}
+
+
+</div>
+
+    </div>
+
+</div>
+
+
+
+
+{% endblock %}

@@ -1,0 +1,470 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Customer Analytics
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.analytics-page{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.analytics-header{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.analytics-title{
+    font-size:32px;
+    font-weight:800;
+    color:#111;
+}
+
+.analytics-subtitle{
+    margin-top:8px;
+    color:#666;
+    font-size:15px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.stat-label{
+    color:#777;
+    font-size:13px;
+    margin-bottom:10px;
+    text-transform:uppercase;
+}
+
+.stat-value{
+    font-size:30px;
+    font-weight:800;
+    color:#111;
+}
+
+.orange{
+    color:#f77c1f;
+}
+
+.green{
+    color:#16a34a;
+}
+
+.blue{
+    color:#1677ff;
+}
+
+.red{
+    color:#dc2626;
+}
+
+.section-card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.section-title{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.info-item{
+    background:#fafafa;
+    border-radius:14px;
+    padding:18px;
+}
+
+.info-label{
+    font-size:12px;
+    color:#777;
+    margin-bottom:8px;
+    text-transform:uppercase;
+}
+
+.info-value{
+    font-size:18px;
+    font-weight:700;
+    color:#111;
+}
+
+.activity-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.activity-table th{
+    background:#fafafa;
+    padding:16px;
+    text-align:left;
+    font-size:13px;
+    color:#666;
+}
+
+.activity-table td{
+    padding:18px 16px;
+    border-top:1px solid #eee;
+}
+
+.activity-table tr:hover{
+    background:#fafafa;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:7px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.badge-active{
+    background:#eefdf3;
+    color:#16a34a;
+}
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px;
+    border-radius:10px;
+    background:#f77c1f;
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+}
+
+@media(max-width:768px){
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .activity-table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .analytics-title{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+<div class="analytics-page">
+
+    <div class="analytics-header">
+
+        <div class="analytics-title">
+            Customer Analytics
+        </div>
+
+        <div class="analytics-subtitle">
+            Analytics overview for {{ customer.user.email }}
+        </div>
+
+    </div>
+
+    <!-- ROW 1 -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Wallet Balance
+            </div>
+
+            <div class="stat-value green">
+                ${{ wallet.available_balance }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Total Orders
+            </div>
+
+            <div class="stat-value blue">
+                {{ carts.count }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Transactions
+            </div>
+
+            <div class="stat-value orange">
+                {{ transactions.count }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Notifications
+            </div>
+
+            <div class="stat-value">
+                {{ notifications.count }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ROW 2 -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Deposits
+            </div>
+
+            <div class="stat-value green">
+                {{ deposits.count }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Withdrawals
+            </div>
+
+            <div class="stat-value red">
+                {{ withdrawals.count }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Assigned Staff
+            </div>
+
+            <div class="stat-value">
+                {{ customer.assigned_staff.username }}
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Status
+            </div>
+
+            <div class="stat-value green">
+                Active
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER DETAILS -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            Customer Information
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-item">
+
+                <div class="info-label">
+                    Full Name
+                </div>
+
+                <div class="info-value">
+                    {{ customer.legal_name|default:"Not Provided" }}
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-label">
+                    Email
+                </div>
+
+                <div class="info-value">
+                    {{ customer.user.email }}
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-label">
+                    Phone
+                </div>
+
+                <div class="info-value">
+                    {{ customer.phone|default:"Not Available" }}
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-label">
+                    Nationality
+                </div>
+
+                <div class="info-value">
+                    {{ customer.nationality|default:"Unknown" }}
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-label">
+                    Joined
+                </div>
+
+                <div class="info-value">
+                    {{ customer.user.date_joined|date:"M d, Y" }}
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-label">
+                    Account Status
+                </div>
+
+                <div class="info-value">
+                    <span class="badge badge-active">
+                        Active
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            Recent Transactions
+        </div>
+
+        {% if transactions %}
+
+        <table class="activity-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for tx in transactions|slice:":10" %}
+
+                <tr>
+
+                    <td>
+                        {{ tx.transaction_type }}
+                    </td>
+
+                    <td>
+                        ${{ tx.amount_usd }}
+                    </td>
+
+                    <td>
+                        {{ tx.status }}
+                    </td>
+
+                    <td>
+                        {{ tx.created_at|date:"M d, Y H:i" }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No transactions available.</p>
+
+        {% endif %}
+
+    </div>
+
+    <a
+        href="{% url 'staff_dashboard:customer_detail' customer.user.id %}"
+        class="back-btn"
+    >
+        Back To Customer
+    </a>
+
+</div>
+
+{% endblock %}

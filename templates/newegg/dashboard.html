@@ -1,0 +1,1567 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+  .page-content {
+    margin-top: 0;
+  }
+
+  .home-dashboard {
+    width: 1218px;
+    max-width: 1218px;
+    overflow: visible;
+  }
+
+  .welcome-section {
+    margin-top: 24px;
+    margin-bottom: 34px;
+  }
+
+  .welcome-section h1 {
+    font-size: 36px;
+    line-height: 42px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+  }
+
+  .welcome-section p {
+    margin-top: 6px;
+    font-size: 18px;
+    color: #555;
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 380px);
+    gap: 33px;
+  }
+
+  .metric-card,
+  .panel {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .metric-card {
+    height: 230px;
+    position: relative;
+  }
+
+  .metric-header,
+  .panel-header {
+    border-bottom: 1px solid #e6e6e6;
+    display: flex;
+    align-items: center;
+  }
+
+  .metric-header {
+    height: 62px;
+    padding: 0 24px;
+    justify-content: space-between;
+  }
+
+  .metric-header h3,
+  .panel-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .report-link {
+    color: #005dff;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .metric-body {
+    height: 130px;
+    padding: 26px 24px 0;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .metric-label {
+    margin-bottom: 8px;
+    color: #c0c0c0;
+    font-size: 12px;
+  }
+
+  .metric-amount {
+    font-size: 38px;
+    line-height: 38px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+  }
+
+  .metric-trend {
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .trend-down {
+    color: #e52b2e;
+  }
+
+  .trend-up {
+    color: #1baa50;
+  }
+
+  .metric-icon-circle {
+    width: 74px;
+    height: 74px;
+    margin-top: -4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .metric-icon-circle svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .icon-orange {
+    background: #fff0e5;
+    color: #f77c1f;
+  }
+
+  .icon-gray {
+    background: #e9e9e9;
+    color: #111;
+  }
+
+  .icon-blue {
+    background: #dceeff;
+    color: #087cff;
+  }
+
+  .time-tabs {
+    position: absolute;
+    left: 24px;
+    bottom: 18px;
+    height: 36px;
+    border-radius: 18px;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+  }
+
+  .time-tab {
+    height: 28px;
+    padding: 0 13px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+    color: #c2c2c2;
+  }
+
+  .time-tab.active {
+    background: #087cff;
+    color: #fff;
+  }
+
+  .dashboard-grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 794px 380px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .dashboard-left,
+  .dashboard-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel-header {
+    height: 62px;
+    padding: 0 24px;
+  }
+
+  .chart-panel {
+    height: 390px;
+  }
+
+  .legend {
+    margin-left: auto;
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+  }
+
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .legend-orange {
+    background: #f77c1f;
+  }
+
+  .legend-blue {
+    background: #087cff;
+  }
+
+  .chart-tabs {
+    width: 230px;
+    height: 36px;
+    margin-left: 25px;
+    border-radius: 18px;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .chart-wrap {
+    height: 315px;
+    padding: 14px 18px 0;
+  }
+
+  #revenueChart {
+    width: 100%;
+    height: 100%;
+  }
+
+  .trending-panel {
+    height: 390px;
+  }
+
+  .product-list {
+    padding: 13px 24px 0;
+  }
+
+  /* ==========================
+   PRODUCTS
+========================== */
+
+.product-item{
+    display:grid;
+    grid-template-columns:30px 50px 1fr 110px;
+    gap:12px;
+    align-items:center;
+    padding:12px 0;
+    min-height:70px;
+    margin-bottom:12px;
+}
+
+.product-thumb{
+    width:45px;
+    height:45px;
+    object-fit:cover;
+    border-radius:8px;
+    flex-shrink:0;
+}
+
+.product-name{
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:4px;
+    line-height:1.3;
+}
+
+.stock-info{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    justify-content:center;
+    text-align:right;
+    gap:4px;
+}
+
+.status-pill{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:4px;
+    font-size:10px;
+    white-space:nowrap;
+    margin:0;
+}
+
+.stock-remaining{
+    margin:0;
+    font-size:10px;
+    white-space:nowrap;
+}
+
+
+
+  .product-thumb,
+  .small-thumb {
+    border-radius: 8px;
+    object-fit: contain;
+    background: #f4f4f4;
+  }
+
+  .product-thumb {
+    width: 36px;
+    height: 36px;
+  }
+
+  .small-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .product-name {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .stock-info {
+    text-align: right;
+  }
+
+  .status-pill {
+    padding: 4px 9px;
+    border-radius: 3px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .status-in {
+    background: #eaffef;
+    color: #0ca642;
+  }
+
+  .status-out {
+    background: #ffecec;
+    color: #ed3030;
+  }
+
+  .stock-remaining {
+    margin-top: 7px;
+    color: #222;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .orders-panel {
+    height: 315px;
+  }
+
+  .orders-panel .panel-header {
+    height: 62px;
+  }
+
+  .filter-btn {
+    width: 85px;
+    height: 32px;
+    margin-left: auto;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .filter-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .filter-btn i {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f77c1f;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-style: normal;
+  }
+
+  .orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .orders-table th {
+    height: 40px;
+    border-bottom: 1px solid #ddd;
+    color: #777;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .orders-table td {
+    height: 52px;
+    border-bottom: 1px solid #e4e4e4;
+  }
+
+  .orders-table th:first-child,
+  .orders-table td:first-child {
+    padding-left: 24px;
+  }
+
+  .order-status-purchased,
+  .order-status-pending {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .order-status-purchased {
+    color: #0ca642;
+  }
+
+  .order-status-pending {
+    color: #f58a26;
+  }
+
+  .order-status-purchased::before,
+  .order-status-pending::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    margin-right: 7px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .order-status-purchased::before {
+    background: #51d46f;
+  }
+
+  .order-status-pending::before {
+    background: #f58a26;
+  }
+
+  .details-link {
+    color: #005dff;
+    font-size: 11px;
+    text-decoration: underline;
+  }
+
+  .categories-panel {
+    height: 315px;
+  }
+
+  .categories-panel .panel-header {
+    height: 62px;
+  }
+
+  .category-list {
+    padding: 21px 24px;
+  }
+
+  .category-item {
+    height: 46px;
+    margin-bottom: 14px;
+    border-radius: 23px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px 0 15px;
+  }
+
+  .category-item h4 {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .category-item p {
+    margin-top: 2px;
+    font-size: 10px;
+  }
+
+  .category-blue {
+    background: #ddecff;
+  }
+
+  .category-gray {
+    background: #e7e7e7;
+  }
+
+  .category-green {
+    background: #eaf9ed;
+  }
+
+  .category-red {
+    background: #feeaea;
+  }
+
+  .category-arrow {
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .category-arrow svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .arrow-blue {
+    background: #087cff;
+  }
+
+  .arrow-black {
+    background: #111;
+  }
+
+  .arrow-green {
+    background: #22a342;
+  }
+
+  .arrow-red {
+    background: #e33434;
+  }
+
+@media (max-width: 768px) {
+
+  .home-dashboard{
+    width:100%;
+    max-width:100%;
+    overflow:hidden;
+    padding-bottom:40px;
+  }
+
+  .welcome-section{
+    margin:0 0 20px;
+  }
+
+  .welcome-section h1{
+    font-size:22px;
+    line-height:28px;
+  }
+
+  .welcome-section p{
+    font-size:13px;
+  }
+
+  .metric-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .metric-card{
+    width:100%;
+    height:auto;
+    min-height:180px;
+  }
+
+  .metric-header{
+    padding:14px 16px;
+    height:auto;
+  }
+
+  .metric-header h3{
+    font-size:15px;
+  }
+
+  .report-link{
+    font-size:11px;
+  }
+
+  .metric-body{
+    padding:20px 16px 55px;
+    height:auto;
+  }
+
+  .metric-amount{
+    font-size:28px;
+    line-height:1.2;
+    word-break:break-word;
+  }
+
+  .metric-icon-circle{
+    width:54px;
+    height:54px;
+    flex-shrink:0;
+  }
+
+  .metric-icon-circle svg{
+    width:26px;
+    height:26px;
+  }
+
+  .time-tabs{
+    left:16px;
+    bottom:14px;
+  }
+
+  .dashboard-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .dashboard-left,
+  .dashboard-right{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .panel{
+    width:100%;
+    overflow:hidden;
+  }
+
+  .panel-header{
+    min-height:55px;
+    height:auto;
+    padding:14px 16px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .panel-header h3{
+    font-size:16px;
+  }
+
+  .legend{
+    width:100%;
+    margin-left:0;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+  }
+
+  .chart-panel,
+  .orders-panel,
+  .trending-panel,
+  .categories-panel{
+    height:auto;
+  }
+
+  .chart-wrap{
+    height:250px;
+    padding:10px;
+  }
+
+  /* ==========================
+     ORDERS
+  ========================== */
+
+  .orders-table{
+    display:none;
+  }
+
+  .mobile-orders-list{
+    display:block;
+    padding:0 16px 16px;
+  }
+
+  .mobile-order-item{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:12px;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+  }
+
+  .mobile-order-item:last-child{
+    border-bottom:none;
+  }
+
+  .mobile-order-title{
+    font-size:13px;
+    font-weight:700;
+  }
+
+  .mobile-order-date{
+    font-size:11px;
+    color:#777;
+  }
+
+  .mobile-order-price{
+    font-size:15px;
+    font-weight:700;
+  }
+
+  .mobile-order-item > div:last-child{
+    text-align:right;
+  }
+
+  /* ==========================
+     PRODUCTS
+  ========================== */
+
+/* ==========================
+   PRODUCTS
+========================== */
+
+.product-list{
+    padding:16px;
+}
+
+.product-item{
+    display:grid;
+    grid-template-columns:30px 50px 1fr 110px;
+    gap:12px;
+    align-items:center;
+    padding:12px 0;
+    min-height:70px;
+    margin-bottom:10px;
+}
+
+.product-thumb{
+    width:45px;
+    height:45px;
+    object-fit:cover;
+    flex-shrink:0;
+}
+
+.product-name{
+    font-size:13px;
+    font-weight:700;
+    word-break:break-word;
+    line-height:1.3;
+}
+
+.stock-info{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    justify-content:center;
+    text-align:right;
+    gap:4px;
+}
+
+.status-pill{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:4px;
+    font-size:10px;
+    white-space:nowrap;
+    margin:0;
+}
+
+.stock-remaining{
+    margin:0;
+    font-size:10px;
+    white-space:nowrap;
+}
+
+
+
+  /* ==========================
+     CATEGORIES
+  ========================== */
+
+  .category-list{
+    padding:16px;
+  }
+
+  .category-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-height:65px;
+    padding:10px 12px;
+    border-radius:12px;
+    height:auto;
+  }
+
+  .category-item h4{
+    font-size:14px;
+    margin:0;
+  }
+
+  .category-item p{
+    font-size:11px;
+    margin-top:3px;
+  }
+
+  .category-arrow{
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    margin-left:auto;
+    flex-shrink:0;
+  }
+
+  .category-arrow svg{
+    width:18px;
+    height:18px;
+  }
+
+  .chart-panel{
+    width:100%;
+    overflow:hidden;
+}
+
+.chart-wrap{
+    width:100%;
+    max-width:100%;
+    overflow:hidden;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+#revenueChart{
+    width:100% !important;
+    max-width:100% !important;
+    display:block;
+}
+
+.home-dashboard{
+    overflow-x:hidden;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+}
+
+@media (min-width: 769px) {
+
+  .mobile-orders-list{
+    display:none;
+  }
+
+}
+
+</style>
+
+
+<section class="home-dashboard">
+  <section class="welcome-section">
+    <div>
+      <h1>Welcome back, {{ request.user.first_name|default:request.user.username }}!</h1>
+      <p>{{ store.name }}</p>
+    </div>
+  </section>
+
+  <section class="metric-grid">
+
+  <div class="metric-card">
+    <div class="metric-header">
+      <h3>Total Sales</h3>
+      <a class="report-link" href="#">View Report ↗</a>
+    </div>
+
+    <div class="metric-body">
+      <div>
+        <p class="metric-label">Accumulated Earnings</p>
+        <div class="metric-amount">
+          ${{ total_sales|floatformat:2 }}
+        </div>
+        <p class="metric-trend trend-up">
+          {{ completed_orders }} Completed
+        </p>
+      </div>
+
+      <div class="metric-icon-circle icon-orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <rect x="5" y="4" width="14" height="16" rx="3"/>
+          <path d="M9 4v4a3 3 0 0 0 6 0V4"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="time-tabs">
+      <span class="time-tab active">All Time</span>
+    </div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-header">
+      <h3>Total Profit</h3>
+      <a class="report-link" href="#">View Report ↗</a>
+    </div>
+
+    <div class="metric-body">
+      <div>
+        <p class="metric-label">Accumulated Profit</p>
+        <div class="metric-amount">
+          ${{ total_profit|floatformat:2 }}
+        </div>
+        <p class="metric-trend trend-up">
+          {{ pending_orders }} Pending
+        </p>
+      </div>
+
+      <div class="metric-icon-circle icon-gray">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <path d="M7 12h10"/>
+          <path d="M9 8h6"/>
+          <path d="M8 16h8"/>
+          <circle cx="12" cy="12" r="9"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="time-tabs">
+      <span class="time-tab active">All Time</span>
+    </div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-header">
+      <h3>Products</h3>
+      <a class="report-link" href="#">View Report ↗</a>
+    </div>
+
+    <div class="metric-body">
+      <div>
+        <p class="metric-label">Active Products</p>
+        <div class="metric-amount">
+          {{ my_products_count }}
+        </div>
+        <p class="metric-trend trend-up">
+          {{ total_orders }} Orders
+        </p>
+      </div>
+
+      <div class="metric-icon-circle icon-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <circle cx="9" cy="9" r="3"/>
+          <path d="M3.5 20a5.5 5.5 0 0 1 11 0"/>
+          <circle cx="17" cy="10" r="2.5"/>
+          <path d="M15.5 15.5A5 5 0 0 1 21 20"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="time-tabs">
+      <span class="time-tab active">All Time</span>
+    </div>
+  </div>
+
+</section>
+
+
+  <section class="dashboard-grid">
+
+    <div class="dashboard-left">
+
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <h3>Revenue Analytics</h3>
+
+          <div class="legend">
+            <span><i class="legend-dot legend-orange"></i> Sales</span>
+            <span><i class="legend-dot legend-blue"></i> Orders</span>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel orders-panel">
+        <div class="panel-header">
+          <h3>Recent Orders</h3>
+        </div>
+
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Profit</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {% for order in recent_orders %}
+            <tr>
+
+              <td>{{ forloop.counter }}</td>
+
+              <td>
+                {{ order.user.username }}
+              </td>
+
+              <td>
+                {{ order.created_at|date:"M d, Y" }}
+              </td>
+
+              <td>
+                ${{ order.customer_total|floatformat:2 }}
+              </td>
+
+              <td>
+                ${{ order.total_profit|floatformat:2 }}
+              </td>
+
+              <td>
+                {% if order.status == "completed" %}
+                  <span class="order-status-purchased">
+                    Completed
+                  </span>
+                {% else %}
+                  <span class="order-status-pending">
+                    {{ order.get_status_display }}
+                  </span>
+                {% endif %}
+              </td>
+
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6">
+                No orders found.
+              </td>
+            </tr>
+            {% endfor %}
+
+          </tbody>
+        </table>
+
+        <div class="mobile-orders-list">
+
+          {% for order in recent_orders %}
+          <div class="mobile-order-item">
+
+            <div>
+              <p class="mobile-order-title">
+                {{ order.user.username }}
+              </p>
+
+              <p class="mobile-order-date">
+                {{ order.created_at|date:"M d, Y" }}
+              </p>
+            </div>
+
+            <div>
+              <p class="mobile-order-price">
+                ${{ order.customer_total|floatformat:2 }}
+              </p>
+
+              <p>
+                {{ order.get_status_display }}
+              </p>
+            </div>
+
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dashboard-right">
+
+      <div class="panel trending-panel">
+        <div class="panel-header">
+          <h3>Trending Products</h3>
+        </div>
+
+        <div class="product-list">
+
+          {% for product in trending_products %}
+
+          <div class="product-item">
+
+            <span>{{ forloop.counter }}.</span>
+
+            {% if product.image %}
+              <img
+                class="product-thumb"
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+              >
+            {% endif %}
+
+            <div>
+              <p class="product-name">
+                {{ product.name }}
+              </p>
+
+              <p>
+                {{ product.sales_count }} Sales
+              </p>
+            </div>
+
+            <div class="stock-info">
+
+              {% if product.stock > 0 %}
+                <span class="status-pill status-in">
+                  In Stock
+                </span>
+              {% else %}
+                <span class="status-pill status-out">
+                  Out of Stock
+                </span>
+              {% endif %}
+
+
+
+              <p class="stock-remaining">
+                  {{ product.warehouse_product.remaining_stock }} Stocks Remaining
+              </p>
+
+            </div>
+
+          </div>
+
+          {% empty %}
+
+          <p style="padding:20px">
+            No products found.
+          </p>
+
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <div class="panel categories-panel">
+        <div class="panel-header">
+          <h3>Categories</h3>
+        </div>
+
+        <div class="category-list">
+
+          {% for category in categories %}
+
+          <div class="category-item category-blue">
+
+            {% if category.image %}
+              <img
+                class="product-thumb"
+                src="{{ category.image.url }}"
+                alt="{{ category.name }}"
+              >
+            {% endif %}
+
+            <div>
+              <h4>{{ category.name }}</h4>
+
+              <p>
+                {{ category.product_count }}
+                Product{{ category.product_count|pluralize }}
+              </p>
+            </div>
+
+            <span class="category-arrow arrow-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </span>
+
+          </div>
+
+          {% empty %}
+
+          <p style="padding:20px">
+            No categories found.
+          </p>
+
+          {% endfor %}
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+</section>
+
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+const canvas = document.getElementById("revenueChart");
+
+if (canvas) {
+
+    const ctx = canvas.getContext("2d");
+
+    const chartData = {
+
+        labels: {{ chart_labels|safe }},
+
+        sales: {{ chart_sales|safe }},
+
+        visitors: {{ chart_visitors|safe }}
+
+    };
+
+    function drawRevenueChart() {
+
+        const box = canvas.parentElement.getBoundingClientRect();
+
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = box.width * dpr;
+        canvas.height = box.height * dpr;
+
+        canvas.style.width = box.width + "px";
+        canvas.style.height = box.height + "px";
+
+        ctx.setTransform(
+            dpr,
+            0,
+            0,
+            dpr,
+            0,
+            0
+        );
+
+        const width = box.width;
+        const height = box.height;
+
+        const padding = {
+
+            left: 55,
+            right: 50,
+            top: 20,
+            bottom: 45
+
+        };
+
+        const chartWidth =
+            width -
+            padding.left -
+            padding.right;
+
+        const chartHeight =
+            height -
+            padding.top -
+            padding.bottom;
+
+        const allValues = [
+
+            ...chartData.sales,
+
+            ...chartData.visitors,
+
+            100
+
+        ];
+
+        const maxValue =
+            Math.max(...allValues);
+
+        const stepX =
+            chartData.labels.length > 0
+            ? chartWidth / chartData.labels.length
+            : chartWidth;
+
+        ctx.clearRect(
+            0,
+            0,
+            width,
+            height
+        );
+
+        // =========================
+        // GRID
+        // =========================
+
+        ctx.font = "12px Arial";
+
+        ctx.fillStyle = "#666";
+
+        ctx.strokeStyle = "#ececec";
+
+        ctx.lineWidth = 1;
+
+        ctx.setLineDash([4, 4]);
+
+        const gridLines = 5;
+
+        for (
+            let i = 0;
+            i <= gridLines;
+            i++
+        ) {
+
+            const value =
+                (maxValue / gridLines) * i;
+
+            const y =
+                padding.top +
+                chartHeight -
+                (value / maxValue) *
+                chartHeight;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                padding.left,
+                y
+            );
+
+            ctx.lineTo(
+                width - padding.right,
+                y
+            );
+
+            ctx.stroke();
+
+            ctx.textAlign = "right";
+
+            ctx.textBaseline = "middle";
+
+            ctx.fillText(
+
+                Math.round(value),
+
+                padding.left - 10,
+
+                y
+
+            );
+
+        }
+
+        ctx.setLineDash([]);
+
+        // =========================
+        // X AXIS
+        // =========================
+
+        ctx.strokeStyle = "#cfcfcf";
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            padding.left,
+            padding.top + chartHeight
+        );
+
+        ctx.lineTo(
+            width - padding.right,
+            padding.top + chartHeight
+        );
+
+        ctx.stroke();
+
+        // =========================
+        // MONTH LABELS
+        // =========================
+
+        ctx.textAlign = "center";
+
+        ctx.textBaseline = "top";
+
+        ctx.fillStyle = "#666";
+
+        chartData.labels.forEach(
+
+            (month, index) => {
+
+                const x =
+                    padding.left +
+                    (stepX / 2) +
+                    (index * stepX);
+
+                ctx.fillText(
+
+                    month,
+
+                    x,
+
+                    padding.top +
+                    chartHeight +
+                    12
+
+                );
+
+            }
+
+        );
+
+        function getPoint(
+            series,
+            index
+        ) {
+
+            return {
+
+                x:
+                    padding.left +
+                    (stepX / 2) +
+                    (index * stepX),
+
+                y:
+                    padding.top +
+                    chartHeight -
+                    (
+                        series[index] /
+                        maxValue
+                    ) *
+                    chartHeight
+
+            };
+
+        }
+
+        function drawLine(
+            series,
+            color
+        ) {
+
+            if (!series.length) {
+                return;
+            }
+
+            ctx.beginPath();
+
+            ctx.strokeStyle = color;
+
+            ctx.lineWidth = 2.5;
+
+            series.forEach(
+
+                (value, index) => {
+
+                    const point =
+                        getPoint(
+                            series,
+                            index
+                        );
+
+                    if (index === 0) {
+
+                        ctx.moveTo(
+                            point.x,
+                            point.y
+                        );
+
+                    } else {
+
+                        const prev =
+                            getPoint(
+                                series,
+                                index - 1
+                            );
+
+                        const cpX =
+                            (
+                                prev.x +
+                                point.x
+                            ) / 2;
+
+                        ctx.bezierCurveTo(
+
+                            cpX,
+
+                            prev.y,
+
+                            cpX,
+
+                            point.y,
+
+                            point.x,
+
+                            point.y
+
+                        );
+
+                    }
+
+                }
+
+            );
+
+            ctx.stroke();
+
+            series.forEach(
+
+                (value, index) => {
+
+                    const point =
+                        getPoint(
+                            series,
+                            index
+                        );
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+
+                        point.x,
+
+                        point.y,
+
+                        4,
+
+                        0,
+
+                        Math.PI * 2
+
+                    );
+
+                    ctx.fillStyle =
+                        "#ffffff";
+
+                    ctx.fill();
+
+                    ctx.strokeStyle =
+                        color;
+
+                    ctx.lineWidth = 2;
+
+                    ctx.stroke();
+
+                }
+
+            );
+
+        }
+
+        drawLine(
+            chartData.sales,
+            "#f77c1f"
+        );
+
+        drawLine(
+            chartData.visitors,
+            "#087cff"
+        );
+
+    }
+
+    drawRevenueChart();
+
+    window.addEventListener(
+        "resize",
+        drawRevenueChart
+    );
+
+}
+
+</script>
+
+{% endblock %}

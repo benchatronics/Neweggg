@@ -1,0 +1,352 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Customer Orders
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.orders-page{
+    width:100%;
+}
+
+.orders-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+}
+
+.orders-header h1{
+    font-size:34px;
+    font-weight:800;
+    color:#111;
+}
+
+.orders-header p{
+    margin-top:6px;
+    color:#777;
+}
+
+.back-btn{
+    background:#fff;
+    border-radius:10px;
+    padding:14px 20px;
+    text-decoration:none;
+    color:#111;
+    font-weight:700;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+    margin-bottom:24px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:16px;
+    padding:24px;
+}
+
+.stat-card span{
+    font-size:13px;
+    color:#888;
+    display:block;
+}
+
+.stat-card h2{
+    margin-top:12px;
+    font-size:28px;
+    color:#f77c1f;
+}
+
+.table-card{
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.staff-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.staff-table thead th{
+    padding:16px;
+    background:#fafafa;
+    text-align:left;
+    font-size:13px;
+    border-bottom:1px solid #eee;
+}
+
+.staff-table tbody td{
+    padding:18px 16px;
+    border-bottom:1px solid #f3f3f3;
+    font-size:14px;
+}
+
+.status-badge{
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.status-active{
+    background:#f3f4f6;
+    color:#555;
+}
+
+.status-notified{
+    background:#fff7e6;
+    color:#f77c1f;
+}
+
+.status-waiting{
+    background:#e8f4ff;
+    color:#1677ff;
+}
+
+.status-completed{
+    background:#ecfdf3;
+    color:#16a34a;
+}
+
+.status-cancelled{
+    background:#fef2f2;
+    color:#dc2626;
+}
+
+.view-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 14px;
+    border-radius:8px;
+    background:#f77c1f;
+    color:#fff;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+.empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:#888;
+}
+
+@media(max-width:768px){
+
+    .orders-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:14px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .table-card{
+        overflow-x:auto;
+    }
+
+    .staff-table{
+        min-width:1000px;
+    }
+
+}
+
+</style>
+
+<div class="orders-page">
+
+    <div class="orders-header">
+
+        <div>
+
+            <h1>
+                Customer Orders
+            </h1>
+
+            <p>
+                {{ customer.legal_name|default:customer.user.username }}
+                •
+                {{ customer.user.email }}
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'staff_dashboard:customer_detail' customer.user.id %}"
+            class="back-btn"
+        >
+            Back
+        </a>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Orders</span>
+            <h2>{{ total_carts }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Active</span>
+            <h2>{{ active_carts }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Awaiting Payment</span>
+            <h2>{{ awaiting_payment }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Completed</span>
+            <h2>{{ completed_carts }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Revenue</span>
+            <h2>${{ total_customer_spent }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        {% if carts %}
+
+        <table class="staff-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Store</th>
+
+                    <th>Items</th>
+
+                    <th>Customer Total</th>
+
+                    <th>Profit</th>
+
+                    <th>Status</th>
+
+                    <th>Created</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cart in carts %}
+
+                <tr>
+
+                    <td>
+                        #{{ cart.id }}
+                    </td>
+
+                    <td>
+                        {{ cart.store.name }}
+                    </td>
+
+                    <td>
+                        {{ cart.items.count }}
+                    </td>
+
+                    <td>
+                        ${{ cart.customer_total }}
+                    </td>
+
+                    <td>
+                        ${{ cart.total_profit }}
+                    </td>
+
+                    <td>
+
+                        {% if cart.status == "active" %}
+
+                        <span class="status-badge status-active">
+                            Active
+                        </span>
+
+                        {% elif cart.status == "customer_notified" %}
+
+                        <span class="status-badge status-notified">
+                            Awaiting Payment
+                        </span>
+
+                        {% elif cart.status == "waiting_approval" %}
+
+                        <span class="status-badge status-waiting">
+                            Waiting Approval
+                        </span>
+
+                        {% elif cart.status == "completed" %}
+
+                        <span class="status-badge status-completed">
+                            Completed
+                        </span>
+
+                        {% else %}
+
+                        <span class="status-badge status-cancelled">
+                            {{ cart.status }}
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ cart.created_at|date:"M d, Y" }}
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'orders:detail' cart.id %}"
+                            class="view-btn"
+                        >
+                            View
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            No orders found.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

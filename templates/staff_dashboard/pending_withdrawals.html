@@ -1,0 +1,327 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Pending Withdrawals
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.withdrawal-wrapper{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+/* =====================================
+HEADER
+===================================== */
+
+.withdrawal-header{
+    background:linear-gradient(
+        135deg,
+        #ff8c1a,
+        #ff6b00
+    );
+    color:#fff;
+    border-radius:24px;
+    padding:32px;
+    box-shadow:0 12px 30px rgba(255,107,0,.15);
+}
+
+.withdrawal-title{
+    font-size:34px;
+    font-weight:800;
+}
+
+.withdrawal-subtitle{
+    margin-top:8px;
+    color:rgba(255,255,255,.9);
+}
+
+/* =====================================
+TABLE CARD
+===================================== */
+
+.withdrawal-card{
+    background:#fff;
+    border-radius:24px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+    border:1px solid #ececec;
+}
+
+.withdrawal-table{
+    width:100%;
+    min-width:1100px;
+    border-collapse:collapse;
+}
+
+.withdrawal-table th{
+    background:#fafafa;
+    color:#374151;
+    font-size:14px;
+    font-weight:700;
+    padding:18px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.withdrawal-table td{
+    padding:18px;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.withdrawal-table tbody tr:hover{
+    background:#fafafa;
+}
+
+/* =====================================
+CUSTOMER
+===================================== */
+
+.customer-email{
+    font-weight:700;
+    color:#111827;
+}
+
+/* =====================================
+AMOUNT
+===================================== */
+
+.amount{
+    font-weight:800;
+    color:#ff6b00;
+}
+
+/* =====================================
+STATUS
+===================================== */
+
+.status-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    text-transform:capitalize;
+}
+
+.status-pending{
+    background:#fff7ed;
+    color:#ea580c;
+}
+
+.status-approved{
+    background:#eff6ff;
+    color:#2563eb;
+}
+
+.status-completed{
+    background:#ecfdf5;
+    color:#15803d;
+}
+
+.status-rejected{
+    background:#fef2f2;
+    color:#dc2626;
+}
+
+/* =====================================
+BUTTON
+===================================== */
+
+.review-btn{
+    background:#ff6b00;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition:.25s;
+}
+
+.review-btn:hover{
+    background:#e65f00;
+    transform:translateY(-2px);
+}
+
+/* =====================================
+EMPTY
+===================================== */
+
+.empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:#9ca3af;
+    font-weight:600;
+}
+
+/* =====================================
+MOBILE
+===================================== */
+
+@media(max-width:768px){
+
+    .withdrawal-header{
+        padding:24px;
+    }
+
+    .withdrawal-title{
+        font-size:26px;
+    }
+
+    .withdrawal-table th,
+    .withdrawal-table td{
+        white-space:nowrap;
+        padding:14px;
+        font-size:13px;
+    }
+
+    .review-btn{
+        font-size:12px;
+        padding:10px 14px;
+    }
+
+}
+
+</style>
+
+<div class="withdrawal-wrapper">
+
+
+<div class="withdrawal-header">
+
+    <div class="withdrawal-title">
+        Pending Withdrawals
+    </div>
+
+    <div class="withdrawal-subtitle">
+        Review and manage customer withdrawal requests.
+    </div>
+
+</div>
+
+<div class="withdrawal-card">
+
+    <table class="withdrawal-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Currency</th>
+                <th>Crypto</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for withdrawal in withdrawals %}
+
+            <tr>
+
+                <td class="customer-email">
+                    {{ withdrawal.user.email }}
+                </td>
+
+                <td class="amount">
+                    {{ withdrawal.transaction.currency_symbol }}
+                    {{ withdrawal.transaction.display_amount }}
+                </td>
+
+                <td>
+                    {{ withdrawal.transaction.display_currency }}
+                </td>
+
+                <td>
+                    {{ withdrawal.transaction.crypto_type }}
+                </td>
+
+                <td>
+
+                    {% if withdrawal.transaction.status == "completed" %}
+
+                        <span class="status-badge status-completed">
+                            Completed
+                        </span>
+
+                    {% elif withdrawal.transaction.status == "approved" %}
+
+                        <span class="status-badge status-approved">
+                            Approved
+                        </span>
+
+                    {% elif withdrawal.transaction.status == "rejected" %}
+
+                        <span class="status-badge status-rejected">
+                            Rejected
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge status-pending">
+                            {{ withdrawal.transaction.get_status_display }}
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+                    {{ withdrawal.transaction.created_at|date:"M d, Y H:i" }}
+                </td>
+
+                <td>
+
+                    <a
+                        href="{% url 'staff_dashboard:withdrawal_detail' withdrawal.id %}"
+                        class="review-btn"
+                    >
+                        Review Withdrawal
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7">
+
+                    <div class="empty-state">
+                        No pending withdrawals found.
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+</div>
+
+{% endblock %}

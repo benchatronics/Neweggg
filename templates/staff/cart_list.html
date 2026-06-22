@@ -1,0 +1,597 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+
+<style>
+
+.customer-carts-wrapper{
+
+    max-width:1200px;
+
+    margin:0 auto;
+
+}
+
+.customer-carts-header{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    margin-bottom:24px;
+
+}
+
+.customer-carts-title{
+
+    margin:0;
+
+    font-size:34px;
+
+    font-weight:800;
+
+    color:#111;
+
+}
+
+.customer-carts-subtitle{
+
+    margin-top:8px;
+
+    color:#777;
+
+    font-size:15px;
+
+}
+
+.customer-carts-count{
+
+    margin-top:18px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:140px;
+
+    height:42px;
+
+    padding:0 18px;
+
+    background:#f67f1f;
+
+    color:#fff;
+
+    border-radius:999px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+.customer-carts-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(380px,1fr));
+
+    gap:20px;
+
+}
+
+.customer-cart{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:24px;
+
+    transition:.25s ease;
+
+}
+
+.customer-cart:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.customer-cart-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+}
+
+.customer-user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.customer-avatar{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:50%;
+
+    background:#fff7ed;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#f67f1f;
+
+    font-size:22px;
+
+    font-weight:800;
+
+    flex-shrink:0;
+
+}
+
+.customer-name{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:#111;
+
+}
+
+.customer-email{
+
+    color:#777;
+
+    font-size:13px;
+
+    margin-top:4px;
+
+    word-break:break-word;
+
+}
+
+.status-badge{
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+}
+
+.status-notified{
+
+    background:#dcfce7;
+
+    color:#166534;
+
+}
+
+.status-pending{
+
+    background:#fff7ed;
+
+    color:#ea580c;
+
+}
+
+.customer-cart-divider{
+
+    height:1px;
+
+    background:#eeeeee;
+
+    margin:20px 0;
+
+}
+
+.customer-cart-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+}
+
+.cart-info{
+
+    background:#fafafa;
+
+    border-radius:14px;
+
+    padding:14px;
+
+}
+
+.cart-label{
+
+    display:block;
+
+    color:#888;
+
+    font-size:12px;
+
+    margin-bottom:6px;
+
+}
+
+.cart-value{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:#111;
+
+    word-break:break-word;
+
+}
+
+.view-cart-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:100%;
+
+    height:52px;
+
+    margin-top:18px;
+
+    background:#f67f1f;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    border-radius:14px;
+
+    font-weight:700;
+
+    transition:.25s ease;
+
+}
+
+.view-cart-btn:hover{
+
+    background:#e66e10;
+
+}
+
+.empty-cart{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:80px 30px;
+
+    text-align:center;
+
+}
+
+.empty-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:0 auto 20px;
+
+    border-radius:50%;
+
+    background:#fff7ed;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.empty-icon svg{
+
+    width:42px;
+
+    height:42px;
+
+    stroke:#f67f1f;
+
+}
+
+.empty-cart h3{
+
+    margin:0 0 10px;
+
+    color:#111;
+
+    font-size:24px;
+
+}
+
+.empty-cart p{
+
+    margin:0;
+
+    color:#777;
+
+}
+
+@media(max-width:768px){
+
+    .customer-carts-header{
+
+        padding:22px;
+
+    }
+
+    .customer-carts-title{
+
+        font-size:28px;
+
+    }
+
+    .customer-carts-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .customer-cart{
+
+        padding:18px;
+
+    }
+
+    .customer-cart-grid{
+
+        grid-template-columns:1fr 1fr;
+
+    }
+
+}
+
+</style>
+
+<div class="customer-carts-wrapper">
+
+
+<div class="customer-carts-header">
+
+    <h1 class="customer-carts-title">
+
+        Customer Carts
+
+    </h1>
+
+    <div class="customer-carts-subtitle">
+
+        Carts assigned to you
+
+    </div>
+
+    <div class="customer-carts-count">
+
+        {{ carts.count }}
+        Active Cart{{ carts.count|pluralize }}
+
+    </div>
+
+</div>
+
+{% if carts %}
+
+<div class="customer-carts-grid">
+
+    {% for cart in carts %}
+
+    <div class="customer-cart">
+
+        <div class="customer-cart-top">
+
+            <div class="customer-user">
+
+                <div class="customer-avatar">
+
+                    {{ cart.user.username|first|upper }}
+
+                </div>
+
+                <div>
+
+                    <div class="customer-name">
+
+                        {{ cart.user.username }}
+
+                    </div>
+
+                    <div class="customer-email">
+
+                        {{ cart.user.email }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                {% if cart.is_customer_notified %}
+
+                <span class="status-badge status-notified">
+
+                    Notified
+
+                </span>
+
+                {% else %}
+
+                <span class="status-badge status-pending">
+
+                    Pending
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="customer-cart-divider"></div>
+
+        <div class="customer-cart-grid">
+
+            <div class="cart-info">
+
+                <span class="cart-label">
+
+                    Store
+
+                </span>
+
+                <div class="cart-value">
+
+                    {{ cart.store.name }}
+
+                </div>
+
+            </div>
+
+            <div class="cart-info">
+
+                <span class="cart-label">
+
+                    Items
+
+                </span>
+
+                <div class="cart-value">
+
+                    {{ cart.total_items }}
+
+                </div>
+
+            </div>
+
+            <div class="cart-info">
+
+                <span class="cart-label">
+
+                    Quantity
+
+                </span>
+
+                <div class="cart-value">
+
+                    {{ cart.total_quantity }}
+
+                </div>
+
+            </div>
+
+            <div class="cart-info">
+
+                <span class="cart-label">
+
+                    Subtotal
+
+                </span>
+
+                <div class="cart-value">
+
+                    ${{ cart.customer_total }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <a
+            href="{% url 'cart:staff_cart_detail' cart.id %}"
+            class="view-cart-btn"
+        >
+
+            View Cart
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-cart">
+
+    <div class="empty-icon">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+
+            <path d="M3 4H5L6 9H19L21 6H7"/>
+
+            <circle cx="9" cy="20" r="1"/>
+
+            <circle cx="18" cy="20" r="1"/>
+
+        </svg>
+
+    </div>
+
+    <h3>
+
+        No Active Carts
+
+    </h3>
+
+    <p>
+
+        No customer carts are currently assigned to you.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}

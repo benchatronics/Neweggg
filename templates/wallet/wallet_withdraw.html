@@ -1,0 +1,1784 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Withdrawal{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   BASE
+===================================================== */
+
+*{
+  box-sizing:border-box;
+}
+
+.withdrawal-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  padding:28px 18px 40px;
+}
+
+.withdrawal-card{
+  width:100%;
+  max-width:980px;
+  border:1px solid #e7e7e7;
+  border-radius:20px;
+  background:#f8f8f8;
+  padding:42px 44px 50px;
+}
+
+/* =====================================================
+   TOP
+===================================================== */
+
+.withdrawal-top{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:34px;
+}
+
+.withdrawal-back{
+  position:absolute;
+  left:0;
+  width:86px;
+  height:42px;
+  border:none;
+  border-radius:10px;
+  background:#1677ff;
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.withdrawal-title{
+  font-size:28px;
+  font-weight:600;
+  color:#111;
+  margin:0;
+}
+
+/* =====================================================
+   BALANCE
+===================================================== */
+
+.balance-card{
+  width:100%;
+  border-radius:18px;
+  background:linear-gradient(
+    90deg,
+    #0a4b9f 0%,
+    #0057c9 100%
+  );
+  padding:24px 30px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.balance-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  font-size:18px;
+  font-weight:500;
+}
+
+.balance-label svg{
+  width:20px;
+  height:20px;
+}
+
+.balance-amount{
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+.balance-amount h2{
+  margin:0;
+  font-size:74px;
+  line-height:1;
+  font-weight:800;
+  letter-spacing:-3px;
+  color:#fff;
+}
+
+.balance-amount .eye-icon{
+  width:22px;
+  height:22px;
+}
+
+/* =========================================
+   MODERN BALANCE TOGGLE
+========================================= */
+
+.balance-toggle{
+  width:44px;
+  height:44px;
+  border:none;
+  border-radius:12px;
+  background:rgba(255,255,255,0.14);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:.25s ease;
+  padding:0;
+  flex-shrink:0;
+}
+
+.balance-toggle:hover{
+  background:rgba(255,255,255,0.22);
+  transform:scale(1.05);
+}
+
+.balance-toggle:active{
+  transform:scale(.96);
+}
+
+.eye-icon{
+  width:22px;
+  height:22px;
+  color:#fff;
+  transition:.25s ease;
+}
+/* =====================================================
+   TITLES
+===================================================== */
+
+.section-title{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+  color:#202020;
+}
+
+.section-subtitle{
+  margin-top:6px;
+  margin-bottom:0;
+  font-size:14px;
+  color:#b7b7b7;
+}
+
+/* =====================================================
+   AMOUNT
+===================================================== */
+
+.amount-row{
+  margin-top:28px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:28px;
+}
+
+.amount-value{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:flex-end;
+  overflow:hidden;
+}
+
+.currency-symbol{
+  font-size:64px;
+  line-height:.9;
+  font-weight:700;
+  letter-spacing:-3px;
+  color:#111;
+  flex-shrink:0;
+}
+
+.amount-input{
+  width:100%;
+  min-width:0;
+  border:none;
+  background:transparent;
+  outline:none;
+  padding:0;
+  margin:0;
+  font-size:64px;
+  line-height:.9;
+  font-weight:700;
+  letter-spacing:-3px;
+  color:#111;
+}
+
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button{
+  -webkit-appearance:none;
+  margin:0;
+}
+
+.amount-input[type=number]{
+  -moz-appearance:textfield;
+}
+
+.amount-divider{
+  width:100%;
+  max-width:470px;
+  margin:20px auto 0;
+  border-bottom:1px solid #d8d8d8;
+}
+
+/* =====================================================
+   CURRENCY
+===================================================== */
+
+.currency-select-wrapper{
+  position:relative;
+  flex-shrink:0;
+}
+
+.currency-select{
+  border:none;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  padding:0;
+}
+
+.currency-flag{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid #ddd;
+}
+
+.currency-select span{
+  font-size:18px;
+  font-weight:500;
+  color:#222;
+}
+
+.currency-select svg{
+  width:18px;
+  height:18px;
+}
+
+.currency-dropdown{
+  position:absolute;
+  top:58px;
+  left:0;
+  width:150px;
+  background:#fff;
+  border-radius:14px;
+  border:1px solid #e5e5e5;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  overflow:hidden;
+  display:none;
+  z-index:9999;
+}
+
+.currency-dropdown.show{
+  display:block;
+}
+
+.currency-option{
+  padding:14px 16px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.currency-option:hover{
+  background:#f5f5f5;
+}
+
+/* =====================================================
+   QUICK AMOUNTS
+===================================================== */
+
+.quick-amounts{
+  margin-top:22px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.quick-amounts button{
+  height:44px;
+  padding:0 18px;
+  border:none;
+  border-radius:10px;
+  background:#e8f3ff;
+  color:#1677ff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+.wallet-section,
+.method-section,
+.pin-section{
+  margin-top:42px;
+}
+
+.wallet-input,
+.pin-input{
+  width:100%;
+  height:52px;
+  border:none;
+  border-bottom:1px solid #d8d8d8;
+  background:transparent;
+  outline:none;
+  font-size:18px;
+  color:#555;
+  padding:0;
+}
+
+/* =====================================================
+   METHODS
+===================================================== */
+
+.methods-grid{
+  margin-top:20px;
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.method-card{
+  width:138px;
+  height:88px;
+  border-radius:12px;
+  background:#fff;
+  border:1px solid #dadada;
+  position:relative;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.method-card.active{
+  border:2px solid #f7931a;
+}
+
+.method-card span{
+  font-size:18px;
+  font-weight:500;
+  color:#b5b5b5;
+}
+
+.method-card.active span{
+  color:#202020;
+}
+
+.method-check{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  border:1px solid #d6d6d6;
+}
+
+.method-card.active .method-check{
+  border-color:#f7931a;
+}
+
+.method-card.active .method-check::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#f7931a;
+  transform:translate(-50%, -50%);
+}
+
+/* =====================================================
+   SLIDER
+===================================================== */
+
+.withdraw-action{
+  margin-top:46px;
+  display:flex;
+  justify-content:center;
+}
+
+.withdraw-slider{
+  position:relative;
+  width:100%;
+  max-width:380px;
+  height:70px;
+  border-radius:14px;
+  background:#f8eee5;
+  overflow:hidden;
+  user-select:none;
+  touch-action:pan-y;
+}
+
+.withdraw-slider .track-fill{
+  position:absolute;
+  inset:0 auto 0 0;
+  width:70px;
+  background:#f7931a;
+}
+
+.withdraw-slider .track-handle{
+  position:absolute;
+  top:0;
+  left:0;
+  width:70px;
+  height:70px;
+  background:#f7931a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  z-index:2;
+}
+
+.withdraw-slider .track-label{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:17px;
+  font-weight:700;
+  color:#202020;
+  pointer-events:none;
+}
+
+.withdraw-slider .track-handle svg{
+  width:22px;
+  height:22px;
+}
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+.alert-box{
+  margin-bottom:20px;
+  background:#fff3cd;
+  color:#856404;
+  padding:14px 16px;
+  border-radius:12px;
+  font-size:14px;
+}
+
+.error-box{
+  margin-bottom:20px;
+  background:#ffe5e5;
+  color:#c62828;
+  padding:14px 16px;
+  border-radius:12px;
+  font-size:14px;
+}
+
+/* =====================================================
+   PIN MODAL
+===================================================== */
+
+.pin-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+  padding:20px;
+}
+
+.pin-modal{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:24px;
+  padding:34px 26px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.pin-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.pin-title svg{
+  width:28px;
+  height:28px;
+}
+
+.pin-title h2{
+  font-size:26px;
+  font-weight:700;
+  color:#111;
+}
+
+.pin-subtitle{
+  margin-top:12px;
+  text-align:center;
+  color:#666;
+  font-size:15px;
+}
+
+.pin-boxes{
+  margin-top:24px;
+  display:flex;
+  gap:10px;
+}
+
+.pin-box{
+  width:48px;
+  height:54px;
+  border-radius:10px;
+  background:#f2f2f2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.pin-box.filled::after{
+  content:"";
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:#111;
+}
+
+.pin-keypad{
+  margin-top:28px;
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.pin-key{
+  height:58px;
+  border:none;
+  border-radius:14px;
+  background:#f7f7f7;
+  font-size:22px;
+  font-weight:600;
+  color:#111;
+  cursor:pointer;
+}
+
+.pin-key:active{
+  transform:scale(.96);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width:768px){
+
+  .withdrawal-wrapper{
+    padding:12px 0 110px;
+  }
+
+  .withdrawal-card{
+    width:100%;
+    max-width:none;
+    border:none;
+    border-radius:0;
+    background:transparent;
+    padding:18px 16px 34px;
+  }
+
+  .withdrawal-top{
+    margin-bottom:22px;
+  }
+
+  .withdrawal-back{
+    width:82px;
+    height:42px;
+    font-size:17px;
+  }
+
+  .withdrawal-title{
+    font-size:26px;
+  }
+
+  .balance-card{
+    padding:20px 16px;
+    margin-bottom:30px;
+  }
+
+  .balance-label{
+    font-size:15px;
+    gap:8px;
+  }
+
+  .balance-label svg{
+    width:18px;
+    height:18px;
+  }
+
+  .balance-amount{
+    margin-top:10px;
+    gap:8px;
+  }
+
+  .balance-amount h2{
+    font-size:42px;
+    letter-spacing:-2px;
+  }
+
+  .balance-amount svg{
+    width:20px;
+    height:20px;
+  }
+
+  .section-title{
+    font-size:18px;
+  }
+
+  .section-subtitle{
+    font-size:14px;
+  }
+
+  .amount-row{
+    margin-top:24px;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  .currency-symbol{
+    font-size:48px;
+    letter-spacing:-2px;
+  }
+
+  .amount-input{
+    font-size:48px;
+    letter-spacing:-2px;
+  }
+
+  .currency-select{
+    gap:8px;
+  }
+
+  .currency-flag{
+    width:38px;
+    height:38px;
+  }
+
+  .currency-select span{
+    font-size:17px;
+  }
+
+  .quick-amounts{
+    gap:10px;
+    justify-content:flex-start;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding-bottom:4px;
+  }
+
+  .quick-amounts::-webkit-scrollbar{
+    display:none;
+  }
+
+  .quick-amounts button{
+    flex-shrink:0;
+  }
+
+  .wallet-section,
+  .method-section{
+    margin-top:34px;
+  }
+
+  .wallet-input,
+  .pin-input{
+    height:48px;
+    font-size:16px;
+  }
+
+  .methods-grid{
+    gap:10px;
+    flex-wrap:nowrap;
+  }
+
+  .method-card{
+    width:104px;
+    height:80px;
+    padding:10px;
+    flex-shrink:0;
+  }
+
+  .method-card span{
+    font-size:13px;
+  }
+
+  .withdraw-action{
+    margin-top:40px;
+  }
+
+  .withdraw-slider{
+    height:64px;
+    max-width:none;
+  }
+
+  .withdraw-slider .track-fill,
+  .withdraw-slider .track-handle{
+    width:64px;
+    height:64px;
+  }
+
+  .withdraw-slider .track-label{
+    font-size:17px;
+  }
+
+  .pin-modal{
+    max-width:360px;
+    border-radius:22px;
+    padding:28px 20px;
+  }
+
+  .pin-title h2{
+    font-size:24px;
+  }
+
+  .pin-box{
+    width:42px;
+    height:48px;
+  }
+
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width:480px){
+
+  .withdrawal-card{
+    padding:18px 14px 34px;
+  }
+
+  .currency-symbol{
+    font-size:44px;
+  }
+
+  .amount-input{
+    font-size:44px;
+  }
+
+  .balance-amount h2{
+    font-size:38px;
+  }
+
+}
+
+</style>
+
+<form method="POST" id="withdrawForm">
+  {% csrf_token %}
+
+  <input
+  type="hidden"
+  name="pin"
+  id="hiddenPinInput"
+>
+
+  <input type="hidden" name="crypto_type" id="cryptoTypeInput" value="{{ form.crypto_type.value|default:'BTC' }}">
+  <input
+  type="hidden"
+  name="display_currency"
+  id="displayCurrencyInput"
+  value="{{ form.display_currency.value|default:'USD' }}"
+>
+  <div class="withdrawal-wrapper">
+    <div class="withdrawal-card">
+
+      <div class="withdrawal-top">
+        <button type="button" class="withdrawal-back" onclick="history.back()">Back</button>
+        <h1 class="withdrawal-title">Withdrawal</h1>
+      </div>
+
+      <div class="balance-card">
+        <div class="balance-label">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="6" width="16" height="12" rx="2" stroke="white" stroke-width="1.8"/>
+            <path d="M15 12H20" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="15" cy="12" r="1" fill="white"/>
+          </svg>
+          <span>Available Balance:</span>
+        </div>
+
+        <div class="balance-amount">
+
+
+<h2 id="balanceText">
+
+  <span id="balanceSymbol">
+    $
+  </span>
+
+  <span id="balanceValue">
+    {{ wallet.available_balance|floatformat:2 }}
+  </span>
+
+</h2>
+
+  <button
+  type="button"
+  id="toggleBalance"
+  class="balance-toggle"
+  aria-label="Toggle balance visibility"
+>
+
+  <!-- OPEN EYE -->
+  <svg
+    id="eyeOpen"
+    class="eye-icon"
+    viewBox="0 0 24 24"
+    fill="none"
+  >
+    <path
+      d="M2 12S5.5 5 12 5s10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <circle
+      cx="12"
+      cy="12"
+      r="3"
+      stroke="currentColor"
+      stroke-width="2"
+    />
+  </svg>
+
+  <!-- CLOSED EYE -->
+  <svg
+    id="eyeClosed"
+    class="eye-icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    style="display:none;"
+  >
+
+    <path
+      d="M3 3L21 21"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M10.58 10.58A2 2 0 0013.42 13.42"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M9.88 5.09A10.94 10.94 0 0112 5C17 5 20.27 8.11 22 12C21.18 13.73 20 15.2 18.54 16.4"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M6.23 6.23C4.48 7.54 3.04 9.48 2 12C4 16 7.5 19 12 19C13.88 19 15.6 18.5 17.1 17.63"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+  </svg>
+
+</button>
+
+</div>
+
+      </div>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="{% if message.tags == 'error' %}error-box{% else %}alert-box{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% if form.errors %}
+
+        {% if form.errors %}
+
+  <div class="error-box">
+
+    {% for field in form %}
+
+      {% for error in field.errors %}
+
+        <div>
+          {{ field.label }}:
+          {{ error }}
+        </div>
+
+      {% endfor %}
+
+    {% endfor %}
+
+    {% for error in form.non_field_errors %}
+
+      <div>{{ error }}</div>
+
+    {% endfor %}
+
+  </div>
+
+{% endif %}
+
+      {% endif %}
+
+      <div class="amount-section">
+        <h3 class="section-title">Set amount</h3>
+        <p class="section-subtitle">How much would you like to withdraw?</p>
+
+        <div class="amount-row">
+
+  <!-- ========================= -->
+  <!-- AMOUNT -->
+  <!-- ========================= -->
+
+  <div class="amount-value">
+
+    <span
+      class="currency-symbol"
+      id="currencySymbol"
+    >
+      $
+    </span>
+
+    <input
+      type="number"
+      step="0.01"
+      min="1"
+      name="amount"
+      id="amountInput"
+      class="amount-input"
+      value="{{ form.amount.value|default:'' }}"
+      autocomplete="off"
+    >
+
+  </div>
+
+  <!-- ========================= -->
+  <!-- CURRENCY -->
+  <!-- ========================= -->
+
+  <div class="currency-select-wrapper">
+
+    <button
+      type="button"
+      class="currency-select"
+      id="currencyToggle"
+    >
+
+      <img
+        src="https://flagcdn.com/us.svg"
+        id="currencyFlag"
+        class="currency-flag"
+      >
+
+      <span id="currencyText">
+        USD
+      </span>
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M6 9L12 15L18 9"
+          stroke="#222"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+    </button>
+
+    <!-- ===================== -->
+    <!-- DROPDOWN -->
+    <!-- ===================== -->
+
+    <div
+      class="currency-dropdown"
+      id="currencyDropdown"
+    >
+
+      <div
+        class="currency-option"
+        data-code="USD"
+        data-symbol="$"
+        data-flag="https://flagcdn.com/us.svg"
+      >
+        🇺🇸 USD
+      </div>
+
+      <div
+        class="currency-option"
+        data-code="EUR"
+        data-symbol="€"
+        data-flag="https://flagcdn.com/eu.svg"
+      >
+        🇪🇺 EUR
+      </div>
+
+      <div
+        class="currency-option"
+        data-code="GBP"
+        data-symbol="£"
+        data-flag="https://flagcdn.com/gb.svg"
+      >
+        🇬🇧 GBP
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+        <div class="amount-divider"></div>
+
+        <div class="quick-amounts">
+
+  <button
+    type="button"
+    class="quick-btn"
+    data-amount="10"
+    onclick="setAmount(10)"
+  >
+    $10.00
+  </button>
+
+  <button
+    type="button"
+    class="quick-btn"
+    data-amount="50"
+    onclick="setAmount(50)"
+  >
+    $50.00
+  </button>
+
+  <button
+    type="button"
+    class="quick-btn"
+    data-amount="100"
+    onclick="setAmount(100)"
+  >
+    $100.00
+  </button>
+
+  <button
+    type="button"
+    class="quick-btn"
+    data-amount="500"
+    onclick="setAmount(500)"
+  >
+    $500.00
+  </button>
+
+</div>
+      </div>
+
+      <div class="wallet-section">
+        <h3 class="section-title">Wallet Address</h3>
+        <input
+          type="text"
+          name="wallet_address"
+          class="wallet-input"
+          placeholder="Enter wallet address"
+          value="{{ form.wallet_address.value|default:'' }}"
+          autocomplete="off"
+        >
+      </div>
+
+
+
+
+
+      <div class="method-section">
+        <h3 class="section-title">Withdrawal method</h3>
+
+        <div class="methods-grid">
+          <div class="method-card active" data-crypto="BTC">
+            <span>Bitcoin</span>
+            <div class="method-check"></div>
+          </div>
+
+          <div class="method-card" data-crypto="ETH">
+            <span>Ethereum</span>
+            <div class="method-check"></div>
+          </div>
+
+          <div class="method-card" data-crypto="USDT">
+            <span>Usdt</span>
+            <div class="method-check"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="withdraw-action">
+        <div class="withdraw-slider" id="withdrawSlider">
+          <div class="track-fill" id="trackFill"></div>
+          <div class="track-handle" id="trackHandle">
+            <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+              <path d="M8 6L14 12L8 18" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 6L19 12L13 18" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="track-label">Slide to withdraw</div>
+        </div>
+        <button type="submit" id="realSubmit" hidden>Submit</button>
+      </div>
+
+    </div>
+  </div>
+</form>
+
+<!-- ===================================== -->
+<!-- PIN MODAL -->
+<!-- ===================================== -->
+
+{{ usd_balance|json_script:"usd-balance" }}
+{{ eur_rate|json_script:"eur-rate" }}
+{{ gbp_rate|json_script:"gbp-rate" }}
+<div
+  class="pin-overlay"
+  id="pinOverlay"
+  style="display:none;"
+>
+
+  <div class="pin-modal">
+
+    <div class="pin-title">
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M20 7L10 17L4 11"
+          stroke="#28A745"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <h2>
+        PIN Verification
+      </h2>
+
+    </div>
+
+    <p class="pin-subtitle">
+      Enter your 6-digit PIN to authorize withdrawal
+    </p>
+
+    <!-- PIN BOXES -->
+
+    <div
+      class="pin-boxes"
+      id="pinBoxes"
+    >
+
+      <div class="pin-box"></div>
+      <div class="pin-box"></div>
+      <div class="pin-box"></div>
+      <div class="pin-box"></div>
+      <div class="pin-box"></div>
+      <div class="pin-box"></div>
+
+    </div>
+
+    <!-- KEYPAD -->
+
+    <div class="pin-keypad">
+
+      <button class="pin-key" data-key="1">1</button>
+      <button class="pin-key" data-key="2">2</button>
+      <button class="pin-key" data-key="3">3</button>
+
+      <button class="pin-key" data-key="4">4</button>
+      <button class="pin-key" data-key="5">5</button>
+      <button class="pin-key" data-key="6">6</button>
+
+      <button class="pin-key" data-key="7">7</button>
+      <button class="pin-key" data-key="8">8</button>
+      <button class="pin-key" data-key="9">9</button>
+
+      <button
+        class="pin-key"
+        id="backspacePin"
+      >
+        ←
+      </button>
+
+      <button class="pin-key" data-key="0">
+        0
+      </button>
+
+      <button
+        class="pin-key"
+        id="clearPin"
+      >
+        ✕
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+  // =========================================
+  // CURRENCY SYSTEM
+  // =========================================
+
+  const currencyToggle =
+    document.getElementById(
+      'currencyToggle'
+    );
+
+  const currencyDropdown =
+    document.getElementById(
+      'currencyDropdown'
+    );
+
+  const currencyOptions =
+    document.querySelectorAll(
+      '.currency-option'
+    );
+
+  const currencyText =
+    document.getElementById(
+      'currencyText'
+    );
+
+  const currencyFlag =
+    document.getElementById(
+      'currencyFlag'
+    );
+
+  const currencySymbol =
+    document.getElementById(
+      'currencySymbol'
+    );
+
+  const displayCurrencyInput =
+    document.getElementById(
+      'displayCurrencyInput'
+    );
+
+  // =========================================
+  // TOGGLE DROPDOWN
+  // =========================================
+
+  currencyToggle.addEventListener(
+    'click',
+    function(){
+
+      currencyDropdown.classList.toggle(
+        'show'
+      );
+
+    }
+  );
+
+  // =========================================
+  // SELECT CURRENCY
+  // =========================================
+
+  currencyOptions.forEach(option => {
+
+    option.addEventListener(
+      'click',
+      function(){
+
+        const code =
+          option.dataset.code;
+
+        const symbol =
+          option.dataset.symbol;
+
+        const flag =
+          option.dataset.flag;
+
+        // =====================================
+        // UPDATE CURRENCY DISPLAY
+        // =====================================
+
+        currencyText.innerText =
+          code;
+
+        currencySymbol.innerText =
+          symbol;
+
+        currencyFlag.src =
+          flag;
+
+        // =====================================
+        // UPDATE HIDDEN INPUT
+        // =====================================
+
+        displayCurrencyInput.value =
+          code;
+
+        // =====================================
+        // UPDATE BALANCE SYMBOL
+        // =====================================
+
+        document.getElementById(
+          'balanceSymbol'
+        ).innerText = symbol;
+
+        // =====================================
+        // CONVERT BALANCE
+        // =====================================
+
+        const usdBalance =
+          parseFloat(
+            JSON.parse(
+              document.getElementById(
+                'usd-balance'
+              ).textContent
+            )
+          );
+
+        const eurRate =
+          parseFloat(
+            JSON.parse(
+              document.getElementById(
+                'eur-rate'
+              ).textContent
+            )
+          );
+
+        const gbpRate =
+          parseFloat(
+            JSON.parse(
+              document.getElementById(
+                'gbp-rate'
+              ).textContent
+            )
+          );
+
+        let convertedBalance =
+          usdBalance;
+
+        if(code === 'EUR'){
+
+          convertedBalance =
+            usdBalance / eurRate;
+
+        }
+        else if(code === 'GBP'){
+
+          convertedBalance =
+            usdBalance / gbpRate;
+
+        }
+
+        document.getElementById(
+          'balanceValue'
+        ).innerText =
+          convertedBalance.toFixed(2);
+
+        // =====================================
+        // UPDATE QUICK BUTTONS
+        // =====================================
+
+        document.querySelectorAll(
+          '.quick-btn'
+        ).forEach(button => {
+
+          const amount =
+            button.dataset.amount;
+
+          button.innerHTML =
+            `${symbol}${parseFloat(amount).toFixed(2)}`;
+
+        });
+
+        // =====================================
+        // CLOSE DROPDOWN
+        // =====================================
+
+        currencyDropdown.classList.remove(
+          'show'
+        );
+
+      }
+    );
+
+  });
+
+  // =========================================
+  // CLOSE WHEN CLICK OUTSIDE
+  // =========================================
+
+  document.addEventListener(
+    'click',
+    function(e){
+
+      if(
+        !currencyToggle.contains(e.target)
+        &&
+        !currencyDropdown.contains(e.target)
+      ){
+
+        currencyDropdown.classList.remove(
+          'show'
+        );
+
+      }
+
+    }
+  );
+
+</script>
+
+
+<script>
+  const cryptoInput = document.getElementById('cryptoTypeInput');
+  const methodCards = document.querySelectorAll('.method-card');
+  const amountInput = document.getElementById('amountInput');
+
+  methodCards.forEach(card => {
+    card.addEventListener('click', function () {
+      methodCards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      cryptoInput.value = card.dataset.crypto;
+    });
+  });
+
+function setAmount(amount) {
+
+  amountInput.value = parseFloat(
+    amount
+  ).toFixed(2);
+
+}
+  // ==========================
+  // SLIDE TO WITHDRAW
+  // ==========================
+  const slider = document.getElementById('withdrawSlider');
+  const handle = document.getElementById('trackHandle');
+  const fill = document.getElementById('trackFill');
+  const submitBtn = document.getElementById('realSubmit');
+
+  let dragging = false;
+  let startX = 0;
+  let currentX = 0;
+  let maxX = 0;
+  let handleWidth = 0;
+
+  function resetSlider() {
+    handle.style.transform = 'translateX(0px)';
+    fill.style.width = handleWidth + 'px';
+    currentX = 0;
+  }
+
+  function updateMax() {
+    const rect = slider.getBoundingClientRect();
+    handleWidth = handle.offsetWidth;
+    maxX = rect.width - handleWidth;
+    fill.style.width = handleWidth + 'px';
+  }
+
+  function setPosition(x) {
+    currentX = Math.max(0, Math.min(x, maxX));
+    handle.style.transform = `translateX(${currentX}px)`;
+    fill.style.width = `${handleWidth + currentX}px`;
+  }
+
+  function completeIfReady() {
+    if (currentX >= maxX * 0.82) {
+      fill.style.width = '100%';
+      handle.style.transform = `translateX(${maxX}px)`;
+const form =
+  document.getElementById(
+    'withdrawForm'
+  );
+
+if(form.checkValidity()){
+
+  openPinModal();
+
+}else{
+
+  form.reportValidity();
+
+  resetSlider();
+
+}
+
+    } else {
+      resetSlider();
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    updateMax();
+    resetSlider();
+  });
+
+  slider.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    slider.setPointerCapture(e.pointerId);
+    updateMax();
+    startX = e.clientX;
+  });
+
+  slider.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    setPosition(dx);
+  });
+
+  slider.addEventListener('pointerup', () => {
+    dragging = false;
+    completeIfReady();
+  });
+
+  slider.addEventListener('pointercancel', () => {
+    dragging = false;
+    resetSlider();
+  });
+
+  updateMax();
+  resetSlider();
+</script>
+
+<script>
+
+  // =====================================
+  // PIN SYSTEM
+  // =====================================
+
+  const pinOverlay =
+    document.getElementById(
+      'pinOverlay'
+    );
+
+  const pinBoxes =
+    document.querySelectorAll(
+      '.pin-box'
+    );
+
+  const pinKeys =
+    document.querySelectorAll(
+      '.pin-key[data-key]'
+    );
+
+  const hiddenPinInput =
+    document.getElementById(
+      'hiddenPinInput'
+    );
+
+  let currentPin = '';
+
+  // OPEN
+
+  function openPinModal(){
+
+    pinOverlay.style.display = 'flex';
+
+  }
+
+  // UPDATE UI
+
+  function updatePinBoxes(){
+
+    pinBoxes.forEach((box,index)=>{
+
+      if(index < currentPin.length){
+
+        box.classList.add('filled');
+
+      }else{
+
+        box.classList.remove('filled');
+
+      }
+
+    });
+
+  }
+
+  // NUMBER KEYS
+
+  pinKeys.forEach(key=>{
+
+    key.addEventListener(
+      'click',
+      function(){
+
+        if(currentPin.length >= 6){
+          return;
+        }
+
+        currentPin += key.dataset.key;
+
+        updatePinBoxes();
+
+        // AUTO SUBMIT
+
+        if(currentPin.length === 6){
+
+          hiddenPinInput.value =
+            currentPin;
+
+          setTimeout(()=>{
+
+            const form =
+              document.getElementById(
+                'withdrawForm'
+              );
+
+            form.requestSubmit();
+
+          },300);
+
+        }
+
+      }
+    );
+
+  });
+
+  // BACKSPACE
+
+  document.getElementById(
+    'backspacePin'
+  ).addEventListener(
+    'click',
+    function(){
+
+      currentPin =
+        currentPin.slice(0,-1);
+
+      updatePinBoxes();
+
+    }
+  );
+
+  // CLEAR
+
+  document.getElementById(
+    'clearPin'
+  ).addEventListener(
+    'click',
+    function(){
+
+      currentPin = '';
+
+      updatePinBoxes();
+
+    }
+  );
+
+</script>
+<script>
+
+  const toggleBalance =
+    document.getElementById(
+      'toggleBalance'
+    );
+
+  const balanceText =
+    document.getElementById(
+      'balanceText'
+    );
+
+  const eyeOpen =
+    document.getElementById(
+      'eyeOpen'
+    );
+
+  const eyeClosed =
+    document.getElementById(
+      'eyeClosed'
+    );
+
+  let balanceVisible = true;
+
+  const originalBalance =
+    balanceText.innerText;
+
+  toggleBalance.addEventListener(
+    'click',
+    function(){
+
+      balanceVisible =
+        !balanceVisible;
+
+      if(balanceVisible){
+
+        balanceText.innerText =
+          originalBalance;
+
+        eyeOpen.style.display =
+          'block';
+
+        eyeClosed.style.display =
+          'none';
+
+      }else{
+
+        balanceText.innerText =
+          '••••••';
+
+        eyeOpen.style.display =
+          'none';
+
+        eyeClosed.style.display =
+          'block';
+
+      }
+
+    }
+  );
+
+</script>
+
+{% endblock %}

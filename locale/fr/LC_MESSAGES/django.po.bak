@@ -1,0 +1,117 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-29 04:22+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: Newegg/languages.py:4
+msgid "English"
+msgstr "Anglais"
+
+#: Newegg/languages.py:5
+msgid "French"
+msgstr "Français"
+
+#: Newegg/languages.py:6
+msgid "German"
+msgstr "Allemand"
+
+#: Newegg/languages.py:7
+msgid "Spanish"
+msgstr "Espagnol"
+
+#: Newegg/languages.py:8
+msgid "Arabic"
+msgstr "arabe"
+
+#: Newegg/languages.py:9
+msgid "Portuguese"
+msgstr "portugais"
+
+#: Newegg/languages.py:10
+msgid "Italian"
+msgstr "italien"
+
+#: Newegg/languages.py:11
+msgid "Yoruba"
+msgstr "Yorouba"
+
+#: Newegg/languages.py:12
+msgid "Igbo"
+msgstr "Igbo"
+
+#: Newegg/languages.py:13
+msgid "Hausa"
+msgstr "Haoussa"
+
+#: templates/staff/marketplace.html:368
+msgid "Category"
+msgstr "Catégorie"
+
+#: templates/staff/marketplace.html:377
+msgid "All Categories"
+msgstr "Toutes les catégories"
+
+#: templates/staff/marketplace.html:401
+msgid "Price"
+msgstr "Prix"
+
+#: templates/staff/marketplace.html:410
+msgid "All Prices"
+msgstr "Tous les prix"
+
+#: templates/staff/marketplace.html:419
+msgid "$0 - $500"
+msgstr "0 $ - 500 $"
+
+#: templates/staff/marketplace.html:428
+msgid "$500 - $1000"
+msgstr "500 $ - 1 000 $"
+
+#: templates/staff/marketplace.html:437
+msgid "$1000+"
+msgstr "1 000 $+"
+
+#: templates/staff/marketplace.html:498
+#, python-format
+msgid "By %(store_name)s"
+msgstr "Par %(store_name)s"
+
+#: templates/staff/marketplace.html:582 templates/staff/marketplace.html:984
+#: templates/staff/marketplace.html:1021 templates/staff/marketplace.html:1061
+msgid "Add to cart"
+msgstr "Ajouter au panier"
+
+#: templates/staff/marketplace.html:596
+msgid "No products found."
+msgstr "Aucun produit trouvé."
+
+#: templates/staff/marketplace.html:823
+msgid "Adding..."
+msgstr "Ajout..."
+
+#: templates/staff/marketplace.html:934
+msgid "Invalid JSON Response:"
+msgstr "Réponse JSON invalide :"
+
+#: templates/staff/marketplace.html:974
+msgid "Added ✓"
+msgstr "Ajouté ✓"
+
+#: templates/staff/marketplace.html:1041
+msgid "JS ERROR:"
+msgstr "ERREUR JS :"

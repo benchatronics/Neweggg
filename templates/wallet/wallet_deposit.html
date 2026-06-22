@@ -1,0 +1,1425 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="deposit-page">
+
+    <!-- =====================================================
+        HEADER
+    ====================================================== -->
+
+    <div class="deposit-header">
+
+        <a href="{% url 'wallet:dashboard' %}"
+           class="back-btn">
+
+            Back
+
+        </a>
+
+        <h2>Deposit</h2>
+
+        <span></span>
+
+    </div>
+
+
+    <!-- =====================================================
+        FORM
+    ====================================================== -->
+
+    <form method="POST"
+          id="depositForm">
+
+        {% csrf_token %}
+
+        <div class="deposit-card">
+
+            <!-- =====================================================
+                BALANCE CARD
+            ====================================================== -->
+
+            <div class="balance-card">
+
+                <div class="balance-label">
+
+                    <svg width="22"
+                         height="22"
+                         viewBox="0 0 24 24"
+                         fill="none">
+
+                        <rect x="2"
+                              y="5"
+                              width="20"
+                              height="14"
+                              rx="3"
+                              stroke="white"
+                              stroke-width="2"/>
+
+                        <path d="M2 10H22"
+                              stroke="white"
+                              stroke-width="2"/>
+
+                    </svg>
+
+                    <span>
+                        Available Balance
+                    </span>
+
+                </div>
+
+                <div class="balance-amount">
+    <h1 id="balanceAmount">
+
+    <span id="balanceSymbol">$</span>
+
+    <span id="balanceValue">
+
+        {{ request.user.wallet.available_balance|floatformat:2 }}
+
+    </span>
+
+</h1>
+
+
+    <!-- TOGGLE -->
+
+    <button type="button"
+            class="balance-eye"
+            id="toggleBalance">
+
+        <svg width="28"
+             height="28"
+             viewBox="0 0 24 24"
+             fill="none">
+
+            <path d="M2 12C4.5 7.5 8 5 12 5C16 5 19.5 7.5 22 12C19.5 16.5 16 19 12 19C8 19 4.5 16.5 2 12Z"
+                  stroke="white"
+                  stroke-width="2"/>
+
+            <circle cx="12"
+                    cy="12"
+                    r="3"
+                    stroke="white"
+                    stroke-width="2"/>
+
+        </svg>
+
+    </button>
+
+</div>
+
+            </div>
+
+
+            <!-- =====================================================
+                AMOUNT
+            ====================================================== -->
+
+            <div class="section-block">
+
+                <h3>
+                    Set amount
+                </h3>
+
+                <p>
+                    How much would you like to deposit?
+                </p>
+
+                <div class="amount-row">
+
+    <!-- LEFT -->
+
+    <div class="amount-left">
+
+        <span class="currency-symbol"
+              id="currencySymbol">
+
+            $
+
+        </span>
+
+        <input type="number"
+               name="amount"
+               id="amountInput"
+               placeholder="500.00"
+               min="1"
+               step="0.01"
+               required>
+
+        <!-- SAVE SYMBOL -->
+
+        <input
+            type="hidden"
+            name="currency_symbol"
+            id="currencySymbolInput"
+            value="$"
+        >
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="currency-right">
+
+        <img
+            src="https://flagcdn.com/w80/us.png"
+            id="currencyFlag"
+            alt="currency">
+
+        <select name="display_currency"
+                id="currencySelect">
+
+            <!-- USD -->
+
+            <option value="USD"
+                    data-symbol="$"
+                    data-flag="https://flagcdn.com/w80/us.png">
+
+                USD
+
+            </option>
+
+            <!-- EUR -->
+
+            <option value="EUR"
+                    data-symbol="€"
+                    data-flag="https://flagcdn.com/w80/eu.png">
+
+                EUR
+
+            </option>
+
+            <!-- GBP -->
+
+            <option value="GBP"
+                    data-symbol="£"
+                    data-flag="https://flagcdn.com/w80/gb.png">
+
+                GBP
+
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+
+                <div class="amount-divider"></div>
+
+                <!-- QUICK BUTTONS -->
+
+                <div class="quick-buttons">
+
+                    <button type="button"
+                            class="quick-btn"
+                            data-amount="10.00">
+
+                        $10.00
+
+                    </button>
+
+                    <button type="button"
+                            class="quick-btn"
+                            data-amount="50.00">
+
+                        $50.00
+
+                    </button>
+
+                    <button type="button"
+                            class="quick-btn"
+                            data-amount="100.00">
+
+                        $100.00
+
+                    </button>
+
+                    <button type="button"
+                            class="quick-btn"
+                            data-amount="500.00">
+
+                        $500.00
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                PAYMENT METHOD
+            ====================================================== -->
+
+            <div class="section-block payment-block">
+
+                <h3>
+                    Payment method
+                </h3>
+
+                <div class="payment-grid">
+
+                    <!-- BTC -->
+
+                    <label class="payment-item active">
+
+                        <input type="radio"
+                               name="crypto_type"
+                               value="BTC"
+                               checked>
+
+                        <div class="payment-icon btc">
+
+                            ₿
+
+                        </div>
+
+                        <div class="payment-name">
+
+                            Bitcoin
+
+                        </div>
+
+                        <div class="payment-radio"></div>
+
+                    </label>
+
+
+                    <!-- ETH -->
+
+                    <label class="payment-item">
+
+                        <input type="radio"
+                               name="crypto_type"
+                               value="ETH">
+
+                        <div class="payment-icon eth">
+
+                            ◆
+
+                        </div>
+
+                        <div class="payment-name">
+
+                            Ethereum
+
+                        </div>
+
+                        <div class="payment-radio"></div>
+
+                    </label>
+
+
+                    <!-- USDT -->
+
+                    <label class="payment-item">
+
+                        <input type="radio"
+                               name="crypto_type"
+                               value="USDT">
+
+                        <div class="payment-icon usdt">
+
+                            ₮
+
+                        </div>
+
+                        <div class="payment-name">
+
+                            Usdt
+
+                        </div>
+
+                        <div class="payment-radio"></div>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                SLIDER
+            ====================================================== -->
+
+            <div class="slider-wrapper">
+
+                <div class="deposit-slider"
+                     id="depositSlider">
+
+                    <div class="slider-handle"
+                         id="sliderHandle">
+
+                        <svg width="26"
+                             height="26"
+                             viewBox="0 0 24 24"
+                             fill="none">
+
+                            <path d="M6 5L13 12L6 19"
+                                  stroke="white"
+                                  stroke-width="2.8"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                            <path d="M12 5L19 12L12 19"
+                                  stroke="white"
+                                  stroke-width="2.8"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="slider-text">
+
+                        Slide to deposit
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<style>
+
+/* =====================================================
+    PAGE
+===================================================== */
+
+.deposit-page{
+    width:100%;
+    min-height:100vh;
+    padding:90px 30px 50px;
+    background:#f5f5f5;
+}
+
+.deposit-card{
+    max-width:900px;
+    margin:0 auto;
+    border:1px solid #dddddd;
+    border-radius:14px;
+    padding:14px 14px 55px;
+    background:#f8f8f8;
+}
+
+/* =====================================================
+    HEADER
+===================================================== */
+
+.deposit-header{
+    max-width:900px;
+    margin:0 auto 22px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+}
+
+.deposit-header h2{
+    margin:0;
+    text-align:center;
+    font-size:32px;
+    font-weight:500;
+}
+
+.back-btn{
+    width:72px;
+    height:48px;
+    border-radius:8px;
+    background:#087cff;
+    color:#fff;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* =====================================================
+    BALANCE CARD
+===================================================== */
+
+.balance-card{
+    background:#0056b8;
+    border-radius:14px;
+    padding:24px 30px 26px;
+    color:#fff;
+}
+
+.balance-label{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    font-size:20px;
+    margin-bottom:18px;
+}
+
+.balance-amount{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+}
+
+.balance-amount h1{
+    margin:0;
+    font-size:66px;
+    line-height:1;
+    font-weight:800;
+}
+
+/* =====================================================
+    SECTION
+===================================================== */
+
+.section-block{
+    max-width:640px;
+    margin:48px auto 0;
+}
+
+.section-block h3{
+    margin:0;
+    font-size:20px;
+    font-weight:700;
+}
+
+.section-block p{
+    margin:8px 0 36px;
+    font-size:17px;
+    color:#b9b9b9;
+}
+
+/* =====================================================
+    AMOUNT
+===================================================== */
+
+.amount-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.amount-left{
+    display:flex;
+    align-items:center;
+}
+
+.currency-symbol{
+    font-size:46px;
+    font-weight:700;
+}
+
+.amount-left input{
+    border:0;
+    outline:none;
+    background:transparent;
+    width:250px;
+    font-size:62px;
+    font-weight:700;
+    color:#111;
+}
+
+.amount-left input::placeholder{
+    color:#bfbfbf;
+}
+
+.currency-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.currency-right img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    border:1px solid #e5e5e5;
+    background:#fff;
+}
+
+.currency-right select{
+    border:0;
+    background:transparent;
+    outline:none;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.amount-divider{
+    width:100%;
+    height:1px;
+    background:#d6d6d6;
+    margin:22px 0;
+}
+
+/* =====================================================
+    QUICK BUTTONS
+===================================================== */
+
+.quick-buttons{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+.quick-btn{
+    border:0;
+    background:#e7f3ff;
+    color:#087cff;
+    padding:10px 16px;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* =====================================================
+    PAYMENT METHODS
+===================================================== */
+
+.payment-grid{
+    margin-top:24px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+}
+
+.payment-item{
+    width:150px;
+    min-width:150px;
+    height:96px;
+    border:1px solid #d7d7d7;
+    border-radius:8px;
+    padding:12px;
+    position:relative;
+    background:#fff;
+    cursor:pointer;
+}
+
+.payment-item input{
+    display:none;
+}
+
+.payment-item.active{
+    border:2px solid #f58220;
+}
+
+.payment-icon{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.payment-name{
+    font-size:18px;
+    color:#222;
+}
+
+.payment-radio{
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    border:1px solid #bdbdbd;
+    position:absolute;
+    right:12px;
+    top:12px;
+}
+
+.payment-item.active .payment-radio{
+    border:4px solid #f58220;
+}
+
+.btc{
+    background:#f7931a;
+}
+
+.eth{
+    background:#111;
+}
+
+.usdt{
+    background:#26a17b;
+}
+
+/* =====================================================
+    SLIDER
+===================================================== */
+
+.slider-wrapper{
+    max-width:640px;
+    margin:70px auto 0;
+}
+
+.deposit-slider{
+    width:100%;
+    height:66px;
+    border-radius:10px;
+    background:#fff1e6;
+    position:relative;
+    overflow:hidden;
+}
+
+.slider-handle{
+    width:78px;
+    height:66px;
+    background:#f58220;
+    position:absolute;
+    left:0;
+    top:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px 0 0 10px;
+    z-index:5;
+    cursor:pointer;
+}
+
+.slider-text{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-left:70px;
+    font-size:18px;
+    font-weight:700;
+}
+
+/* =====================================================
+    MOBILE
+===================================================== */
+
+/* =====================================================
+    MOBILE
+===================================================== */
+
+@media(max-width:768px){
+
+    .deposit-page{
+        padding:28px 12px 120px;
+    }
+
+    .deposit-header{
+        display:block;
+        margin-bottom:28px;
+    }
+
+    .deposit-header h2{
+        font-size:32px;
+        margin-top:14px;
+    }
+
+    .back-btn{
+        width:84px;
+        height:46px;
+        font-size:18px;
+    }
+
+    .deposit-card{
+        border:none;
+        border-radius:0;
+        padding:0 4px 60px;
+        background:transparent;
+    }
+
+    /* =====================================================
+        BALANCE
+    ===================================================== */
+
+    .balance-card{
+        padding:22px 16px;
+        border-radius:16px;
+    }
+
+    .balance-label{
+        font-size:16px;
+        gap:10px;
+        margin-bottom:12px;
+    }
+
+    .balance-label svg{
+        width:18px;
+        height:18px;
+    }
+
+    .balance-amount{
+        gap:10px;
+    }
+
+
+    .balance-amount h1{
+        font-size:52px;
+        line-height:1;
+    }
+
+    .balance-amount svg{
+        width:22px;
+        height:22px;
+    }
+
+    .balance-eye{
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.balance-eye svg{
+    width:28px;
+    height:28px;
+}
+
+    /* =====================================================
+        SECTION
+    ===================================================== */
+
+    .section-block{
+        margin-top:42px;
+        max-width:100%;
+    }
+
+    .section-block h3{
+        font-size:18px;
+    }
+
+    .section-block p{
+        font-size:15px;
+        line-height:1.4;
+        margin:6px 0 24px;
+    }
+
+    /* =====================================================
+        AMOUNT ROW
+    ===================================================== */
+
+    .amount-row{
+        gap:12px;
+        align-items:center;
+        flex-wrap:nowrap;
+    }
+
+    .amount-left{
+        flex:1;
+        min-width:0;
+    }
+
+    .currency-symbol{
+        font-size:32px;
+        flex-shrink:0;
+    }
+
+    .amount-left input{
+        width:100%;
+        min-width:0;
+        font-size:42px;
+        line-height:1;
+    }
+
+    .currency-right{
+        gap:8px;
+        flex-shrink:0;
+        white-space:nowrap;
+    }
+
+    .currency-right img{
+        width:34px;
+        height:34px;
+    }
+
+    .currency-right select{
+        font-size:18px;
+        min-width:auto;
+        padding-right:2px;
+    }
+
+    .amount-divider{
+        margin:18px 0;
+    }
+
+    /* =====================================================
+        QUICK BUTTONS
+    ===================================================== */
+
+    .quick-buttons{
+        gap:10px;
+        justify-content:flex-start;
+    }
+
+    .quick-btn{
+        font-size:16px;
+        padding:10px 14px;
+        border-radius:8px;
+    }
+
+    /* =====================================================
+        PAYMENT
+    ===================================================== */
+
+    .payment-grid{
+        gap:12px;
+        flex-wrap:nowrap;
+    }
+
+    .payment-item{
+        flex:1;
+        min-width:0;
+        width:auto;
+        height:82px;
+        padding:10px;
+    }
+
+    .payment-icon{
+        width:28px;
+        height:28px;
+        font-size:15px;
+        margin-bottom:8px;
+    }
+
+    .payment-name{
+        font-size:13px;
+    }
+
+    .payment-radio{
+        width:11px;
+        height:11px;
+        top:10px;
+        right:10px;
+    }
+
+    /* =====================================================
+        SLIDER
+    ===================================================== */
+
+    .slider-wrapper{
+        margin-top:60px;
+    }
+
+    .deposit-slider{
+        height:64px;
+    }
+
+    .slider-handle{
+        width:72px;
+        height:64px;
+    }
+
+    .slider-text{
+        padding-left:72px;
+        font-size:20px;
+    }
+
+}
+</style>
+
+{{ usd_balance|json_script:"usd-balance" }}
+{{ eur_rate|json_script:"eur-rate" }}
+{{ gbp_rate|json_script:"gbp-rate" }}
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+    // =====================================================
+    // QUICK AMOUNT
+    // =====================================================
+
+    const amountInput =
+        document.getElementById(
+            "amountInput"
+        );
+
+    document.querySelectorAll(
+        ".quick-btn"
+    ).forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                amountInput.value =
+                    this.dataset.amount;
+            }
+        );
+    });
+
+    // =====================================================
+    // PAYMENT METHOD
+    // =====================================================
+
+    const paymentItems =
+        document.querySelectorAll(
+            ".payment-item"
+        );
+
+    paymentItems.forEach(item => {
+
+        item.addEventListener(
+            "click",
+            function(){
+
+                paymentItems.forEach(i => {
+
+                    i.classList.remove(
+                        "active"
+                    );
+
+                    const radio =
+                        i.querySelector(
+                            'input[type="radio"]'
+                        );
+
+                    radio.checked = false;
+
+                });
+
+                this.classList.add(
+                    "active"
+                );
+
+                const currentRadio =
+                    this.querySelector(
+                        'input[type="radio"]'
+                    );
+
+                currentRadio.checked = true;
+
+            }
+        );
+
+    });
+
+    // =====================================================
+    // CURRENCY SWITCHER
+    // =====================================================
+
+    const currencySelect =
+        document.getElementById(
+            "currencySelect"
+        );
+
+    const currencySymbol =
+        document.getElementById(
+            "currencySymbol"
+        );
+
+    const currencyFlag =
+        document.getElementById(
+            "currencyFlag"
+        );
+
+    function updateCurrency(){
+
+        const selectedOption =
+            currencySelect.options[
+                currencySelect.selectedIndex
+            ];
+
+        const symbol =
+            selectedOption.dataset.symbol;
+
+        const flag =
+            selectedOption.dataset.flag;
+
+        // UPDATE QUICK BUTTONS
+
+        document.querySelectorAll(
+            ".quick-btn"
+        ).forEach(button => {
+
+            const amount =
+                button.dataset.amount;
+
+            button.innerHTML =
+                `${symbol}${amount}`;
+        });
+
+        // UPDATE SYMBOLS
+
+        currencySymbol.innerHTML =
+            symbol;
+
+        document.getElementById(
+            "balanceSymbol"
+        ).innerHTML =
+            symbol;
+
+        currencyFlag.src =
+            flag;
+
+        document.getElementById(
+            "currencySymbolInput"
+        ).value =
+            symbol;
+
+        // =================================================
+        // CONVERT BALANCE
+        // =================================================
+
+        const usdBalanceElement =
+            document.getElementById(
+                "usd-balance"
+            );
+
+        const eurRateElement =
+            document.getElementById(
+                "eur-rate"
+            );
+
+        const gbpRateElement =
+            document.getElementById(
+                "gbp-rate"
+            );
+
+        if(
+            usdBalanceElement &&
+            eurRateElement &&
+            gbpRateElement
+        ){
+
+            const usdBalance =
+                parseFloat(
+                    JSON.parse(
+                        usdBalanceElement.textContent
+                    )
+                );
+
+            const eurRate =
+                parseFloat(
+                    JSON.parse(
+                        eurRateElement.textContent
+                    )
+                );
+
+            const gbpRate =
+                parseFloat(
+                    JSON.parse(
+                        gbpRateElement.textContent
+                    )
+                );
+
+            let convertedBalance =
+                usdBalance;
+
+            if(
+                currencySelect.value === "EUR"
+            ){
+
+                convertedBalance =
+                    usdBalance / eurRate;
+
+            }
+            else if(
+                currencySelect.value === "GBP"
+            ){
+
+                convertedBalance =
+                    usdBalance / gbpRate;
+            }
+
+            document.getElementById(
+                "balanceValue"
+            ).innerHTML =
+                convertedBalance.toFixed(2);
+        }
+
+    }
+
+    updateCurrency();
+
+    currencySelect.addEventListener(
+        "change",
+        updateCurrency
+    );
+
+    // =====================================================
+    // SLIDER
+    // =====================================================
+
+    const slider =
+        document.getElementById(
+            "depositSlider"
+        );
+
+    const handle =
+        document.getElementById(
+            "sliderHandle"
+        );
+
+    const form =
+        document.getElementById(
+            "depositForm"
+        );
+
+    const sliderText =
+        document.querySelector(
+            ".slider-text"
+        );
+
+    let dragging = false;
+
+    let startX = 0;
+
+    let currentX = 0;
+
+    function getMaxMove(){
+
+        return (
+            slider.offsetWidth -
+            handle.offsetWidth
+        );
+    }
+
+    function getClientX(e){
+
+        return e.type.includes(
+            "touch"
+        )
+            ? e.touches[0].clientX
+            : e.clientX;
+    }
+
+    function dragStart(e){
+
+        dragging = true;
+
+        startX =
+            getClientX(e) -
+            currentX;
+
+        handle.style.transition =
+            "none";
+    }
+
+    function dragMove(e){
+
+        if(!dragging) return;
+
+        e.preventDefault();
+
+        currentX =
+            getClientX(e) -
+            startX;
+
+        if(currentX < 0){
+            currentX = 0;
+        }
+
+        if(
+            currentX >
+            getMaxMove()
+        ){
+            currentX =
+                getMaxMove();
+        }
+
+        handle.style.left =
+            currentX + "px";
+
+        if(
+            currentX >=
+            getMaxMove() - 5
+        ){
+            completeSlider();
+        }
+
+    }
+
+    function dragEnd(){
+
+        if(!dragging) return;
+
+        dragging = false;
+
+        handle.style.transition =
+            "left .25s ease";
+
+        currentX = 0;
+
+        handle.style.left =
+            "0px";
+    }
+
+    function completeSlider(){
+
+        dragging = false;
+
+        if(
+            !amountInput.value ||
+            parseFloat(
+                amountInput.value
+            ) <= 0
+        ){
+
+            alert(
+                "Please enter amount."
+            );
+
+            resetSlider();
+
+            return;
+        }
+
+        const selectedCrypto =
+            document.querySelector(
+                'input[name="crypto_type"]:checked'
+            );
+
+        if(!selectedCrypto){
+
+            alert(
+                "Please select payment method."
+            );
+
+            resetSlider();
+
+            return;
+        }
+
+        handle.style.left =
+            getMaxMove() + "px";
+
+        slider.style.background =
+            "#dcfce7";
+
+        handle.style.background =
+            "#16a34a";
+
+        sliderText.innerHTML =
+            "Processing...";
+
+        setTimeout(() => {
+
+            form.submit();
+
+        }, 500);
+
+    }
+
+    function resetSlider(){
+
+        currentX = 0;
+
+        handle.style.transition =
+            "left .25s ease";
+
+        handle.style.left =
+            "0px";
+    }
+
+    // =====================================================
+    // DESKTOP EVENTS
+    // =====================================================
+
+    handle.addEventListener(
+        "mousedown",
+        dragStart
+    );
+
+    document.addEventListener(
+        "mousemove",
+        dragMove
+    );
+
+    document.addEventListener(
+        "mouseup",
+        dragEnd
+    );
+
+    // =====================================================
+    // MOBILE EVENTS
+    // =====================================================
+
+    handle.addEventListener(
+        "touchstart",
+        dragStart,
+        { passive:false }
+    );
+
+    document.addEventListener(
+        "touchmove",
+        dragMove,
+        { passive:false }
+    );
+
+    document.addEventListener(
+        "touchend",
+        dragEnd
+    );
+
+    // =====================================================
+    // BALANCE TOGGLE
+    // =====================================================
+
+    const toggleBalance =
+        document.getElementById(
+            "toggleBalance"
+        );
+
+    const balanceValue =
+        document.getElementById(
+            "balanceValue"
+        );
+
+    let balanceVisible =
+        true;
+
+    const originalBalance =
+        balanceValue.innerHTML;
+
+    toggleBalance.addEventListener(
+        "click",
+        function(){
+
+            if(balanceVisible){
+
+                balanceValue.innerHTML =
+                    "••••••";
+
+                balanceVisible =
+                    false;
+
+            }else{
+
+                balanceValue.innerHTML =
+                    originalBalance;
+
+                balanceVisible =
+                    true;
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+
+{% endblock %}

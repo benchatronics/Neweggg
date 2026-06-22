@@ -1,0 +1,580 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+<style>
+
+.pin-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:#f5f5f5;
+}
+
+/* =====================================
+   CARD
+===================================== */
+
+.pin-card{
+    width:100%;
+    max-width:430px;
+    text-align:center;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.pin-header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+}
+
+.pin-header svg{
+    width:30px;
+    height:30px;
+}
+
+.pin-header h1{
+    font-size:46px;
+    font-weight:700;
+    color:#28a745;
+    margin:0;
+}
+
+.pin-subtitle{
+    margin-top:12px;
+    font-size:18px;
+    color:#111;
+    font-weight:500;
+    line-height:1.5;
+}
+
+/* =====================================
+   ERRORS
+===================================== */
+
+.error-box{
+    margin-top:18px;
+    background:#ffe5e5;
+    color:#d62828;
+    padding:14px;
+    border-radius:14px;
+    font-size:14px;
+}
+
+/* =====================================
+   HIDDEN INPUTS
+===================================== */
+
+#id_pin,
+#id_confirm_pin{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+/* =====================================
+   PIN BOXES
+===================================== */
+
+.pin-display{
+    margin-top:28px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+}
+
+.pin-box{
+    width:54px;
+    height:54px;
+    border-radius:10px;
+    background:#e9e9e9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.pin-dot{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#111;
+}
+
+/* =====================================
+   KEYPAD
+===================================== */
+
+.pin-keypad{
+    margin:34px auto 0;
+    width:100%;
+    max-width:320px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px 34px;
+}
+
+.pin-key{
+    border:none;
+    background:transparent;
+    font-size:40px;
+    font-weight:500;
+    color:#111;
+    cursor:pointer;
+    padding:0;
+}
+
+.pin-key:active{
+    transform:scale(.92);
+}
+
+.delete-btn{
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    background:#e53935;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:22px;
+    font-weight:700;
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.pin-btn{
+    margin-top:34px;
+    height:56px;
+    padding:0 28px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:#fff;
+    font-size:24px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    cursor:pointer;
+}
+
+.loader{
+    width:18px;
+    height:18px;
+    border:2px solid rgba(255,255,255,.3);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:768px){
+
+    .pin-page{
+        align-items:flex-start;
+        padding-top:180px;
+    }
+
+    .pin-header h1{
+        font-size:32px;
+    }
+
+    .pin-subtitle{
+        font-size:15px;
+    }
+
+    .pin-display{
+        gap:10px;
+    }
+
+    .pin-box{
+        width:44px;
+        height:44px;
+    }
+
+    .pin-dot{
+        width:14px;
+        height:14px;
+    }
+
+    .pin-keypad{
+        max-width:260px;
+        gap:18px 28px;
+    }
+
+    .pin-key{
+        font-size:28px;
+    }
+
+    .pin-btn{
+        height:50px;
+        font-size:20px;
+    }
+
+}
+
+</style>
+
+<div class="pin-page">
+
+    <div class="pin-card">
+
+        <div class="pin-header">
+
+            <svg viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M20 7L10 17L4 11"
+                    stroke="#28A745"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+
+            <h1>
+                PIN Verification
+            </h1>
+
+        </div>
+
+        <div class="pin-subtitle">
+            Create your 6-digit withdrawal PIN
+        </div>
+
+        {% if form.errors %}
+
+            <div class="error-box">
+
+                {% for field in form %}
+
+                    {% for error in field.errors %}
+
+                        <div>{{ error }}</div>
+
+                    {% endfor %}
+
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+
+                    <div>{{ error }}</div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+        <form method="POST" id="pinForm">
+
+            {% csrf_token %}
+
+            {{ form.pin }}
+            {{ form.confirm_pin }}
+
+            <!-- PIN DISPLAY -->
+
+            <div class="pin-display">
+
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+
+            </div>
+
+            <!-- KEYPAD -->
+
+            <div class="pin-keypad">
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="1"
+                >
+                    1
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="2"
+                >
+                    2
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="3"
+                >
+                    3
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="4"
+                >
+                    4
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="5"
+                >
+                    5
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="6"
+                >
+                    6
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="7"
+                >
+                    7
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="8"
+                >
+                    8
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="9"
+                >
+                    9
+                </button>
+
+                <!-- BACKSPACE -->
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    id="backspaceKey"
+                >
+                    ←
+                </button>
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    data-number="0"
+                >
+                    0
+                </button>
+
+                <!-- CLEAR -->
+
+                <button
+                    type="button"
+                    class="pin-key"
+                    id="clearKey"
+                >
+
+                    <div class="delete-btn">
+                        ✕
+                    </div>
+
+                </button>
+
+            </div>
+
+            <button
+                type="submit"
+                class="pin-btn"
+            >
+
+                <span class="loader"></span>
+
+                Save PIN
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+const pinInput =
+    document.getElementById(
+        "id_pin"
+    );
+
+const confirmInput =
+    document.getElementById(
+        "id_confirm_pin"
+    );
+
+const boxes =
+    document.querySelectorAll(
+        ".pin-box"
+    );
+
+const numberKeys =
+    document.querySelectorAll(
+        ".pin-key[data-number]"
+    );
+
+const backspaceKey =
+    document.getElementById(
+        "backspaceKey"
+    );
+
+const clearKey =
+    document.getElementById(
+        "clearKey"
+    );
+
+const form =
+    document.getElementById(
+        "pinForm"
+    );
+
+let currentPin = "";
+
+/* =====================================
+   UPDATE UI
+===================================== */
+
+function updateBoxes(){
+
+    boxes.forEach((box,index)=>{
+
+        if(index < currentPin.length){
+
+            box.innerHTML =
+                '<div class="pin-dot"></div>';
+
+        }else{
+
+            box.innerHTML = "";
+
+        }
+
+    });
+
+    pinInput.value =
+        currentPin;
+
+    confirmInput.value =
+        currentPin;
+
+}
+
+/* =====================================
+   NUMBER INPUT
+===================================== */
+
+numberKeys.forEach(key=>{
+
+    key.addEventListener(
+        "click",
+        function(){
+
+            if(currentPin.length >= 6){
+                return;
+            }
+
+            currentPin +=
+                this.dataset.number;
+
+            updateBoxes();
+
+        }
+    );
+
+});
+
+/* =====================================
+   BACKSPACE
+===================================== */
+
+backspaceKey.addEventListener(
+    "click",
+    function(){
+
+        currentPin =
+            currentPin.slice(0,-1);
+
+        updateBoxes();
+
+    }
+);
+
+/* =====================================
+   CLEAR
+===================================== */
+
+clearKey.addEventListener(
+    "click",
+    function(){
+
+        currentPin = "";
+
+        updateBoxes();
+
+    }
+);
+
+/* =====================================
+   SUBMIT
+===================================== */
+
+form.addEventListener(
+    "submit",
+    function(e){
+
+        if(currentPin.length !== 6){
+
+            e.preventDefault();
+
+            alert(
+                "PIN must be 6 digits"
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+{% endblock %}

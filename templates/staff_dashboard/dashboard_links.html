@@ -1,0 +1,471 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.staff-page{
+    width:100%;
+    min-height:100vh;
+    padding:24px;
+}
+
+.staff-header{
+    background:linear-gradient(
+        135deg,
+        #f58220 0%,
+        #ff9d4d 100%
+    );
+    border-radius:28px;
+    padding:36px;
+    margin-bottom:24px;
+    color:#fff;
+    box-shadow:0 20px 40px rgba(245,130,32,.18);
+}
+
+.staff-title{
+    font-size:34px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.staff-subtitle{
+    font-size:15px;
+    opacity:.92;
+    max-width:600px;
+    line-height:1.7;
+}
+
+.staff-links{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.staff-link{
+    background:#fff;
+    border-radius:24px;
+    padding:24px;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border:1px solid #f1f1f1;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    transition:.25s ease;
+}
+
+.staff-link:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px rgba(245,130,32,.12);
+    border-color:#f58220;
+}
+
+.staff-link-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.staff-icon{
+    width:64px;
+    height:64px;
+    border-radius:20px;
+    background:#fff4ea;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#f58220;
+    flex-shrink:0;
+}
+
+.staff-icon svg{
+    width:30px;
+    height:30px;
+}
+
+.staff-link-text h3{
+    font-size:20px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:6px;
+}
+
+.staff-link-text p{
+    color:#6b7280;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.staff-arrow{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#fff4ea;
+    color:#f58220;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transition:.2s;
+}
+
+.staff-link:hover .staff-arrow{
+    background:#f58220;
+    color:#fff;
+}
+
+.staff-arrow svg{
+    width:18px;
+    height:18px;
+}
+
+@media(max-width:900px){
+
+    .staff-links{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .staff-page{
+        padding:16px;
+    }
+
+    .staff-header{
+        padding:24px;
+        border-radius:22px;
+    }
+
+    .staff-title{
+        font-size:28px;
+    }
+
+    .staff-link{
+        padding:18px;
+    }
+
+    .staff-icon{
+        width:56px;
+        height:56px;
+    }
+
+    .staff-icon svg{
+        width:26px;
+        height:26px;
+    }
+
+    .staff-link-text h3{
+        font-size:17px;
+    }
+
+    .staff-link-text p{
+        font-size:13px;
+    }
+
+}
+
+</style>
+
+<div class="staff-page">
+
+    <div class="staff-header">
+
+        <h1 class="staff-title">
+            Staff Dashboard
+        </h1>
+
+        <p class="staff-subtitle">
+            Manage customers, deposits, withdrawals, orders and account activities from one centralized dashboard.
+        </p>
+
+    </div>
+
+    <div class="staff-links">
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'staff_dashboard:dashboard' %}"
+            class="staff-link"
+        >
+
+            <div class="staff-link-left">
+
+                <div class="staff-icon">
+
+                    <svg
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="4" rx="1"></rect>
+                        <rect x="14" y="10" width="7" height="11" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+
+                </div>
+
+                <div class="staff-link-text">
+
+                    <h3>
+                        Dashboard
+                    </h3>
+
+                    <p>
+                        View customer activity, orders and performance overview.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="staff-arrow">
+
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+
+            </div>
+
+        </a>
+
+        <!-- WITHDRAWALS -->
+
+        <a
+            href="{% url 'staff_dashboard:pending_withdrawals' %}"
+            class="staff-link"
+        >
+
+            <div class="staff-link-left">
+
+                <div class="staff-icon">
+
+                    <svg
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M12 3v12"></path>
+                        <path d="M7 10l5 5 5-5"></path>
+                        <path d="M4 21h16"></path>
+                    </svg>
+
+                </div>
+
+                <div class="staff-link-text">
+
+                    <h3>
+                        Withdrawals
+                    </h3>
+
+                    <p>
+                        Review, approve and process customer withdrawal requests.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="staff-arrow">
+
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+
+            </div>
+
+        </a>
+
+        <!-- DEPOSITS -->
+
+        <a
+            href="{% url 'staff_dashboard:pending_deposits' %}"
+            class="staff-link"
+        >
+
+            <div class="staff-link-left">
+
+                <div class="staff-icon">
+
+                    <svg
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M12 21V9"></path>
+                        <path d="M7 14l5-5 5 5"></path>
+                        <path d="M4 3h16"></path>
+                    </svg>
+
+                </div>
+
+                <div class="staff-link-text">
+
+                    <h3>
+                        Deposits
+                    </h3>
+
+                    <p>
+                        Verify customer deposits and approve pending payments.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="staff-arrow">
+
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+
+            </div>
+
+        </a>
+
+        <!-- ORDERS -->
+
+        <a
+            href="{% url 'staff_dashboard:pending_orders' %}"
+            class="staff-link"
+        >
+
+            <div class="staff-link-left">
+
+                <div class="staff-icon">
+
+                    <svg
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M3 6h18"></path>
+                        <path d="M7 6V4h10v2"></path>
+                        <rect
+                            x="3"
+                            y="6"
+                            width="18"
+                            height="14"
+                            rx="2"
+                        ></rect>
+                    </svg>
+
+                </div>
+
+                <div class="staff-link-text">
+
+                    <h3>
+                        Orders
+                    </h3>
+
+                    <p>
+                        Monitor customer purchases and complete pending orders.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="staff-arrow">
+
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+
+            </div>
+
+        </a>
+
+        <!-- CUSTOMERS -->
+
+        <a
+            href="{% url 'staff_dashboard:customers' %}"
+            class="staff-link"
+        >
+
+            <div class="staff-link-left">
+
+                <div class="staff-icon">
+
+                    <svg
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+
+                </div>
+
+                <div class="staff-link-text">
+
+                    <h3>
+                        Customers
+                    </h3>
+
+                    <p>
+                        Access assigned customer accounts, wallets and activity.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="staff-arrow">
+
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,609 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Withdrawal Review
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.review-wrapper{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.review-header{
+    background:linear-gradient(
+        135deg,
+        #ff8c1a,
+        #ff6b00
+    );
+    color:#fff;
+    border-radius:24px;
+    padding:32px;
+    box-shadow:0 12px 30px rgba(255,107,0,.15);
+}
+
+.review-title{
+    font-size:34px;
+    font-weight:800;
+}
+
+.review-subtitle{
+    margin-top:8px;
+    color:rgba(255,255,255,.9);
+}
+
+/* =========================================
+GRID
+========================================= */
+
+.review-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+}
+
+/* =========================================
+CARDS
+========================================= */
+
+.review-card,
+.action-card{
+    background:#fff;
+    border-radius:24px;
+    padding:28px;
+    border:1px solid #ececec;
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+}
+
+.card-title,
+.action-title{
+    font-size:22px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:24px;
+    padding-bottom:14px;
+    border-bottom:2px solid #f3f4f6;
+}
+
+/* =========================================
+INFO ROWS
+========================================= */
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:16px 0;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+.info-label{
+    color:#6b7280;
+    font-weight:600;
+}
+
+.info-value{
+    color:#111827;
+    font-weight:700;
+    text-align:right;
+    word-break:break-word;
+}
+
+.amount-highlight{
+    color:#ff6b00;
+    font-size:20px;
+    font-weight:800;
+}
+
+/* =========================================
+WALLET SUMMARY
+========================================= */
+
+.wallet-summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:20px;
+}
+
+.wallet-box{
+    background:#fafafa;
+    border-radius:16px;
+    padding:18px;
+    text-align:center;
+}
+
+.wallet-label{
+    font-size:13px;
+    color:#6b7280;
+}
+
+.wallet-value{
+    margin-top:8px;
+    font-size:20px;
+    font-weight:800;
+    color:#111827;
+}
+
+/* =========================================
+STATUS
+========================================= */
+
+.status-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.pending{
+    background:#fff7ed;
+    color:#ea580c;
+}
+
+.approved{
+    background:#ecfdf5;
+    color:#15803d;
+}
+
+.rejected{
+    background:#fef2f2;
+    color:#dc2626;
+}
+
+.sent{
+    background:#eff6ff;
+    color:#2563eb;
+}
+
+/* =========================================
+FORMS
+========================================= */
+
+.reason-box,
+.tx-box{
+    width:100%;
+    border:1px solid #d1d5db;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:14px;
+    outline:none;
+    transition:.2s;
+}
+
+.reason-box:focus,
+.tx-box:focus{
+    border-color:#ff6b00;
+    box-shadow:0 0 0 4px rgba(255,107,0,.12);
+}
+
+.reason-box{
+    min-height:130px;
+    resize:vertical;
+    margin-bottom:16px;
+}
+
+.tx-box{
+    height:54px;
+    margin-bottom:16px;
+}
+
+/* =========================================
+BUTTONS
+========================================= */
+
+.action-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.approve-btn,
+.reject-btn,
+.complete-btn{
+    border:none;
+    padding:14px 22px;
+    border-radius:12px;
+    color:#fff;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.approve-btn{
+    background:#16a34a;
+}
+
+.reject-btn{
+    background:#dc2626;
+}
+
+.complete-btn{
+    background:#2563eb;
+}
+
+.approve-btn:hover,
+.reject-btn:hover,
+.complete-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================================
+BLOCKCHAIN
+========================================= */
+
+.hash-box{
+    background:#fafafa;
+    border-radius:14px;
+    padding:16px;
+    word-break:break-all;
+    font-family:monospace;
+    color:#111827;
+}
+
+/* =========================================
+MOBILE
+========================================= */
+
+@media(max-width:768px){
+
+    .review-grid{
+        grid-template-columns:1fr;
+    }
+
+    .review-header{
+        padding:24px;
+    }
+
+    .review-title{
+        font-size:26px;
+    }
+
+    .wallet-summary{
+        grid-template-columns:1fr;
+    }
+
+    .info-row{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+    }
+
+    .info-value{
+        text-align:left;
+    }
+
+    .action-buttons{
+        flex-direction:column;
+    }
+
+    .approve-btn,
+    .reject-btn,
+    .complete-btn{
+        width:100%;
+    }
+
+}
+
+</style>
+
+<div class="review-wrapper">
+
+
+<div class="review-header">
+
+    <div class="review-title">
+        Withdrawal Review
+    </div>
+
+    <div class="review-subtitle">
+        Review and manage customer withdrawal requests.
+    </div>
+
+</div>
+
+<div class="review-grid">
+
+    <div class="review-card">
+
+        <div class="card-title">
+            Customer Information
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                Customer
+            </div>
+
+            <div class="info-value">
+                {{ withdrawal.user.email }}
+            </div>
+        </div>
+
+        <div class="wallet-summary">
+
+            <div class="wallet-box">
+                <div class="wallet-label">
+                    Wallet Balance
+                </div>
+
+                <div class="wallet-value">
+                    ${{ wallet.balance_usd }}
+                </div>
+            </div>
+
+            <div class="wallet-box">
+                <div class="wallet-label">
+                    Locked Balance
+                </div>
+
+                <div class="wallet-value">
+                    ${{ wallet.locked_balance_usd }}
+                </div>
+            </div>
+
+            <div class="wallet-box">
+                <div class="wallet-label">
+                    Available
+                </div>
+
+                <div class="wallet-value">
+                    ${{ wallet.available_balance }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="review-card">
+
+        <div class="card-title">
+            Withdrawal Information
+        </div>
+
+        <div class="info-row">
+
+            <div class="info-label">
+                Amount
+            </div>
+
+            <div class="info-value amount-highlight">
+                {{ transaction.currency_symbol }}
+                {{ transaction.display_amount }}
+            </div>
+
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                Currency
+            </div>
+
+            <div class="info-value">
+                {{ transaction.display_currency }}
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                Crypto
+            </div>
+
+            <div class="info-value">
+                {{ transaction.crypto_type }}
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">
+                Wallet Address
+            </div>
+
+            <div class="info-value">
+                {{ transaction.wallet_address }}
+            </div>
+        </div>
+
+        <div class="info-row">
+
+            <div class="info-label">
+                Status
+            </div>
+
+            <div class="info-value">
+
+                {% if withdrawal.sent %}
+
+                    <span class="status-badge sent">
+                        Sent
+                    </span>
+
+                {% elif withdrawal.approved %}
+
+                    <span class="status-badge approved">
+                        Approved
+                    </span>
+
+                {% elif withdrawal.rejected %}
+
+                    <span class="status-badge rejected">
+                        Rejected
+                    </span>
+
+                {% else %}
+
+                    <span class="status-badge pending">
+                        Pending
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="info-row">
+
+            <div class="info-label">
+                Created
+            </div>
+
+            <div class="info-value">
+                {{ transaction.created_at|date:"M d, Y H:i" }}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% if not withdrawal.approved and not withdrawal.rejected %}
+
+<div class="action-card">
+
+    <div class="action-title">
+        Review Decision
+    </div>
+
+    <div class="action-buttons">
+
+        <form
+            method="post"
+            action="{% url 'staff_dashboard:approve_withdrawal' withdrawal.id %}"
+        >
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="approve-btn"
+            >
+                Approve Withdrawal
+            </button>
+
+        </form>
+
+    </div>
+
+    <br>
+
+    <form
+        method="post"
+        action="{% url 'staff_dashboard:reject_withdrawal' withdrawal.id %}"
+    >
+        {% csrf_token %}
+
+        <textarea
+            name="reason"
+            class="reason-box"
+            placeholder="Enter reason for rejection..."
+        ></textarea>
+
+        <button
+            type="submit"
+            class="reject-btn"
+        >
+            Reject Withdrawal
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% if withdrawal.approved and not withdrawal.sent %}
+
+<div class="action-card">
+
+    <div class="action-title">
+        Mark Withdrawal As Sent
+    </div>
+
+    <form
+        method="post"
+        action="{% url 'staff_dashboard:complete_withdrawal' withdrawal.id %}"
+    >
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="tx_hash"
+            class="tx-box"
+            placeholder="Enter Blockchain Transaction Hash"
+            required
+        >
+
+        <button
+            type="submit"
+            class="complete-btn"
+        >
+            Mark As Sent
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% if withdrawal.tx_hash %}
+
+<div class="review-card">
+
+    <div class="card-title">
+        Blockchain Information
+    </div>
+
+    <div class="info-row">
+
+        <div class="info-label">
+            Transaction Hash
+        </div>
+
+        <div class="info-value">
+            <div class="hash-box">
+                {{ withdrawal.tx_hash }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="info-row">
+
+        <div class="info-label">
+            Sent At
+        </div>
+
+        <div class="info-value">
+            {{ withdrawal.sent_at|date:"M d, Y H:i" }}
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}

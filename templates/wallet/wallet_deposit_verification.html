@@ -1,0 +1,394 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+
+<div class="verify-page">
+
+    <div class="verify-card">
+
+        <!-- SUCCESS ICON -->
+
+        <div class="verify-icon-wrapper">
+
+            <div class="verify-icon">
+
+                ✓
+
+            </div>
+
+        </div>
+
+        <!-- TITLE -->
+
+        <h1>
+            Payment Submitted
+        </h1>
+
+        <!-- MESSAGE -->
+
+        <p>
+
+            Your payment of
+
+            <strong>
+                {{ transaction.formatted_display_amount }}
+            </strong>
+
+            has been submitted successfully.
+
+            Our finance team will verify your transaction shortly.
+
+        </p>
+
+        <!-- PAYMENT SUMMARY -->
+
+        <div class="verify-summary">
+
+            <!-- Amount -->
+
+            <div class="summary-row">
+
+                <span>
+                    Amount
+                </span>
+
+                <strong>
+
+                    {{ transaction.formatted_display_amount }}
+
+                </strong>
+
+            </div>
+
+            <!-- Crypto -->
+
+            <div class="summary-row">
+
+                <span>
+                    Crypto
+                </span>
+
+                <strong>
+
+                    {{ transaction.crypto_type }}
+
+                </strong>
+
+            </div>
+
+            <!-- Network -->
+
+            <div class="summary-row">
+
+                <span>
+                    Network
+                </span>
+
+                <strong>
+
+                    {{ deposit.deposit_wallet.network }}
+
+                </strong>
+
+            </div>
+
+            <!-- Receive -->
+
+            <div class="summary-row">
+
+                <span>
+                    Receive
+                </span>
+
+                <strong>
+
+                    {{ transaction.crypto_amount }}
+
+                    {{ transaction.crypto_type }}
+
+                </strong>
+
+            </div>
+
+            <!-- Status -->
+
+            <div class="summary-row">
+
+                <span>
+                    Status
+                </span>
+
+                <strong class="pending-status">
+
+                    Awaiting Confirmation
+
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- STATUS -->
+
+        <div class="verify-status">
+
+            Awaiting Confirmation
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <a href="{% url 'wallet:dashboard' %}"
+           class="verify-btn">
+
+            Go To Wallet
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<style>
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.verify-page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:50px 20px;
+    background:#f5f7fb;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.verify-card{
+    width:100%;
+    max-width:560px;
+    background:#ffffff;
+    border:1px solid #e3e8ef;
+    border-radius:22px;
+    padding:55px 38px 42px;
+    text-align:center;
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.04);
+}
+
+/* =====================================================
+   ICON
+===================================================== */
+
+.verify-icon-wrapper{
+    display:flex;
+    justify-content:center;
+    margin-bottom:28px;
+}
+
+.verify-icon{
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    background:
+        linear-gradient(
+            135deg,
+            #16a34a,
+            #22c55e
+        );
+    color:#fff;
+    font-size:44px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:
+        0 12px 28px rgba(34,197,94,0.28);
+}
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.verify-card h1{
+    margin:0 0 18px;
+    font-size:38px;
+    line-height:1.2;
+    font-weight:800;
+    color:#111827;
+}
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+.verify-card p{
+    margin:0;
+    font-size:18px;
+    line-height:1.8;
+    color:#6b7280;
+}
+
+.verify-card p strong{
+    color:#111827;
+}
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.verify-summary{
+    margin-top:34px;
+    background:#f9fafb;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:24px;
+    text-align:left;
+}
+
+.summary-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:14px 0;
+    border-bottom:1px solid #eceff3;
+}
+
+.summary-row:last-child{
+    border-bottom:none;
+    padding-bottom:0;
+}
+
+.summary-row span{
+    font-size:15px;
+    color:#6b7280;
+}
+
+.summary-row strong{
+    font-size:16px;
+    color:#111827;
+    text-align:right;
+    word-break:break-word;
+}
+
+.pending-status{
+    color:#16a34a !important;
+}
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.verify-status{
+    width:max-content;
+    margin:28px auto 0;
+    padding:12px 20px;
+    border-radius:999px;
+    background:#effdf4;
+    color:#16a34a;
+    font-size:15px;
+    font-weight:700;
+    border:1px solid #bbf7d0;
+}
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.verify-btn{
+    width:100%;
+    height:58px;
+    margin-top:38px;
+    border-radius:14px;
+    background:#087cff;
+    color:#fff;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    font-weight:700;
+    transition:.25s ease;
+}
+
+.verify-btn:hover{
+    background:#006de0;
+    transform:translateY(-2px);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:768px){
+
+    .verify-page{
+        padding:30px 14px 110px;
+        align-items:flex-start;
+    }
+
+    .verify-card{
+        margin-top:40px;
+        border-radius:20px;
+        padding:42px 22px 32px;
+    }
+
+    .verify-icon{
+        width:82px;
+        height:82px;
+        font-size:38px;
+    }
+
+    .verify-card h1{
+        font-size:28px;
+        margin-bottom:14px;
+    }
+
+    .verify-card p{
+        font-size:15px;
+        line-height:1.7;
+    }
+
+    .verify-summary{
+        margin-top:28px;
+        padding:18px;
+        border-radius:14px;
+    }
+
+    .summary-row{
+        padding:12px 0;
+        align-items:flex-start;
+        flex-direction:column;
+        gap:6px;
+    }
+
+    .summary-row strong{
+        text-align:left;
+        font-size:15px;
+    }
+
+    .verify-status{
+        margin-top:24px;
+        font-size:13px;
+        padding:10px 16px;
+    }
+
+    .verify-btn{
+        height:52px;
+        margin-top:30px;
+        font-size:16px;
+        border-radius:12px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

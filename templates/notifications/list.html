@@ -1,0 +1,293 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+
+<style>
+
+.notifications-page{
+    width:100%;
+    max-width:900px;
+}
+
+.notifications-header{
+    margin-bottom:24px;
+}
+
+.notifications-header h1{
+    font-size:34px;
+    font-weight:800;
+    color:#111;
+    letter-spacing:-1px;
+    margin-bottom:6px;
+}
+
+.notifications-header p{
+    color:#777;
+    font-size:14px;
+}
+
+.notifications-list{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.notification-card{
+    background:#fff;
+    border-radius:18px;
+    padding:22px;
+    border:1px solid transparent;
+    transition:.2s ease;
+}
+
+.notification-card:hover{
+    border-color:#f77c1f;
+    transform:translateY(-2px);
+}
+
+.notification-row{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+}
+
+.notification-icon{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:#fff3e8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.notification-icon svg{
+    width:24px;
+    height:24px;
+    stroke:#f77c1f;
+}
+
+.notification-content{
+    flex:1;
+    min-width:0;
+}
+
+.notification-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:8px;
+}
+
+.notification-title{
+    font-size:18px;
+    font-weight:700;
+    color:#111;
+    line-height:1.4;
+}
+
+.notification-time{
+    color:#999;
+    font-size:12px;
+    white-space:nowrap;
+}
+
+.notification-message{
+    font-size:15px;
+    line-height:1.7;
+    color:#555;
+}
+
+.empty-notifications{
+    background:#fff;
+    border-radius:18px;
+    padding:80px 30px;
+    text-align:center;
+}
+
+.empty-notifications-icon{
+    width:72px;
+    height:72px;
+    margin:0 auto 18px;
+    border-radius:18px;
+    background:#fff3e8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.empty-notifications-icon svg{
+    width:34px;
+    height:34px;
+    stroke:#f77c1f;
+}
+
+.empty-notifications h3{
+    font-size:24px;
+    font-weight:700;
+    color:#111;
+    margin-bottom:8px;
+}
+
+.empty-notifications p{
+    color:#777;
+    font-size:15px;
+}
+
+@media(max-width:768px){
+
+    .notifications-header{
+        margin-bottom:18px;
+    }
+
+    .notifications-header h1{
+        font-size:26px;
+    }
+
+    .notification-card{
+        padding:16px;
+        border-radius:16px;
+    }
+
+    .notification-row{
+        gap:12px;
+    }
+
+    .notification-icon{
+        width:44px;
+        height:44px;
+        border-radius:12px;
+    }
+
+    .notification-icon svg{
+        width:20px;
+        height:20px;
+    }
+
+    .notification-top{
+        flex-direction:column;
+        gap:4px;
+    }
+
+    .notification-title{
+        font-size:16px;
+    }
+
+    .notification-message{
+        font-size:14px;
+    }
+
+    .empty-notifications{
+        padding:60px 20px;
+    }
+
+    .empty-notifications h3{
+        font-size:20px;
+    }
+}
+
+</style>
+
+<div class="notifications-page">
+
+    <div class="notifications-header">
+
+        <h1>Notifications</h1>
+
+        <p>
+            Stay updated with your latest account activity.
+        </p>
+
+    </div>
+
+    {% if notifications %}
+
+        <div class="notifications-list">
+
+            {% for notification in notifications %}
+
+                <div class="notification-card">
+
+                    <div class="notification-row">
+
+                        <div class="notification-icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke-width="1.8"
+                                aria-hidden="true"
+                            >
+                                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                                <path d="M10 21h4"/>
+                            </svg>
+
+                        </div>
+
+                        <div class="notification-content">
+
+                            <div class="notification-top">
+
+                                <div class="notification-title">
+
+                                    {{ notification.title }}
+
+                                </div>
+
+                                <div class="notification-time">
+
+                                    {{ notification.created_at }}
+
+                                </div>
+
+                            </div>
+
+                            <div class="notification-message">
+
+                                {{ notification.message }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-notifications">
+
+            <div class="empty-notifications-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+
+            </div>
+
+            <h3>No Notifications Yet</h3>
+
+            <p>
+                When new activity happens, your notifications will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,566 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Warehouse{% endblock %}
+
+{% block content %}
+<style>
+  .product-page {
+    background: #fff;
+    border-radius: 12px;
+    min-height: 950px;
+    padding: 28px 18px 48px;
+    overflow: hidden;
+  }
+
+  .product-tabs {
+    width: 640px;
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 4px solid #dedede;
+  }
+
+  .product-tab {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #d6d6d6;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .product-tab svg {
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
+  }
+
+  .product-tab.active {
+    color: #f77c1f;
+  }
+
+  .product-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 4px;
+    background: #f77c1f;
+  }
+
+  .tab-count {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #d7d7d7;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .product-tab.active .tab-count {
+    background: #f77c1f;
+  }
+
+  .filter-row {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    padding: 0 0 28px;
+  }
+
+  .filter-group label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .filter-control {
+    width: 100%;
+    height: 64px;
+    border: 0;
+    border-radius: 28px;
+    background: #f8f8f8;
+    padding: 0 24px;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+  }
+
+  .product-grid {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 34px 38px;
+  }
+
+  .product-card {
+    min-height: 300px;
+  }
+
+  .product-image-wrap {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-image {
+    max-width: 150px;
+    max-height: 140px;
+    object-fit: contain;
+  }
+
+  .product-info {
+    background: #fbfbfb;
+    padding: 9px 10px 10px;
+  }
+
+  .product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .category-pill {
+    background: #f1f1f1;
+    padding: 4px 9px;
+    border-radius: 5px;
+    max-width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rating {
+    color: #777;
+    white-space: nowrap;
+  }
+
+  .rating .star {
+    color: #ffc400;
+  }
+
+  .product-name {
+    margin-top: 7px;
+    font-size: 18px;
+    line-height: 1.12;
+    font-weight: 700;
+  }
+
+  .price-label {
+    margin-top: 7px;
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  .product-price {
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .old-price {
+    margin-left: 6px;
+    color: #555;
+    text-decoration: line-through;
+  }
+
+  .card-actions {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 34px;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .import-form {
+    width: 100%;
+  }
+
+  .import-btn {
+    width: 100%;
+    height: 36px;
+    border: 0;
+    border-radius: 5px;
+    background: #f77c1f;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .import-btn.added {
+    background: #ffd1aa;
+    cursor: default;
+  }
+
+  .cart-icon {
+    color: #f77c1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+  }
+
+  .empty-state {
+    margin-top: 80px;
+    text-align: center;
+    color: #999;
+    font-size: 18px;
+  }
+
+  @media (max-width: 1200px) {
+    .product-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px 28px;
+    }
+
+    .filter-row {
+      gap: 60px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .product-page {
+      border-radius: 12px;
+      min-height: auto;
+      padding: 18px 10px 28px;
+      background: #fff;
+    }
+
+    .product-tabs {
+      width: 100%;
+      border-bottom: 3px solid #dedede;
+    }
+
+    .product-tab {
+      height: 48px;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .product-tab svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .product-tab.active::after {
+      bottom: -3px;
+      height: 3px;
+    }
+
+    .tab-count {
+      width: 38px;
+      height: 38px;
+      font-size: 16px;
+    }
+
+    .filter-row {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding-bottom: 0;
+    }
+
+    .filter-group label {
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .filter-control {
+      height: 51px;
+      border-radius: 24px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+
+    .product-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 20px;
+    }
+
+    .product-card {
+      min-height: auto;
+    }
+
+    .product-image-wrap {
+      height: 132px;
+      padding: 0 4px;
+    }
+
+    .product-image {
+      max-width: 132px;
+      max-height: 124px;
+    }
+
+    .product-info {
+      padding: 8px 7px 10px;
+      background: #fbfbfb;
+    }
+
+    .product-meta {
+      font-size: 9px;
+      gap: 4px;
+    }
+
+    .category-pill {
+      padding: 3px 7px;
+      max-width: 54px;
+    }
+
+    .product-name {
+      margin-top: 7px;
+      font-size: 14px;
+      line-height: 1.15;
+      min-height: 32px;
+    }
+
+    .price-label {
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .product-price {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .old-price {
+      display: inline-block;
+      font-size: 15px;
+      margin-left: 0;
+    }
+
+    .card-actions {
+      margin-top: 16px;
+      grid-template-columns: 1fr 28px;
+      gap: 8px;
+    }
+
+    .import-btn {
+      height: 31px;
+      border-radius: 5px;
+      font-size: 10px;
+      line-height: 1.05;
+      padding: 0 4px;
+    }
+
+    .cart-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .product-grid {
+      gap: 24px 14px;
+    }
+
+    .product-tab {
+      font-size: 13px;
+    }
+
+    .tab-count {
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+    }
+
+    .product-image-wrap {
+      height: 120px;
+    }
+
+    .product-image {
+      max-width: 118px;
+      max-height: 112px;
+    }
+  }
+
+  .product-link{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+}
+
+.product-link:hover{
+    text-decoration:none;
+    color:inherit;
+}
+
+.product-link:visited{
+    color:inherit;
+}
+
+.product-link .product-name{
+    color:#222;
+    transition:color .2s ease;
+}
+
+.product-link:hover .product-name{
+    color:#f77c1f;
+}
+</style>
+
+<section class="product-page">
+  <div class="product-tabs">
+    <a href="{% url 'newegg_app:my_products' %}" class="product-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+        <rect x="5" y="4" width="14" height="16" rx="3"/>
+        <path d="M9 4v4a3 3 0 0 0 6 0V4"/>
+      </svg>
+      My Products
+      <span class="tab-count">{{ my_products_count }}</span>
+    </a>
+
+    <a href="{% url 'newegg_app:warehouse' %}" class="product-tab active">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 10h16l-1-5H5l-1 5z"/>
+        <path d="M5 10v9h14v-9"/>
+        <path d="M9 19v-5h6v5"/>
+      </svg>
+      Warehouse
+      <span class="tab-count">{{ warehouse_count }}</span>
+    </a>
+  </div>
+
+  <form method="get" class="filter-row">
+    <div class="filter-group">
+      <label>Category</label>
+      <select name="category" class="filter-control" onchange="this.form.submit()">
+        <option value="">All Categories</option>
+        {% for category in categories %}
+          <option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>
+            {{ category.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Price</label>
+      <select name="price" class="filter-control" onchange="this.form.submit()">
+        <option value="">$0 - 500$</option>
+        <option value="0-500" {% if request.GET.price == "0-500" %}selected{% endif %}>$0 - $500</option>
+        <option value="500-1000" {% if request.GET.price == "500-1000" %}selected{% endif %}>$500 - $1000</option>
+        <option value="1000+" {% if request.GET.price == "1000+" %}selected{% endif %}>$1000+</option>
+      </select>
+    </div>
+
+    {% if request.GET.q %}
+      <input type="hidden" name="q" value="{{ request.GET.q }}">
+    {% endif %}
+  </form>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <article class="product-card">
+          <div class="product-image-wrap">
+            {% if product.image %}
+
+            <a
+    href="{% url 'newegg_app:warehouse_product_detail' product.id %}"
+    class="product-link"
+         >
+    <div class="product-image-wrap">
+        <img
+            src="{{ product.image.url }}"
+            class="product-image"
+            alt="{{ product.name }}"
+        >
+    </div>
+
+    <h3 class="product-name">
+        {{ product.name }}
+    </h3>
+</a>
+
+
+            {% else %}
+              <img src="{% static 'newegg/images/product-placeholder.png' %}" class="product-image" alt="{{ product.name }}">
+            {% endif %}
+          </div>
+
+          <div class="product-info">
+            <div class="product-meta">
+              <span class="category-pill">{{ product.category.name|default:"Product" }}</span>
+              <span class="rating"><span class="star">★</span> {{ product.rating }} ({{ product.rating_count }})</span>
+            </div>
+
+            <h3 class="product-name">{{ product.name }}</h3>
+
+            <p class="price-label">Price</p>
+
+            <p class="product-price">
+              ${{ product.price|floatformat:0 }}
+              {% if product.old_price %}
+                <span class="old-price">${{ product.old_price|floatformat:0 }}</span>
+              {% endif %}
+            </p>
+
+            <div class="card-actions">
+              {% if product.id in imported_ids %}
+                <form method="post"
+                     action="{% url 'newegg_app:unimport_product' product.id %}"
+                          class="import-form">
+                           {% csrf_token %}
+                        <button type="submit"
+                         class="import-btn added">
+                        Unimport Product
+                     </button>
+                 </form>
+              {% else %}
+                <form method="post" action="{% url 'newegg_app:import_product' product.id %}" class="import-form">
+                  {% csrf_token %}
+                  <button type="submit" class="import-btn">Import Product</button>
+                </form>
+              {% endif %}
+
+              <span class="cart-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <path d="M7 7h13l-1.5 8.5H8.5L7 7z"/>
+                  <path d="M7 7 6.4 4H3"/>
+                  <circle cx="9" cy="20" r="1.5"/>
+                  <circle cx="18" cy="20" r="1.5"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">No warehouse products found.</div>
+  {% endif %}
+</section>
+{% endblock %}

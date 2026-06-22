@@ -1,0 +1,902 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <style>
+        /* =========================
+           1) DESIGN TOKENS
+           Change colors and shared values here.
+        ========================= */
+        :root {
+            --orange: #f67f1f;
+            --orange-dark: #db701c;
+            --orange-light: #ffd6b3;
+            --page-bg: #f6f6f6;
+            --field-bg: #f8f8f8;
+            --border: #dddddd;
+            --text: #111111;
+            --muted: #b5b5b5;
+            --white: #ffffff;
+            --error: #d93025;
+            --link-blue: #005bd3;
+        }
+
+        /* =========================
+           2) RESET / BASE STYLES
+        ========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--page-bg);
+            color: var(--text);
+        }
+
+        /* =========================
+           3) PAGE LAYOUT
+           Desktop uses two columns. Mobile stacks hero above form.
+        ========================= */
+        .login-page {
+            width: 100%;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            background: var(--page-bg);
+        }
+
+        /* =========================
+           4) ORANGE HERO PANEL
+           Decorative circles, welcome text, and shoppers image.
+        ========================= */
+        .left-panel {
+            position: relative;
+            min-height: 768px;
+            background: var(--orange);
+            overflow: hidden;
+        }
+
+        .circle-large-top {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            left: -123px;
+            top: -50px;
+            background: rgba(195, 99, 20, 0.22);
+        }
+
+        .circle-ring-top {
+            position: absolute;
+            width: 290px;
+            height: 290px;
+            border-radius: 50%;
+            right: -162px;
+            top: -112px;
+            border: 17px solid rgba(255, 220, 190, 0.55);
+        }
+
+        .circle-small-top {
+            position: absolute;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            right: 91px;
+            top: 85px;
+            background: rgba(199, 96, 20, 0.35);
+        }
+
+        .circle-bottom-ring {
+            position: absolute;
+            width: 255px;
+            height: 255px;
+            border-radius: 50%;
+            left: -54px;
+            bottom: -139px;
+            border: 25px solid rgba(255, 216, 178, 0.55);
+        }
+
+        .circle-bottom-fill {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            left: 43px;
+            bottom: 12px;
+            background: rgba(200, 97, 17, 0.22);
+        }
+
+        .welcome-copy {
+            position: absolute;
+            z-index: 3;
+            left: 35px;
+            top: 225px;
+            color: var(--white);
+        }
+
+        .welcome-copy h1 {
+            font-size: 42px;
+            line-height: 0.92;
+            letter-spacing: -1.7px;
+            font-weight: 900;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+        }
+
+        .welcome-copy p {
+            font-size: 14px;
+            line-height: 1.3;
+            font-weight: 400;
+        }
+
+        .people-image {
+            position: absolute;
+            z-index: 4;
+            left: 118px;
+            bottom: 0;
+            width: 290px;
+            max-width: none;
+        }
+
+        /* =========================
+           5) FORM AREA
+        ========================= */
+        .right-panel {
+            min-height: 768px;
+            background: var(--page-bg);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 28px;
+        }
+
+        .form-wrap {
+            width: 317px;
+        }
+
+        .tabs {
+            width: 317px;
+            height: 33px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--orange-light);
+            margin-bottom: 16px;
+        }
+
+        .tab-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 7px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .tab-link.active {
+            background: var(--orange);
+        }
+
+        .tab-link:not(.active) {
+            background: var(--orange-light);
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 73px;
+            color: var(--text);
+        }
+
+        .login-switch {
+            width: 317px;
+            height: 33px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 2px solid #dcdcdc;
+            margin-bottom: 44px;
+        }
+
+        .switch-btn {
+            border: 0;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 400;
+            color: #d7d7d7;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .switch-btn.active {
+            color: var(--orange);
+        }
+
+        .switch-btn.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            background: var(--orange);
+        }
+
+        /* =========================
+           6) DJANGO MESSAGES / ERRORS
+        ========================= */
+        .messages {
+            margin-bottom: 12px;
+        }
+
+        .message {
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: #fff4e8;
+            color: #8a4b00;
+            font-size: 10px;
+            border: 1px solid #ffd1a3;
+        }
+
+        .non-field-errors {
+            margin-bottom: 12px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: #fff0ef;
+            border: 1px solid #ffd1ce;
+            color: #b42318;
+            font-size: 10px;
+        }
+
+        .field-error {
+            color: var(--error);
+            font-size: 9px;
+            line-height: 1.35;
+            margin-top: 4px;
+        }
+
+        /* =========================
+           7) FORM FIELDS
+        ========================= */
+        .field-group {
+            margin-bottom: 17px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 8px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #e12323;
+            font-weight: 700;
+        }
+
+        .field-control {
+            width: 100%;
+            height: 28px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--field-bg);
+            padding: 0 8px;
+            font-size: 9px;
+            outline: none;
+            color: var(--text);
+        }
+
+        .field-control:focus {
+            border-color: #f0a05b;
+            box-shadow: 0 0 0 2px rgba(246, 127, 31, 0.12);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-left: 28px;
+            padding-right: 32px;
+        }
+
+        .lock-icon {
+            position: absolute;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            border: 0;
+            background: transparent;
+            color: #777777;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-toggle svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .password-toggle:hover {
+            color: var(--orange);
+        }
+
+        .phone-row {
+            height: 28px;
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            overflow: hidden;
+            background: var(--field-bg);
+        }
+
+        .phone-row select,
+        .phone-row input {
+            border: 0;
+            height: 100%;
+            background: transparent;
+            outline: none;
+            font-size: 9px;
+        }
+
+        .phone-row select {
+            width: 100%;
+            padding-left: 7px;
+            color: var(--text);
+        }
+
+        .phone-row input {
+            padding: 0 9px;
+            border-left: 1px solid #d4d4d4;
+        }
+
+        /* =========================
+           8) FORM VISIBILITY
+           JavaScript toggles the .active class.
+        ========================= */
+        .login-form-panel {
+            display: none;
+        }
+
+        .login-form-panel.active {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 168px;
+            height: 33px;
+            display: block;
+            margin: 56px auto 0;
+            border: none;
+            border-radius: 7px;
+            background: var(--orange-light);
+            color: var(--white);
+            font-size: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--orange);
+        }
+
+        .forgot-password {
+            display: block;
+            width: max-content;
+            margin: 12px auto 0;
+            font-size: 8px;
+            font-weight: 700;
+            color: var(--link-blue);
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           9) MOBILE LAYOUT
+           Keeps Django intact. Only adjusts spacing, text center, and shoppers image.
+        ========================= */
+        @media (max-width: 820px) {
+            .login-page {
+                display: block;
+                min-height: 100vh;
+                background: var(--page-bg);
+            }
+
+            .left-panel {
+                min-height: 475px;
+                width: 100%;
+                border-radius: 0 0 6px 6px;
+            }
+
+            .circle-large-top {
+                width: 295px;
+                height: 295px;
+                left: -92px;
+                top: -72px;
+            }
+
+            .circle-ring-top {
+                width: 260px;
+                height: 260px;
+                right: -92px;
+                top: -86px;
+                border-width: 16px;
+            }
+
+            .circle-small-top {
+                width: 50px;
+                height: 50px;
+                right: 74px;
+                top: 72px;
+            }
+
+            .circle-bottom-ring {
+                width: 260px;
+                height: 260px;
+                left: -132px;
+                bottom: -133px;
+                border-width: 22px;
+            }
+
+            .circle-bottom-fill {
+                width: 58px;
+                height: 58px;
+                left: 22px;
+                bottom: 18px;
+            }
+
+            .welcome-copy {
+                top: 139px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                text-align: center;
+            }
+
+            .welcome-copy h1 {
+                font-size: 54px;
+                line-height: 0.95;
+                letter-spacing: -2.5px;
+                margin-bottom: 8px;
+            }
+
+            .welcome-copy p {
+                font-size: 16px;
+            }
+
+            .people-image {
+                /* Move happy shoppers to the right and increase size, like your reference image. */
+                width: 340px;
+                left: auto;
+                right: -34px;
+                bottom: 0;
+                transform: none;
+            }
+
+            .right-panel {
+                min-height: auto;
+                padding: 37px 12px 46px;
+                display: block;
+            }
+
+            .form-wrap {
+                width: 100%;
+                max-width: none;
+            }
+
+            .tabs {
+                width: 100%;
+                height: 29px;
+                border-radius: 5px;
+                margin-bottom: 15px;
+            }
+
+            .tab-link {
+                font-size: 9px;
+            }
+
+            .form-title {
+                font-size: 14px;
+                margin-bottom: 45px;
+            }
+
+            .login-switch {
+                width: 100%;
+                height: 34px;
+                margin-bottom: 34px;
+            }
+
+            .switch-btn {
+                font-size: 13px;
+            }
+
+            .field-group {
+                margin-bottom: 22px;
+            }
+
+            .field-label {
+                font-size: 9px;
+                margin-bottom: 10px;
+            }
+
+            .field-control {
+                height: 44px;
+                border-radius: 7px;
+                font-size: 12px;
+                padding: 0 12px;
+            }
+
+            .password-wrap input {
+                padding-left: 38px;
+                padding-right: 40px;
+            }
+
+            .lock-icon {
+                left: 13px;
+                width: 15px;
+                height: 15px;
+            }
+
+            .password-toggle {
+                right: 13px;
+                width: 18px;
+                height: 18px;
+            }
+
+            .password-toggle svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .phone-row {
+                height: 44px;
+                grid-template-columns: 64px 1fr;
+                border-radius: 7px;
+            }
+
+            .phone-row select,
+            .phone-row input {
+                font-size: 12px;
+            }
+
+            .phone-row select {
+                padding-left: 10px;
+            }
+
+            .phone-row input {
+                padding: 0 12px;
+            }
+
+            .submit-btn {
+                width: 146px;
+                height: 37px;
+                margin-top: 36px;
+                border-radius: 8px;
+                background: var(--orange);
+                font-size: 11px;
+            }
+
+            .forgot-password {
+                margin-top: 15px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-page">
+        <!-- HERO / ORANGE TOP SECTION -->
+        <section class="left-panel">
+            <div class="circle-large-top"></div>
+            <div class="circle-ring-top"></div>
+            <div class="circle-small-top"></div>
+            <div class="circle-bottom-ring"></div>
+            <div class="circle-bottom-fill"></div>
+
+            <!-- Main welcome text -->
+            <div class="welcome-copy">
+                <h1>Welcome<br />Back</h1>
+                <p>Enter your account info</p>
+            </div>
+
+            <!-- Happy shoppers image -->
+            <img
+                class="people-image"
+                src="https://pub-02a499d0f2d745788bac478207f4bea3.r2.dev/IMG_3796%201.png"
+                alt="Happy shoppers"
+            />
+        </section>
+
+        <!-- LOGIN FORM SECTION -->
+        <section class="right-panel">
+            <div class="form-wrap">
+                <!-- Sign up / login tabs -->
+                <nav class="tabs" aria-label="Authentication navigation">
+                    <a href="{% url 'accounts:signup' %}" class="tab-link">Sign Up</a>
+                    <a href="{% url 'accounts:login' %}" class="tab-link active">Login</a>
+                </nav>
+
+                <h2 class="form-title">Login your account</h2>
+
+                <!-- Email / phone login switch -->
+                <div class="login-switch" aria-label="Login method switch">
+                    <button type="button" class="switch-btn active" data-login-tab="email">Email</button>
+                    <button type="button" class="switch-btn" data-login-tab="phone">Phone</button>
+                </div>
+
+                {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                            <div class="message">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                    <div class="non-field-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <!-- EMAIL LOGIN FORM -->
+                <form method="post" class="login-form-panel active" id="email-login-form" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="login_method" value="email" />
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_identifier_email">
+                            Email <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            name="{{ form.identifier.name }}"
+                            id="id_identifier_email"
+                            value="{{ form.identifier.value|default_if_none:'' }}"
+                            class="field-control"
+                            autocomplete="email"
+                            required
+                        />
+
+                        {% for error in form.identifier.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_password_email">
+                            Password <span class="required">*</span>
+                        </label>
+
+                        <div class="password-wrap">
+                            <span class="lock-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <rect x="6" y="10" width="12" height="10" rx="2" fill="currentColor"/>
+                                    <path d="M8.5 10V7.5C8.5 5.6 10.1 4 12 4C13.9 4 15.5 5.6 15.5 7.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+
+                            <input
+                                type="password"
+                                name="{{ form.password.name }}"
+                                id="id_password_email"
+                                class="field-control"
+                                autocomplete="current-password"
+                                required
+                            />
+
+                            <button type="button" class="password-toggle" data-toggle-password="id_password_email" aria-label="Show password">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M2.5 12C4.7 7.8 8 5.7 12 5.7C16 5.7 19.3 7.8 21.5 12C19.3 16.2 16 18.3 12 18.3C8 18.3 4.7 16.2 2.5 12Z" stroke="currentColor" stroke-width="1.8"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        {% for error in form.password.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login</button>
+                    <a href="{% url 'accounts:password_reset' %}" class="forgot-password">Forgotten Password?</a>
+                </form>
+
+                <!-- PHONE LOGIN FORM -->
+                <form method="post" class="login-form-panel" id="phone-login-form" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="login_method" value="phone" />
+                    <input type="hidden" name="{{ form.identifier.name }}" id="id_identifier_phone_combined" />
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_phone_login">
+                            Phone <span class="required">*</span>
+                        </label>
+
+                        <div class="phone-row">
+                            <select id="id_login_country_code" aria-label="Country code">
+                                {% for value, label in form.country_code.field.choices %}
+                                    <option value="{{ value }}" {% if form.country_code.value == value or value == "+49" %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <input
+                                type="tel"
+                                id="id_phone_login"
+                                autocomplete="tel"
+                                required
+                            />
+                        </div>
+
+                        {% for error in form.identifier.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_password_phone">
+                            Password <span class="required">*</span>
+                        </label>
+
+                        <div class="password-wrap">
+                            <span class="lock-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <rect x="6" y="10" width="12" height="10" rx="2" fill="currentColor"/>
+                                    <path d="M8.5 10V7.5C8.5 5.6 10.1 4 12 4C13.9 4 15.5 5.6 15.5 7.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+
+                            <input
+                                type="password"
+                                name="{{ form.password.name }}"
+                                id="id_password_phone"
+                                class="field-control"
+                                autocomplete="current-password"
+                                required
+                            />
+
+                            <button type="button" class="password-toggle" data-toggle-password="id_password_phone" aria-label="Show password">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M2.5 12C4.7 7.8 8 5.7 12 5.7C16 5.7 19.3 7.8 21.5 12C19.3 16.2 16 18.3 12 18.3C8 18.3 4.7 16.2 2.5 12Z" stroke="currentColor" stroke-width="1.8"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        {% for error in form.password.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login</button>
+                    <a href="{% url 'accounts:password_reset' %}" class="forgot-password">Forgotten Password?</a>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* Login tab switching and password visibility */
+        const switchButtons = document.querySelectorAll("[data-login-tab]");
+        const emailForm = document.getElementById("email-login-form");
+        const phoneForm = document.getElementById("phone-login-form");
+
+        function autoDetectCountryCode() {
+            const select = document.getElementById("id_login_country_code");
+            if (!select) return;
+
+            const countryDialCodes = {
+                DE: "+49", US: "+1", CA: "+1", GB: "+44", NG: "+234",
+                GH: "+233", FR: "+33", IT: "+39", ES: "+34", NL: "+31",
+                BE: "+32", AT: "+43", CH: "+41", GR: "+30", AU: "+61",
+                IN: "+91", CN: "+86", JP: "+81", ZA: "+27", BR: "+55",
+                KE: "+254", AE: "+971", TR: "+90"
+            };
+
+            const locale = navigator.language || navigator.userLanguage || "";
+            const country = locale.includes("-") ? locale.split("-").pop().toUpperCase() : "";
+            const detectedCode = countryDialCodes[country];
+
+            if (!detectedCode) return;
+
+            const option = Array.from(select.options).find((item) => item.value === detectedCode);
+
+            if (option) {
+                select.value = detectedCode;
+            }
+        }
+
+        switchButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const selectedTab = button.dataset.loginTab;
+
+                switchButtons.forEach((btn) => btn.classList.remove("active"));
+                button.classList.add("active");
+
+                if (selectedTab === "email") {
+                    emailForm.classList.add("active");
+                    phoneForm.classList.remove("active");
+                } else {
+                    phoneForm.classList.add("active");
+                    emailForm.classList.remove("active");
+                    autoDetectCountryCode();
+                }
+            });
+        });
+
+        phoneForm.addEventListener("submit", () => {
+            const countryCode = document.getElementById("id_login_country_code").value;
+            const phone = document.getElementById("id_phone_login").value;
+            const combinedIdentifier = document.getElementById("id_identifier_phone_combined");
+
+            combinedIdentifier.value = `${countryCode}${phone}`;
+        });
+
+        document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.dataset.togglePassword);
+                if (!input) return;
+
+                const isHidden = input.type === "password";
+                input.type = isHidden ? "text" : "password";
+
+                button.innerHTML = isHidden
+                    ? `<svg viewBox="0 0 24 24" fill="none">
+                        <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M10.7 5.9C11.1 5.8 11.5 5.7 12 5.7C16 5.7 19.3 7.8 21.5 12C20.7 13.5 19.7 14.8 18.6 15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M15.1 15.1C14.3 15.8 13.2 16.2 12 16.2C9.7 16.2 7.8 14.3 7.8 12C7.8 10.8 8.2 9.7 8.9 8.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M6.4 6.7C4.8 7.8 3.5 9.6 2.5 12C4.7 16.2 8 18.3 12 18.3C13.3 18.3 14.5 18.1 15.6 17.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>`
+                    : `<svg viewBox="0 0 24 24" fill="none">
+                        <path d="M2.5 12C4.7 7.8 8 5.7 12 5.7C16 5.7 19.3 7.8 21.5 12C19.3 16.2 16 18.3 12 18.3C8 18.3 4.7 16.2 2.5 12Z" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>`;
+
+                button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+            });
+        });
+
+        autoDetectCountryCode();
+    </script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Pending Deposits
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.deposit-wrapper{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.deposit-header{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+}
+
+.deposit-title{
+    font-size:32px;
+    font-weight:800;
+}
+
+.deposit-subtitle{
+    color:#666;
+    margin-top:8px;
+}
+
+/* =========================
+   TABLE WRAPPER
+========================= */
+
+.deposit-card{
+    background:#fff;
+    border-radius:20px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.deposit-table{
+    width:100%;
+    min-width:900px;
+    border-collapse:collapse;
+}
+
+.deposit-table th{
+    background:#fafafa;
+    padding:18px;
+    text-align:left;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.deposit-table td{
+    padding:18px;
+    border-top:1px solid #eee;
+    white-space:nowrap;
+    vertical-align:middle;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.approve-btn{
+    border:none;
+    background:#16a34a;
+    color:#fff;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:700;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.reject-btn{
+    border:none;
+    background:#dc2626;
+    color:#fff;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.action-group{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-box{
+    background:#fff;
+    padding:80px 20px;
+    border-radius:20px;
+    text-align:center;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    .deposit-wrapper{
+        gap:16px;
+    }
+
+    .deposit-header{
+        padding:20px;
+    }
+
+    .deposit-title{
+        font-size:24px;
+    }
+
+    .deposit-subtitle{
+        font-size:14px;
+    }
+
+    .deposit-table{
+        min-width:950px;
+    }
+
+    .deposit-table th,
+    .deposit-table td{
+        padding:12px;
+        font-size:13px;
+    }
+
+    .approve-btn,
+    .reject-btn{
+        padding:8px 12px;
+        font-size:12px;
+    }
+
+}
+
+</style>
+
+<div class="deposit-wrapper">
+
+    <div class="deposit-header">
+
+        <div class="deposit-title">
+            Pending Deposits
+        </div>
+
+        <div class="deposit-subtitle">
+            Review customer deposits before making a decision.
+        </div>
+
+    </div>
+
+    {% if deposits %}
+
+    <div class="deposit-card">
+
+        <table class="deposit-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Currency</th>
+                    <th>Crypto</th>
+                    <th>Proof</th>
+                    <th>Date</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for deposit in deposits %}
+
+                <tr>
+
+                    <td>
+                        {{ deposit.user.email }}
+                    </td>
+
+                    <td>
+                        {{ deposit.transaction.currency_symbol }}
+                        {{ deposit.transaction.display_amount }}
+                    </td>
+
+                    <td>
+                        {{ deposit.transaction.display_currency }}
+                    </td>
+
+                    <td>
+                        {{ deposit.transaction.crypto_type }}
+                    </td>
+
+                    <td>
+
+                        {% if deposit.proof %}
+
+                            <span
+                                style="
+                                    color:#16a34a;
+                                    font-weight:700;
+                                "
+                            >
+                                Uploaded
+                            </span>
+
+                        {% else %}
+
+                            <span
+                                style="
+                                    color:#dc2626;
+                                    font-weight:700;
+                                "
+                            >
+                                Missing
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ deposit.transaction.created_at|date:"M d, Y H:i" }}
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'staff_dashboard:deposit_detail' deposit.id %}"
+                            class="approve-btn"
+                            style="
+                                background:#2563eb;
+                                text-decoration:none;
+                                display:inline-flex;
+                                align-items:center;
+                                justify-content:center;
+                            "
+                        >
+                            Review Deposit
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-box">
+
+        <h2>No Pending Deposits</h2>
+
+        <p
+            style="
+                margin-top:10px;
+                color:#666;
+            "
+        >
+            All assigned deposits have been reviewed.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Customer Transactions
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.transaction-page{
+    width:100%;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+}
+
+.page-header h1{
+    font-size:34px;
+    font-weight:800;
+}
+
+.page-header p{
+    margin-top:6px;
+    color:#777;
+}
+
+.back-btn{
+    padding:14px 20px;
+    border-radius:10px;
+    background:#fff;
+    text-decoration:none;
+    color:#111;
+    font-weight:700;
+}
+
+.table-wrapper{
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.staff-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.staff-table th{
+    padding:16px;
+    background:#fafafa;
+    text-align:left;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+}
+
+.staff-table td{
+    padding:18px 16px;
+    border-bottom:1px solid #f3f3f3;
+    font-size:14px;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    background:#ecfdf3;
+    color:#16a34a;
+}
+
+.amount{
+    font-weight:700;
+}
+
+.empty{
+    text-align:center;
+    padding:80px;
+    color:#888;
+}
+
+@media(max-width:768px){
+
+    .page-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+
+    .table-wrapper{
+        overflow-x:auto;
+    }
+
+    .staff-table{
+        min-width:1200px;
+    }
+
+}
+
+</style>
+
+<div class="transaction-page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Customer Transactions
+            </h1>
+
+            <p>
+                {{ customer.legal_name|default:customer.user.username }}
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'staff_dashboard:customer_detail' customer.user.id %}"
+            class="back-btn"
+        >
+            Back
+        </a>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        {% if transactions %}
+
+        <table class="staff-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Type</th>
+
+                    <th>Amount USD</th>
+
+                    <th>Status</th>
+
+                    <th>Currency</th>
+
+                    <th>Crypto</th>
+
+                    <th>Rate</th>
+
+                    <th>Created</th>
+
+                    <th>Note</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for transaction in transactions %}
+
+                <tr>
+
+                    <td>
+                        #{{ transaction.id }}
+                    </td>
+
+                    <td>
+                        {{ transaction.transaction_type }}
+                    </td>
+
+                    <td class="amount">
+                        ${{ transaction.amount_usd }}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            {{ transaction.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ transaction.display_currency }}
+                    </td>
+
+                    <td>
+                        {{ transaction.crypto_type }}
+                    </td>
+
+                    <td>
+                        {{ transaction.exchange_rate }}
+                    </td>
+
+                    <td>
+                        {{ transaction.created_at|date:"M d, Y H:i" }}
+                    </td>
+
+                    <td>
+                        {{ transaction.note }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            No transactions found.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
