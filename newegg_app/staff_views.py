@@ -46,13 +46,14 @@ from newegg_app.warehouse_store_model import (
 
 )
 
+from staff_dashboard.decorators import staff_required
 
 
 
 # =========================================================
 # MARKETPLACE VIEW
 # =========================================================
-
+@staff_required
 @login_required
 def marketplace_view(request):
 
@@ -271,7 +272,7 @@ def marketplace_view(request):
 # =========================================================
 # STAFF DASHBOARD
 # =========================================================
-
+@staff_required
 @login_required
 def staff_dashboard_view(request):
 
@@ -440,7 +441,7 @@ def staff_dashboard_view(request):
 # =========================================================
 # STAFF CUSTOMERS
 # =========================================================
-
+@staff_required
 @login_required
 def staff_customers_view(request):
 
@@ -567,7 +568,7 @@ def customer_detail_view(
 # =========================================================
 # STAFF IMPORTS
 # =========================================================
-
+@staff_required
 @login_required
 def staff_imports_view(request):
 
@@ -658,7 +659,7 @@ def staff_imports_view(request):
 # =========================================================
 # STAFF IMPORT DETAIL
 # =========================================================
-
+@staff_required
 @login_required
 def staff_import_detail_view(
 
@@ -973,7 +974,7 @@ def pending_payment_imports_view(
     )
 
 
-
+@staff_required
 @login_required
 def staff_carts_view(request):
 

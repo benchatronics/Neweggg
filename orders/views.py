@@ -1,4 +1,5 @@
 #orders/views.py
+from staff_dashboard.decorators import staff_required
 
 from django.contrib import messages
 
@@ -377,12 +378,6 @@ def delete_address_view(
 
 
 
-
-
-
-# =========================================================
-# ORDER LIST
-# =========================================================
 # =========================================================
 # ORDER LIST
 # =========================================================
@@ -558,159 +553,6 @@ def order_list_view(request):
 # =========================================================
 # ORDER PAYMENT
 # =========================================================
-"""
-@login_required
-def order_payment_view(
-    request,
-    cart_id
-):
-
-    cart = get_object_or_404(
-
-        Cart.objects.select_related(
-
-            "user",
-
-            "assigned_staff",
-
-            "shipping_address",
-
-        ),
-
-        id=cart_id,
-
-        user=request.user,
-
-    )
-
-    # ==========================================
-    # ADDRESS REQUIRED
-    # ==========================================
-
-    if not cart.shipping_address:
-
-        messages.error(
-
-            request,
-
-            "Please add a delivery address."
-
-        )
-
-        return redirect(
-
-            "orders:address-list",
-
-            cart.id,
-
-        )
-
-    # ==========================================
-    # VALID STATUS
-    # ==========================================
-
-    if cart.status != "customer_notified":
-
-        messages.error(
-
-            request,
-
-            "This order cannot be paid."
-
-        )
-
-        return redirect(
-
-            "orders:detail",
-
-            cart.id,
-
-        )
-
-    # ==========================================
-    # CART ITEMS
-    # ==========================================
-
-    cart_items = (
-
-        cart.items
-
-        .select_related(
-
-            "store_product",
-
-            "store_product__category",
-
-        )
-
-        .all()
-
-    )
-
-    # ==========================================
-    # WALLET
-    # ==========================================
-
-    customer_wallet = get_object_or_404(
-
-        Wallet,
-
-        user=request.user,
-
-    )
-
-    # ==========================================
-    # PAYMENT PIN
-    # ==========================================
-
-    withdrawal_pin = getattr(
-
-        request.user,
-
-        "withdrawal_pin",
-
-        None,
-
-    )
-
-    has_pin = (
-
-        withdrawal_pin is not None
-
-        and
-
-        bool(withdrawal_pin.pin_hash)
-
-    )
-
-    # ==========================================
-    # CONTEXT
-    # ==========================================
-
-    context = {
-
-        "cart": cart,
-
-        "cart_items": cart_items,
-
-        "wallet": customer_wallet,
-
-        "has_pin": has_pin,
-
-        "withdrawal_pin": withdrawal_pin,
-
-    }
-
-    return render(
-
-        request,
-
-        "orders/order_payment.html",
-
-        context,
-
-    )
-"""
 
 @login_required
 def order_payment_view(
@@ -894,6 +736,7 @@ def order_payment_view(
 
     )
 
+@staff_required
 @login_required
 @transaction.atomic
 def customer_pay_cart_view(
@@ -1106,6 +949,7 @@ def customer_pay_cart_view(
         "orders:success",
         cart.id,
     )
+
 
 
 @login_required
@@ -1327,7 +1171,7 @@ def order_success_view(
     )
 
 """
-
+@staff_required
 @login_required
 def order_success_view(
     request,
@@ -1411,7 +1255,7 @@ def order_success_view(
     )
 
 #customer add address
-
+@staff_required
 @login_required
 def add_customer_address_view(
     request,
@@ -1514,7 +1358,7 @@ def add_customer_address_view(
 
     )
 
-
+@staff_required
 @login_required
 def edit_customer_address_view(
     request,
@@ -1579,6 +1423,7 @@ def edit_customer_address_view(
         context,
     )
 
+@staff_required
 @login_required
 def customer_address_list_view(
     request,
@@ -1638,6 +1483,8 @@ def customer_address_list_view(
     )
 
 
+
+@staff_required
 @login_required
 def select_customer_address_view(
     request,
@@ -1692,6 +1539,7 @@ def select_customer_address_view(
     return redirect("orders:customer-address-list",cart.id,)
 
 
+@staff_required
 @login_required
 def delete_customer_address_view(
     request,
@@ -1768,7 +1616,7 @@ from notifications.services import (
     create_notification
 )
 
-
+@staff_required
 @login_required
 @transaction.atomic
 def approve_order_view(

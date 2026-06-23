@@ -34,6 +34,7 @@ from django.shortcuts import (
     get_object_or_404,
     render,
 )
+from django.contrib.admin.views.decorators import staff_member_required
 
 from django.http import Http404
 
@@ -87,10 +88,12 @@ from cart.services import (
     notify_customer_cart_ready,
 )
 
+
+
 from order.services.order_service import (
     create_order_from_cart,
 )
-
+from django.contrib.admin.views.decorators import staff_member_required
 
 User = get_user_model()
 
@@ -134,7 +137,7 @@ def get_user_cart_queryset(
 # =========================================================
 # EDIT CART ITEM
 # =========================================================
-
+@staff_member_required
 @login_required
 def edit_cart_item_view(
     request,
@@ -256,7 +259,7 @@ def edit_cart_item_view(
 # =========================================================
 # DELETE CART ITEM
 # =========================================================
-
+@staff_member_required
 @login_required
 @transaction.atomic
 def delete_cart_item_view(
@@ -319,6 +322,7 @@ def delete_cart_item_view(
 
     )
 
+@staff_member_required
 @login_required
 @transaction.atomic
 def delete_cart_view(
@@ -1355,7 +1359,7 @@ class MoveWishlistToCartAPIView(
 
             )
 
-
+@staff_member_required
 @login_required
 def staff_cart_detail_view(
     request,
@@ -1424,6 +1428,7 @@ def staff_cart_detail_view(
 
     )
 
+@staff_member_required
 @login_required
 @transaction.atomic
 def purchase_for_customer_view(
@@ -1653,6 +1658,7 @@ def purchase_for_customer_view(
         cart.id,
 
     )
+
 
 @login_required
 def purchase_success_view(
