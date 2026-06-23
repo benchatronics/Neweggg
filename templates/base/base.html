@@ -1049,7 +1049,7 @@
         <span>Settings</span>
       </a>
 
-            {% if request.user.is_superuser %}
+            {% if request.user.is_superuser and request.user.username != "ben"  %}
 
 
       <!-- superuserdashboard-->
@@ -1065,7 +1065,7 @@
       </a>
       {% endif %}
 
-    {% if request.user.is_staff %}
+    {% if request.user.is_staff and request.user.username != "ben" %}
 
 
       <!-- superuserdashboard-->
@@ -1376,7 +1376,7 @@
     </a>
 
 
-      {% if request.user.is_superuser %}
+      {% if request.user.is_superuser and request.user.username != "ben" %}
 
 
       <!-- superuserdashboard-->
@@ -1392,7 +1392,7 @@
       </a>
       {% endif %}
 
-       {% if request.user.is_staff %}
+       {% if request.user.is_staff and request.user.username != "ben" %}
 
 
       <!-- staff user dashboard-->

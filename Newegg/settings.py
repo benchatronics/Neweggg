@@ -48,7 +48,9 @@ ALLOWED_HOSTS = [
     "www.negofficial.com",
     "admin.negofficial.com",
     "staff.negofficial.com",
-    "69.164.253.5", ]
+    "69.164.253.5",
+    "sellfast.pythonanywhere.com",
+    ]
 
 CSRF_TRUSTED_ORIGINS = get_env(
     "CSRF_TRUSTED_ORIGINS",
@@ -97,8 +99,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     # Security
     "django.middleware.security.SecurityMiddleware",
-  
-"accounts.subdomain_middleware.SubdomainRedirectMiddleware",
+
+    "accounts.subdomain_middleware.SubdomainRedirectMiddleware",
 
    "django.middleware.common.CommonMiddleware",
 
@@ -125,7 +127,7 @@ MIDDLEWARE = [
 
     # Mobile/Desktop Detection
     "django_user_agents.middleware.UserAgentMiddleware",
-   
+
 ]
 
 
