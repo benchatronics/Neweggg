@@ -789,6 +789,10 @@ chatSocket.onerror = function(error){
 chatSocket.onmessage =
 function(e){
 
+    alert(
+        "WebSocket Message Received"
+    );
+
     console.log(
         "Socket Event Received"
     );
@@ -1191,10 +1195,10 @@ document
 
 loadMessages();
 
-setInterval(
+/*setInterval(
     loadMessages,
     3000
-);
+);*/
 
 
 function closeConversation() {
