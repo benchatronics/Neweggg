@@ -710,9 +710,25 @@ let lastMessageCount = 0;
 let firstLoad = true;
 
 //websocket scripts
+alert(
+    "SCRIPT STARTED"
+);
+
+const wsScheme =
+
+    window.location.protocol === "https:"
+    ?
+    "wss"
+    :
+    "ws";
+
 const chatSocket = new WebSocket(
 
-    "ws://"
+    wsScheme
+
+    +
+
+    "://"
 
     +
 
@@ -731,10 +747,6 @@ const chatSocket = new WebSocket(
     "/"
 
 );
-alert(
-    "Creating WebSocket..."
-);
-
 
 
 //websockets
