@@ -2361,6 +2361,410 @@
           </div>
         </div>
       </div>
+
+      <!--/*widget for chat */-->
+ {% if not request.user.is_staff %}
+
+   <div id="supportWidget" class="support-widget">
+
+    <button
+        id="supportToggle"
+        class="support-toggle"
+        type="button"
+    >
+
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path
+                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            />
+        </svg>
+
+    </button>
+
+    <div
+        id="supportMenu"
+        class="support-menu"
+    >
+
+        <a
+            href="https://t.me/YOUR_TELEGRAM_USERNAME"
+            target="_blank"
+            class="support-item"
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+            >
+                <path
+                    d="M21.5 3.5L2.8 10.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.8.8.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.4c.9.5 1.5.2 1.7-.8L22.7 5c.3-1.3-.5-1.9-1.2-1.5z"
+                />
+            </svg>
+
+            <span>
+                Telegram
+            </span>
+
+        </a>
+
+        <a
+            href="{% url 'livechat:home' %}"
+            class="support-item"
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <path
+                    d="M8 10h8"
+                />
+                <path
+                    d="M8 14h5"
+                />
+                <path
+                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+            </svg>
+
+            <span>
+                Live Chat
+            </span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+  <style>
+
+    .support-widget{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    z-index:99999;
+
+    user-select:none;
+
+}
+
+.support-toggle{
+
+    width:62px;
+
+    height:62px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f58220;
+
+    color:white;
+
+    cursor:grab;
+
+    box-shadow:
+    0 10px 30px rgba(
+        245,
+        130,
+        32,
+        .35
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.support-toggle svg{
+
+    width:28px;
+
+    height:28px;
+
+}
+
+.support-menu{
+
+    position:absolute;
+
+    bottom:75px;
+
+    right:0;
+
+    width:220px;
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 15px 40px rgba(
+        0,
+        0,
+        0,
+        .15
+    );
+
+    display:none;
+
+}
+
+.support-menu.active{
+
+    display:block;
+
+}
+
+.support-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:15px;
+
+    text-decoration:none;
+
+    color:#111827;
+
+    transition:.25s;
+
+}
+
+.support-item:hover{
+
+    background:#f8fafc;
+
+}
+
+.support-item svg{
+
+    width:22px;
+
+    height:22px;
+
+    flex-shrink:0;
+
+}
+
+.support-item span{
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+  </style>
+
+ <script>
+
+const widget =
+document.getElementById(
+    "supportWidget"
+);
+
+const toggle =
+document.getElementById(
+    "supportToggle"
+);
+
+const menu =
+document.getElementById(
+    "supportMenu"
+);
+
+
+// ======================
+// OPEN / CLOSE
+// ======================
+
+toggle.addEventListener(
+    "click",
+    function(e){
+
+        if(
+            widget.dragged
+        ){
+
+            widget.dragged =
+            false;
+
+            return;
+
+        }
+
+        menu.classList.toggle(
+            "active"
+        );
+
+    }
+);
+
+
+// ======================
+// DRAGGING
+// ======================
+
+let dragging = false;
+
+let offsetX = 0;
+
+let offsetY = 0;
+
+widget.dragged = false;
+
+
+toggle.addEventListener(
+    "mousedown",
+    startDrag
+);
+
+toggle.addEventListener(
+    "touchstart",
+    startDrag,
+    {
+        passive:false
+    }
+);
+
+
+function startDrag(e){
+
+    dragging = true;
+
+    widget.dragged = false;
+
+    const touch =
+        e.touches
+        ?
+        e.touches[0]
+        :
+        e;
+
+    const rect =
+        widget.getBoundingClientRect();
+
+    offsetX =
+        touch.clientX
+        -
+        rect.left;
+
+    offsetY =
+        touch.clientY
+        -
+        rect.top;
+
+}
+
+
+document.addEventListener(
+    "mousemove",
+    drag
+);
+
+document.addEventListener(
+    "touchmove",
+    drag,
+    {
+        passive:false
+    }
+);
+
+
+function drag(e){
+
+    if(
+        !dragging
+    ){
+        return;
+    }
+
+    widget.dragged = true;
+
+    const touch =
+        e.touches
+        ?
+        e.touches[0]
+        :
+        e;
+
+    widget.style.left =
+        (
+            touch.clientX
+            -
+            offsetX
+        )
+        +
+        "px";
+
+    widget.style.top =
+        (
+            touch.clientY
+            -
+            offsetY
+        )
+        +
+        "px";
+
+    widget.style.right =
+        "auto";
+
+    widget.style.bottom =
+        "auto";
+
+}
+
+
+document.addEventListener(
+    "mouseup",
+    stopDrag
+);
+
+document.addEventListener(
+    "touchend",
+    stopDrag
+);
+
+
+function stopDrag(){
+
+    dragging = false;
+
+}
+
+</script>
+
+{% endif %}
+
+
+      <!--  end here -->
+
+
+
+
     </footer>
   </main>
 </body>

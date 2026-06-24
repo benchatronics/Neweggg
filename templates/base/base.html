@@ -901,6 +901,25 @@
       }
     }
 
+    .support-link{
+    text-decoration:none;
+    color:inherit;
+    display:inline-block;
+}
+
+.support-link:hover{
+    text-decoration:none;
+    color:inherit;
+}
+
+.support-link:visited{
+    color:inherit;
+}
+
+.support-link:active{
+    color:inherit;
+}
+
   </style>
 </head>
 
@@ -1053,23 +1072,40 @@
     </div>
 
     <div class="help-card">
+
       <h2>Need Help?</h2>
 
       <button class="support-btn">
+
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
           <path d="M4 12a8 8 0 0 1 16 0"/>
           <path d="M5 12v4a2 2 0 0 0 2 2h1v-6H5z"/>
           <path d="M19 12v4a2 2 0 0 1-2 2h-1v-6h3z"/>
           <path d="M9 20h3"/>
         </svg>
+     {% if not request.user.is_authenticated or not request.user.is_staff %}
+
+     <a href="{% url 'livechat:home' %}"class="support-link">
+
         Support
+        </a>
+        {% else %}
+     <a href="{% url 'livechat:staff_inbox' %}"class="support-link">
+         Support
+         </a>
+
+         {% endif %}
+
+
       </button>
+
 
       <img
         class="help-illustration"
         src="https://cdn.twovar.com/IMG_3889%201.png"
         alt="Support illustration"
       >
+
     </div>
 
     <a href="{% url 'accounts:logout' %}" class="logout-card">
@@ -1339,7 +1375,9 @@
   </div>
 
   <div class="help-card">
+
     <h2>Need Help?</h2>
+
 
     <button class="support-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
@@ -1348,7 +1386,18 @@
         <path d="M19 12v4a2 2 0 0 1-2 2h-1v-6h3z"/>
         <path d="M9 20h3"/>
       </svg>
+        {% if not request.user.is_authenticated or not request.user.is_staff %}
+
+      <a href="{% url 'livechat:home' %}" class="support-link" >
       Support
+      </a>
+      {% else %}
+
+      <a href="{% url 'livechat:staff_inbox' %}" class="support-link" >
+      Support
+      </a>
+      {% endif %}
+
     </button>
 
     <img
