@@ -1,210 +1,338 @@
-<!DOCTYPE html>
-<html>
-<head>
+{% extends "base/base.html" %}
 
-    <title>
-        Archived Conversations
-    </title>
+{% block title %}
+Archived Conversations
+{% endblock %}
 
-    <style>
+{% block content %}
 
-        body{
-            margin:0;
-            padding:0;
-            font-family:Arial,sans-serif;
-            background:#f5f6fa;
-        }
+<style>
 
-        .wrapper{
-            max-width:1200px;
-            margin:20px auto;
-            padding:20px;
-        }
+.archive-wrapper{
+    max-width:1200px;
+    margin:0 auto;
+    padding:24px 0 40px;
+}
 
-        .header{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            margin-bottom:20px;
-        }
+.archive-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
 
-        .title{
-            font-size:28px;
-            font-weight:700;
-        }
+.archive-title{
+    font-size:34px;
+    font-weight:800;
+    color:#111827;
+    letter-spacing:-1px;
+}
 
-        .back-btn{
-            padding:10px 16px;
-            background:#000;
-            color:#fff;
-            text-decoration:none;
-            border-radius:8px;
-        }
+.archive-count{
+    color:#6b7280;
+    margin-top:4px;
+}
 
-        .conversation{
-            background:#fff;
-            padding:18px;
-            border-radius:12px;
-            margin-bottom:12px;
-            text-decoration:none;
-            display:block;
-            color:#000;
-            box-shadow:0 2px 8px rgba(0,0,0,.06);
-        }
+.archive-btn{
+    height:50px;
+    padding:0 22px;
+    border-radius:14px;
+    background:#f77c1f;
+    color:#fff;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(247,124,31,.25);
+}
 
-        .name{
-            font-size:18px;
-            font-weight:600;
-        }
+.archive-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
 
-        .meta{
-            color:#777;
-            font-size:13px;
-            margin-top:6px;
-        }
+.archive-card{
+    position:relative;
+    background:#fff;
+    border:1px solid #ececec;
+    border-radius:24px;
+    padding:22px;
+    text-decoration:none;
+    color:#111;
+    transition:.25s ease;
+    overflow:hidden;
+    display:block;
+}
 
-        .empty{
-            background:#fff;
-            padding:40px;
-            border-radius:12px;
-            text-align:center;
-            color:#777;
-        }
+.archive-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 35px rgba(0,0,0,.08);
+}
 
-    </style>
+.archive-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:5px;
+    height:100%;
+    background:#dc2626;
+}
 
-</head>
+.archive-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:15px;
+}
 
-<body>
+.archive-name{
+    font-size:22px;
+    font-weight:800;
+    color:#111827;
+}
 
-<div class="wrapper">
+.archive-status{
+    padding:8px 14px;
+    border-radius:999px;
+    background:#fee2e2;
+    color:#b91c1c;
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
 
-    <div class="header">
+.archive-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-top:14px;
+    color:#6b7280;
+    font-size:14px;
+}
 
-        <div class="title">
+.archive-actions{
+    margin-top:18px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
 
-            Archived Conversations
+.reopen-btn{
+    border:none;
+    background:#16a34a;
+    color:#fff;
+    height:42px;
+    padding:0 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.view-btn{
+    border:1px solid #e5e7eb;
+    background:#fff;
+    color:#111827;
+    height:42px;
+    padding:0 18px;
+    border-radius:12px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.empty-state{
+    background:#fff;
+    border:1px solid #ececec;
+    border-radius:24px;
+    padding:80px 30px;
+    text-align:center;
+}
+
+.empty-state h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.empty-state p{
+    color:#6b7280;
+}
+
+@media(max-width:768px){
+
+    .archive-title{
+        font-size:28px;
+    }
+
+    .archive-top{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .archive-meta{
+        flex-direction:column;
+        gap:6px;
+    }
+
+    .archive-actions{
+        flex-direction:column;
+    }
+
+    .reopen-btn,
+    .view-btn{
+        width:100%;
+    }
+
+}
+
+</style>
+
+<div class="archive-wrapper">
+
+    <div class="archive-header">
+
+        <div>
+
+            <div class="archive-title">
+                Archived Conversations
+            </div>
+
+            <div class="archive-count">
+                {{ conversations.count }} Archived Conversations
+            </div>
 
         </div>
 
         <a
             href="{% url 'livechat:staff_inbox' %}"
-            class="back-btn"
+            class="archive-btn"
         >
-            Inbox
+            Back To Inbox
         </a>
 
     </div>
 
-    {% for conversation in conversations %}
+    <div class="archive-list">
 
-    <button
-    onclick="
-        reopenConversation(
-            {{ conversation.id }}
-        )
-    "
->
-    Reopen
-</button>
+        {% for conversation in conversations %}
 
-        <a
-            href="{% url 'livechat:staff_conversation' conversation.id %}"
-            class="conversation"
-        >
+        <div class="archive-card">
 
-            <div class="name">
+            <div class="archive-top">
 
-                {% if conversation.customer %}
+                <div>
 
-                    {{ conversation.customer.username }}
+                    <div class="archive-name">
 
-                {% elif conversation.guest_name %}
+                        {% if conversation.customer %}
+                            {{ conversation.customer.username }}
 
-                    {{ conversation.guest_name }}
+                        {% elif conversation.guest_name %}
+                            {{ conversation.guest_name }}
 
-                {% else %}
+                        {% else %}
+                            Guest Visitor
+                        {% endif %}
 
-                    Guest Visitor
+                    </div>
 
-                {% endif %}
+                </div>
+
+                <span class="archive-status">
+                    Closed
+                </span>
 
             </div>
 
-            <div class="meta">
+            <div class="archive-meta">
 
-                Conversation #{{ conversation.id }}
+                <span>
+                    Conversation #{{ conversation.id }}
+                </span>
 
-            </div>
-
-            <div class="meta">
-
-                Closed Conversation
-
-            </div>
-
-            <div class="meta">
-
-                {{ conversation.last_message_at }}
+                <span>
+                    {{ conversation.last_message_at }}
+                </span>
 
             </div>
 
-        </a>
+            <div class="archive-actions">
 
-    {% empty %}
+                <button
+                    type="button"
+                    class="reopen-btn"
+                    onclick="reopenConversation({{ conversation.id }})"
+                >
+                    Reopen Conversation
+                </button>
 
-        <div class="empty">
+                <a
+                    href="{% url 'livechat:staff_conversation' conversation.id %}"
+                    class="view-btn"
+                >
+                    View Conversation
+                </a>
 
-            No archived conversations.
+            </div>
 
         </div>
 
-    {% endfor %}
+        {% empty %}
+
+        <div class="empty-state">
+
+            <h3>
+                No Archived Conversations
+            </h3>
+
+            <p>
+                Closed conversations will appear here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
 
 </div>
 
+{% endblock %}
+
+{% block scripts %}
+
 <script>
 
-function reopenConversation(
-    conversationId
-){
+function reopenConversation(conversationId){
 
     fetch(
         "/livechat/api/reopen/",
         {
-
             method:"POST",
 
             headers:{
-
-                "Content-Type":
-                "application/json",
-
-                "X-CSRFToken":
-                "{{ csrf_token }}"
-
+                "Content-Type":"application/json",
+                "X-CSRFToken":"{{ csrf_token }}"
             },
 
             body:JSON.stringify({
-
-                conversation_id:
-                conversationId
-
+                conversation_id:conversationId
             })
-
         }
-
     )
 
-    .then(
-        response => response.json()
-    )
+    .then(response => response.json())
 
     .then(data => {
 
-        if(
-            data.success
-        ){
+        if(data.success){
 
             location.reload();
 
@@ -216,5 +344,4 @@ function reopenConversation(
 
 </script>
 
-</body>
-</html>
+{% endblock %}

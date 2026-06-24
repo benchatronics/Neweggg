@@ -1,422 +1,511 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Live Chat Inbox</title>
+{% extends "base/base.html" %}
 
-    <style>
+{% block title %}
+Live Chat Inbox
+{% endblock %}
 
-        body{
-            margin:0;
-            padding:0;
-            font-family:Arial,sans-serif;
-            background:#f5f6fa;
-        }
+{% block content %}
 
-        .wrapper{
-            max-width:1200px;
-            margin:20px auto;
-            padding:20px;
-        }
+<style>
 
-        .page-title{
-            font-size:28px;
-            font-weight:700;
-            margin-bottom:20px;
-        }
+.livechat-wrapper{
+    max-width:1200px;
+    margin:0 auto;
+    padding:24px 0 40px;
+}
 
-        .conversation-list{
-            display:flex;
-            flex-direction:column;
-            gap:12px;
-        }
+.livechat-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:24px;
+}
 
-        .conversation-card{
-            background:#fff;
-            border-radius:12px;
-            padding:18px;
-            text-decoration:none;
-            color:#000;
-            box-shadow:0 2px 8px rgba(0,0,0,.06);
-            transition:.2s;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-        }
+.livechat-title{
+    font-size:34px;
+    font-weight:800;
+    color:#111827;
+    letter-spacing:-1px;
+}
 
-        .conversation-card:hover{
-            transform:translateY(-2px);
-        }
+.livechat-count{
+    margin-top:4px;
+    color:#6b7280;
+    font-size:15px;
+}
 
-        .left{
-            display:flex;
-            flex-direction:column;
-            gap:6px;
-            flex:1;
-        }
+.chat-btn{
+    height:48px;
+    padding:0 20px;
+    border-radius:12px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    transition:.2s;
+}
 
-        .right{
-            display:flex;
-            align-items:center;
-            gap:10px;
-        }
+.chat-btn-primary{
+    background:#f77c1f;
+    color:#fff;
+    box-shadow:0 10px 25px rgba(247,124,31,.25);
+}
 
-        .name{
-            font-size:18px;
-            font-weight:600;
-        }
+.chat-btn-primary:hover{
+    transform:translateY(-2px);
+}
 
-        .meta{
-            font-size:13px;
-            color:#777;
-        }
+.chat-btn-light{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    color:#111827;
+}
 
-        .preview{
-            font-size:14px;
-            color:#444;
-            max-width:500px;
-            white-space:nowrap;
-            overflow:hidden;
-            text-overflow:ellipsis;
-        }
+.filter-card{
+    background:#fff;
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:24px;
+    border:1px solid #ececec;
+}
 
-        .badge{
-            min-width:28px;
-            height:28px;
-            border-radius:999px;
-            background:red;
-            color:#fff;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            font-size:13px;
-            font-weight:bold;
-        }
+.filter-form{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
 
-        .active-dot{
-            color:#1f8f46;
-            font-size:13px;
-            font-weight:600;
-        }
+.filter-form input,
+.filter-form select{
+    height:52px;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:0 16px;
+    font-size:14px;
+    background:#fafafa;
+    outline:none;
+}
 
-        .no-chat{
-            background:#fff;
-            padding:40px;
-            border-radius:12px;
-            text-align:center;
-            color:#777;
-        }
+.filter-form input{
+    flex:1;
+    min-width:260px;
+}
 
-        .status{
-            display:inline-block;
-            padding:4px 10px;
-            border-radius:20px;
-            font-size:12px;
-            font-weight:600;
-        }
+.filter-form input:focus,
+.filter-form select:focus{
+    border-color:#f77c1f;
+    background:#fff;
+}
 
-        .status-open{
-            background:#e8fff0;
-            color:#1f8f46;
-        }
+.filter-form button{
+    height:52px;
+    border:none;
+    border-radius:14px;
+    background:#f77c1f;
+    color:#fff;
+    padding:0 24px;
+    cursor:pointer;
+    font-weight:700;
+}
 
-        .status-closed{
-            background:#ffecec;
-            color:#c62828;
-        }
+.conversation-list{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
 
-        .filter-form{
-            display:flex;
-            gap:10px;
-            flex-wrap:wrap;
-            margin-bottom:20px;
-        }
+.conversation-card{
+    position:relative;
+    background:#fff;
+    border-radius:24px;
+    padding:22px;
+    text-decoration:none;
+    color:#111;
+    border:1px solid #ededed;
+    transition:.25s ease;
+    overflow:hidden;
+}
 
-        .filter-form input,
-        .filter-form select{
-            padding:12px;
-            border:1px solid #ddd;
-            border-radius:8px;
-        }
+.conversation-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px rgba(0,0,0,.08);
+}
 
-        .filter-form input{
-            flex:1;
-            min-width:250px;
-        }
+.conversation-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:5px;
+    height:100%;
+    background:#f77c1f;
+}
 
-        .btn{
-            padding:12px 18px;
-            border:none;
-            border-radius:8px;
-            cursor:pointer;
-            text-decoration:none;
-            display:inline-block;
-        }
+.conversation-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:15px;
+}
 
-        .btn-black{
-            background:#000;
-            color:#fff;
-        }
+.customer-name{
+    font-size:18px;
+    font-weight:800;
+    color:#111827;
+}
 
-        .btn-light{
-            background:#eee;
-            color:#000;
-        }
+.customer-email{
+    margin-top:4px;
+    color:#6b7280;
+    font-size:13px;
+}
 
-    </style>
+.conversation-badges{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
 
-</head>
+.unread-badge{
+    min-width:32px;
+    height:32px;
+    padding:0 10px;
+    border-radius:50px;
+    background:#ef4444;
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 20px rgba(239,68,68,.25);
+}
 
-<body>
+.status-pill{
+    padding:7px 12px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+}
 
-<div class="wrapper">
+.status-open{
+    background:#dcfce7;
+    color:#15803d;
+}
 
-    <div class="page-title">
+.status-closed{
+    background:#fee2e2;
+    color:#b91c1c;
+}
 
-        Live Chat Inbox
+.active-pill{
+    background:#ecfdf5;
+    color:#10b981;
+    padding:7px 12px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:800;
+}
 
-        <span
-            style="
-                font-size:16px;
-                color:#777;
-                font-weight:400;
-            "
-        >
-            ({{ conversations.count }})
-        </span>
+.meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-top:14px;
+    color:#6b7280;
+    font-size:13px;
+}
 
-    </div>
+.preview{
+    margin-top:15px;
+    color:#374151;
+    font-size:14px;
+    line-height:1.6;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
 
-    <div
-        style="
-            margin-bottom:20px;
-        "
-    >
+.staff-row{
+    margin-top:12px;
+    font-size:13px;
+    color:#6b7280;
+}
 
-        <a
-            href="{% url 'livechat:archive' %}"
-            class="btn btn-black"
-        >
-            View Archive
-        </a>
+.empty-state{
+    background:#fff;
+    border-radius:24px;
+    padding:80px 30px;
+    text-align:center;
+    border:1px solid #ececec;
+}
 
-    </div>
+.empty-state h3{
+    font-size:22px;
+    margin-bottom:8px;
+}
 
-    <form
-        method="get"
-        class="filter-form"
-    >
+.empty-state p{
+    color:#6b7280;
+}
 
-        <input
-            type="text"
-            name="search"
-            value="{{ search }}"
-            placeholder="Search customer, guest, email, phone..."
-        >
+.conversation-card{
+    position:relative;
+}
 
-        <select
-            name="status"
-        >
+.unread-badge{
+    position:absolute;
+    top:18px;
+    right:18px;
+    min-width:30px;
+    height:30px;
+}
 
-            <option value="">
-                All
-            </option>
+@media(max-width:768px){
 
-            <option
-                value="open"
-                {% if status == "open" %}
-                selected
-                {% endif %}
-            >
-                Open
-            </option>
+    .conversation-top{
+        display:flex;
+        flex-direction:row;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:12px;
+    }
 
-            <option
-                value="closed"
-                {% if status == "closed" %}
-                selected
-                {% endif %}
-            >
-                Closed
-            </option>
+    .conversation-badges{
+        width:auto;
+        justify-content:flex-end;
+        align-items:center;
+        flex-wrap:wrap;
+        margin-top:0;
+        margin-left:auto;
+    }
 
-            <option
-                value="unread"
-                {% if status == "unread" %}
-                selected
-                {% endif %}
-            >
-                Unread
-            </option>
+}
+</style>
 
-            <option
-                value="guest"
-                {% if status == "guest" %}
-                selected
-                {% endif %}
-            >
-                Guests
-            </option>
+<div class="livechat-wrapper">
 
-            <option
-                value="customer"
-                {% if status == "customer" %}
-                selected
-                {% endif %}
-            >
-                Customers
-            </option>
+    <div class="livechat-header">
 
-        </select>
+        <div>
+            <div class="livechat-title">
+                Live Chat Inbox
+            </div>
 
-        <button
-            type="submit"
-            class="btn btn-black"
-        >
-            Search
-        </button>
+            <div class="livechat-count">
+                {{ conversations.count }} Conversations
+            </div>
+        </div>
 
-        <a
-            href="{% url 'livechat:staff_inbox' %}"
-            class="btn btn-light"
-        >
-            Reset
-        </a>
-
-    </form>
-
-    <div class="conversation-list">
-
-        {% for conversation in conversations %}
+        <div class="livechat-actions">
 
             <a
-                href="{% url 'livechat:staff_conversation' conversation.id %}"
-                class="conversation-card"
+                href="{% url 'livechat:archive' %}"
+                class="chat-btn chat-btn-primary"
             >
-
-                <div class="left">
-
-                    <div class="name">
-
-                        {% if conversation.customer %}
-
-                            {{ conversation.customer.username }}
-
-                        {% elif conversation.guest_name %}
-
-                            {{ conversation.guest_name }}
-
-                        {% else %}
-
-                            Guest Visitor
-
-                        {% endif %}
-
-                    </div>
-
-                    {% if conversation.guest_email %}
-
-                        <div class="meta">
-                            {{ conversation.guest_email }}
-                        </div>
-
-                    {% endif %}
-
-                    {% if conversation.guest_phone %}
-
-                        <div class="meta">
-                            {{ conversation.guest_phone }}
-                        </div>
-
-                    {% endif %}
-
-                    <div class="meta">
-                        Conversation #{{ conversation.id }}
-                    </div>
-
-                    <div class="meta">
-                        {{ conversation.last_message_at }}
-                    </div>
-
-                    {% if conversation.assigned_staff %}
-
-                        <div class="meta">
-                            Staff:
-                            {{ conversation.assigned_staff.username }}
-                        </div>
-
-                    {% endif %}
-
-                    {% with last_message=conversation.messages.last %}
-
-                        {% if last_message %}
-
-                            <div class="preview">
-                                {{ last_message.body }}
-                            </div>
-
-                        {% endif %}
-
-                    {% endwith %}
-
-                    <div>
-
-                        {% if conversation.status == "open" %}
-
-                            <span
-                                class="status status-open"
-                            >
-                                Open
-                            </span>
-
-                        {% else %}
-
-                            <span
-                                class="status status-closed"
-                            >
-                                Closed
-                            </span>
-
-                        {% endif %}
-
-                    </div>
-
-                </div>
-
-                <div class="right">
-
-                    {% if conversation.status == "open" %}
-
-                        <div class="active-dot">
-                            ● Active
-                        </div>
-
-                    {% endif %}
-
-                    {% if conversation.unread_staff > 0 %}
-
-                        <div class="badge">
-                            {{ conversation.unread_staff }}
-                        </div>
-
-                    {% endif %}
-
-                </div>
-
+                View Archive
             </a>
 
-        {% empty %}
+        </div>
 
-            <div class="no-chat">
+    </div>
 
-                No conversations found.
+    <div class="filter-card">
+
+        <form method="get" class="filter-form">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search customer, email, phone..."
+            >
+
+            <select name="status">
+
+                <option value="">All</option>
+
+                <option value="open"
+                {% if status == "open" %}selected{% endif %}>
+                Open
+                </option>
+
+                <option value="closed"
+                {% if status == "closed" %}selected{% endif %}>
+                Closed
+                </option>
+
+                <option value="unread"
+                {% if status == "unread" %}selected{% endif %}>
+                Unread
+                </option>
+
+                <option value="guest"
+                {% if status == "guest" %}selected{% endif %}>
+                Guests
+                </option>
+
+                <option value="customer"
+                {% if status == "customer" %}selected{% endif %}>
+                Customers
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Search
+            </button>
+
+            <a
+                href="{% url 'livechat:staff_inbox' %}"
+                class="chat-btn chat-btn-light"
+            >
+                Reset
+            </a>
+
+        </form>
+
+    </div>
+
+<div class="conversation-list">
+
+    {% for conversation in conversations %}
+
+    <a
+        href="{% url 'livechat:staff_conversation' conversation.id %}"
+        class="conversation-card"
+    >
+
+        <div class="conversation-top">
+
+            <div>
+
+                <div class="customer-name">
+
+                    {% if conversation.customer %}
+                        {{ conversation.customer.username }}
+
+                    {% elif conversation.guest_name %}
+                        {{ conversation.guest_name }}
+
+                    {% else %}
+                        Guest Visitor
+                    {% endif %}
+
+                </div>
+
+                {% if conversation.guest_email %}
+                <div class="customer-email">
+                    {{ conversation.guest_email }}
+                </div>
+                {% endif %}
 
             </div>
 
-        {% endfor %}
+            <div class="conversation-badges">
+
+                {% if conversation.status == "open" %}
+
+                    <span class="status-pill status-open">
+                        Open
+                    </span>
+
+                    <span class="active-pill">
+                        ● Active
+                    </span>
+
+                {% else %}
+
+                    <span class="status-pill status-closed">
+                        Closed
+                    </span>
+
+                {% endif %}
+
+                {% if conversation.unread_staff > 0 %}
+
+                    <span class="unread-badge">
+                        {{ conversation.unread_staff }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="meta-row">
+
+            <span>
+                #{{ conversation.id }}
+            </span>
+
+            <span>
+                {{ conversation.last_message_at }}
+            </span>
+
+            {% if conversation.guest_phone %}
+            <span>
+                {{ conversation.guest_phone }}
+            </span>
+            {% endif %}
+
+        </div>
+
+        {% if conversation.assigned_staff %}
+
+        <div class="staff-row">
+
+            Assigned to:
+            <strong>
+                {{ conversation.assigned_staff.username }}
+            </strong>
+
+        </div>
+
+        {% endif %}
+
+        {% with last_message=conversation.messages.last %}
+
+            {% if last_message %}
+
+            <div class="preview">
+                {{ last_message.body }}
+            </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+    </a>
+
+    {% empty %}
+
+    <div class="empty-state">
+
+        <h3>
+            No Conversations
+        </h3>
+
+        <p>
+            No conversations matched your search filters.
+        </p>
 
     </div>
 
+    {% endfor %}
+
 </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
 
 <script>
 
@@ -426,18 +515,12 @@ const searchParams =
     );
 
 if(
-
-    !searchParams.has(
-        "search"
-    )
-
+    !searchParams.has("search")
 ){
 
     setInterval(
         function(){
-
             location.reload();
-
         },
         15000
     );
@@ -446,5 +529,4 @@ if(
 
 </script>
 
-</body>
-</html>
+{% endblock %}
