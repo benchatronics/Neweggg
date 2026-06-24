@@ -1089,7 +1089,6 @@ function showNotification(
 
 }
 
-
 function sendMessage() {
 
     const input =
@@ -1152,6 +1151,39 @@ function sendMessage() {
 
         input.value = "";
 
+        if (
+
+            chatSocket
+
+            &&
+
+            chatSocket.readyState
+
+            ===
+
+            WebSocket.OPEN
+
+        ){
+
+            chatSocket.send(
+
+                JSON.stringify({
+
+                    action:
+                    "new_message",
+
+                    conversation_id:
+                    conversationId,
+
+                    body:
+                    body
+
+                })
+
+            );
+
+        }
+
         loadMessages();
 
     })
@@ -1169,7 +1201,6 @@ function sendMessage() {
     });
 
 }
-
 
 document
 .getElementById(
@@ -1257,7 +1288,6 @@ function closeConversation() {
     });
 
 }
-
 
 function uploadAttachment() {
 
@@ -1352,17 +1382,56 @@ function uploadAttachment() {
 
     .then(data => {
 
-        alert(
-            JSON.stringify(
-                data,
-                null,
-                2
-            )
-        );
+        if (
 
-        document.getElementById(
+            chatSocket
+
+            &&
+
+            chatSocket.readyState
+
+            ===
+
+            WebSocket.OPEN
+
+        ){
+
+            chatSocket.send(
+
+                JSON.stringify({
+
+                    action:
+                    "new_message",
+
+                    conversation_id:
+                    conversationId,
+
+                    attachment:
+                    true
+
+                })
+
+            );
+
+        }
+
+        document
+        .getElementById(
             "attachmentInput"
-        ).value = "";
+        )
+        .value = "";
+
+        document
+        .getElementById(
+            "attachmentPreview"
+        )
+        .innerHTML = "";
+
+        document
+        .getElementById(
+            "attachmentPreview"
+        )
+        .style.display = "none";
 
         loadMessages();
 
@@ -1380,27 +1449,6 @@ function uploadAttachment() {
         );
 
     });
-
-
-//clear upload preview
-document
-.getElementById(
-    "attachmentInput"
-)
-.value = "";
-
-document
-.getElementById(
-    "attachmentPreview"
-)
-.innerHTML = "";
-
-document
-.getElementById(
-    "attachmentPreview"
-)
-.style.display = "none";
-
 
 }
 
