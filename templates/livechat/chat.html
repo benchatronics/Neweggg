@@ -617,6 +617,7 @@ Live Chat
 
 {% block scripts %}
 
+
 <script>
 
 /* =========================
@@ -625,6 +626,61 @@ Live Chat
 
 const conversationId =
 "{{ conversation.id }}";
+const wsScheme =
+
+    window.location.protocol === "https:"
+    ?
+    "wss"
+    :
+    "ws";
+
+const chatSocket = new WebSocket(
+
+    wsScheme
+
+    +
+
+    "://"
+
+    +
+
+    window.location.host
+
+    +
+
+    "/ws/chat/"
+
+    +
+
+    conversationId
+
+    +
+
+    "/"
+
+);
+
+chatSocket.onmessage = function(){
+
+    loadMessages();
+
+};
+
+chatSocket.onopen = function(){
+
+    console.log(
+        "Customer WebSocket Connected"
+    );
+
+};
+
+chatSocket.onerror = function(error){
+
+    console.error(
+        error
+    );
+
+};
 
 let contactCollected =
 {{ conversation.contact_collected|yesno:"true,false" }};
@@ -1005,7 +1061,6 @@ function loadSupportStatus(){
 }
 
 
-
 function sendMessage() {
 
     const input =
@@ -1017,7 +1072,9 @@ function sendMessage() {
         input.value.trim();
 
     if (!body) {
+
         return;
+
     }
 
     fetch(
@@ -1041,7 +1098,8 @@ function sendMessage() {
                 conversation_id:
                 conversationId,
 
-                body: body
+                body:
+                body
 
             })
 
@@ -1059,18 +1117,58 @@ function sendMessage() {
             );
 
             return;
+
         }
 
         input.value = "";
 
+        if (
+
+            chatSocket
+
+            &&
+
+            chatSocket.readyState
+
+            ===
+
+            WebSocket.OPEN
+
+        ){
+
+            chatSocket.send(
+
+                JSON.stringify({
+
+                    action:
+                    "new_message",
+
+                    conversation_id:
+                    conversationId,
+
+                    body:
+                    body
+
+                })
+
+            );
+
+        }
+
         loadMessages();
 
         if(
+
             !isLoggedIn
+
             &&
+
             !contactCollected
+
         ){
+
             showGuestModal();
+
         }
 
     })
@@ -1085,6 +1183,7 @@ function sendMessage() {
     });
 
 }
+
 
 
 document
@@ -1124,7 +1223,9 @@ function uploadAttachment() {
         ).files[0];
 
     if (!file) {
+
         return;
+
     }
 
     const button =
@@ -1175,6 +1276,39 @@ function uploadAttachment() {
         document.getElementById(
             "attachmentInput"
         ).value = "";
+
+        if (
+
+            chatSocket
+
+            &&
+
+            chatSocket.readyState
+
+            ===
+
+            WebSocket.OPEN
+
+        ){
+
+            chatSocket.send(
+
+                JSON.stringify({
+
+                    action:
+                    "new_message",
+
+                    conversation_id:
+                    conversationId,
+
+                    attachment:
+                    true
+
+                })
+
+            );
+
+        }
 
         loadMessages();
 
