@@ -634,117 +634,183 @@ const wsScheme =
     :
     "ws";
 
-const chatSocket = new WebSocket(
 
-    wsScheme
 
-    +
+// =====================================
+// WEBSOCKET CONNECTION
+// Creates websocket connection
+// Reconnects automatically if disconnected
+// =====================================
 
-    "://"
+let chatSocket;
 
-    +
+function connectSocket(){
 
-    window.location.host
+    chatSocket = new WebSocket(
 
-    +
+        wsScheme
 
-    "/ws/chat/"
+        +
 
-    +
+        "://"
 
-    conversationId
+        +
 
-    +
+        window.location.host
 
-    "/"
+        +
 
-);
+        "/ws/chat/"
 
-chatSocket.onmessage =
-function(e){
+        +
 
-    const data =
+        conversationId
 
-        JSON.parse(
+        +
+
+        "/"
+
+    );
+
+    // =====================================
+    // SOCKET CONNECTED
+    // =====================================
+
+    chatSocket.onopen = function(){
+
+        console.log(
+            "Customer WebSocket Connected"
+        );
+
+    };
+
+    // =====================================
+    // RECEIVE EVENTS
+    // Typing + New Messages
+    // =====================================
+
+    chatSocket.onmessage = function(e){
+
+        const data = JSON.parse(
             e.data
         );
 
-    // =========================
-    // TYPING EVENT
-    // =========================
-
-    if(
-
-        data.action
-
-        ===
-
-        "typing"
-
-    ){
-
-        const box =
-
-            document.getElementById(
-                "typingIndicator"
-            );
+        // =========================
+        // TYPING EVENT
+        // =========================
 
         if(
 
-            data.sender
+            data.action
 
             ===
 
-            "staff"
-
-            &&
-
-            data.typing
+            "typing"
 
         ){
 
-            box.style.display =
-                "block";
+            const box =
 
-            box.innerHTML =
-                "Support is typing...";
+                document.getElementById(
+                    "typingIndicator"
+                );
+
+            if(
+
+                data.sender
+
+                ===
+
+                "staff"
+
+                &&
+
+                data.typing
+
+            ){
+
+                box.style.display =
+                    "block";
+
+                box.innerHTML =
+                    "Support is typing...";
+
+            }
+
+            else{
+
+                box.style.display =
+                    "none";
+
+            }
+
+            return;
 
         }
 
-        else{
+        // =========================
+        // NEW MESSAGE EVENT
+        // =========================
 
-            box.style.display =
-                "none";
+        loadMessages();
 
-        }
+    };
 
-        return;
+    // =====================================
+    // SOCKET ERROR
+    // =====================================
 
-    }
+    chatSocket.onerror = function(error){
 
-    // =========================
-    // MESSAGE EVENT
-    // =========================
+        console.error(
+            "WebSocket Error:",
+            error
+        );
 
-    loadMessages();
+    };
 
-};
+    // =====================================
+    // AUTO RECONNECT
+    // If internet drops or server restarts
+    // reconnect after 2 seconds
+    // =====================================
 
-chatSocket.onopen = function(){
+    chatSocket.onclose = function(){
 
-    console.log(
-        "Customer WebSocket Connected"
-    );
+        console.log(
+            "WebSocket Closed"
+        );
 
-};
+        setTimeout(
 
-chatSocket.onerror = function(error){
+            function(){
 
-    console.error(
-        error
-    );
+                console.log(
+                    "Reconnecting..."
+                );
 
-};
+                connectSocket();
+
+            },
+
+            2000
+
+        );
+
+    };
+
+}
+
+// =====================================
+// START CHAT
+// =====================================
+
+connectSocket();
+
+loadMessages();
+
+loadSupportStatus();
+
 
 let contactCollected =
 {{ conversation.contact_collected|yesno:"true,false" }};
@@ -1272,8 +1338,6 @@ document
 );
 
 
-loadMessages();
-
 
 function uploadAttachment() {
 
@@ -1387,7 +1451,6 @@ function uploadAttachment() {
 
 }
 
-loadSupportStatus();
 
 
 //typing scripts

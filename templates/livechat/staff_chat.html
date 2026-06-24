@@ -711,6 +711,10 @@ let firstLoad = true;
 
 //websocket scripts
 
+// =====================================
+// WEBSOCKET CONNECTION
+// Auto reconnect enabled
+// =====================================
 
 const wsScheme =
 
@@ -720,141 +724,172 @@ const wsScheme =
     :
     "ws";
 
-const chatSocket = new WebSocket(
+let chatSocket;
 
-    wsScheme
+function connectSocket(){
 
-    +
+    chatSocket = new WebSocket(
 
-    "://"
+        wsScheme
 
-    +
+        +
 
-    window.location.host
+        "://"
 
-    +
+        +
 
-    "/ws/chat/"
+        window.location.host
 
-    +
+        +
 
-    conversationId
+        "/ws/chat/"
 
-    +
+        +
 
-    "/"
+        conversationId
 
-);
+        +
 
+        "/"
 
-//websockets
-chatSocket.onopen = function(){
-    alert(
-        "WebSocket Connected"
     );
 
-    console.log(
-        "WebSocket Connected"
-    );
+    // =====================================
+    // CONNECTED
+    // =====================================
 
-};
+    chatSocket.onopen = function(){
 
-chatSocket.onclose = function(){
-
-    console.log(
-        "WebSocket Closed"
-    );
-
-};
-
-chatSocket.onerror = function(error){
-    alert(
-        "WebSocket Error"
-    );
-
-    console.error(
-        "WebSocket Error:",
-        error
-    );
-
-};
-
-
-chatSocket.onmessage =
-function(e){
-
-    const data =
-
-        JSON.parse(
-            e.data
+        console.log(
+            "Staff WebSocket Connected"
         );
 
-    // =========================
-    // TYPING EVENT
-    // =========================
+    };
 
-    if(
+    // =====================================
+    // RECEIVE EVENTS
+    // =====================================
 
-        data.action
+    chatSocket.onmessage =
+    function(e){
 
-        ===
+        const data =
 
-        "typing"
-
-    ){
-
-        const box =
-
-            document.getElementById(
-                "typingIndicator"
+            JSON.parse(
+                e.data
             );
+
+        // =========================
+        // TYPING EVENT
+        // =========================
 
         if(
 
-            data.sender
+            data.action
 
             ===
 
-            "customer"
-
-            &&
-
-            data.typing
+            "typing"
 
         ){
 
-            box.style.display =
-                "block";
+            const box =
 
-            box.innerHTML =
-                "Customer is typing...";
+                document.getElementById(
+                    "typingIndicator"
+                );
+
+            if(
+
+                data.sender
+
+                ===
+
+                "customer"
+
+                &&
+
+                data.typing
+
+            ){
+
+                box.style.display =
+                    "block";
+
+                box.innerHTML =
+                    "Customer is typing...";
+
+            }
+
+            else{
+
+                box.style.display =
+                    "none";
+
+            }
+
+            return;
 
         }
 
-        else{
+        // =========================
+        // NEW MESSAGE EVENT
+        // =========================
 
-            box.style.display =
-                "none";
+        loadMessages();
 
-        }
+    };
 
-        return;
+    // =====================================
+    // ERROR
+    // =====================================
 
-    }
+    chatSocket.onerror =
+    function(error){
 
-    // =========================
-    // NEW MESSAGE EVENT
-    // =========================
+        console.error(
+            "WebSocket Error:",
+            error
+        );
 
-    console.log(
-        "Socket Event Received"
-    );
+    };
 
-    loadMessages();
+    // =====================================
+    // AUTO RECONNECT
+    // =====================================
 
-};
+    chatSocket.onclose =
+    function(){
 
+        console.log(
+            "WebSocket Closed"
+        );
 
+        setTimeout(
+
+            function(){
+
+                console.log(
+                    "Reconnecting..."
+                );
+
+                connectSocket();
+
+            },
+
+            2000
+
+        );
+
+    };
+
+}
+
+// =====================================
+// START SOCKET
+// =====================================
+
+connectSocket();
 
 
 function loadMessages() {
