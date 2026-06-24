@@ -89,6 +89,8 @@ INSTALLED_APPS = [
     "orders",
     "staff_dashboard",
     "django.contrib.humanize",
+    "livechat",
+    "channels",
 ]
 
 
@@ -101,9 +103,6 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
 
     "accounts.subdomain_middleware.SubdomainRedirectMiddleware",
-
-   "django.middleware.common.CommonMiddleware",
-
     # Sessions
     "django.contrib.sessions.middleware.SessionMiddleware",
 
@@ -118,6 +117,8 @@ MIDDLEWARE = [
 
     # Authentication
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+
+    "accounts.presence_middleware.UserPresenceMiddleware",
 
     # Messages
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -138,6 +139,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = "Newegg.urls"
 
 WSGI_APPLICATION = "Newegg.wsgi.application"
+ASGI_APPLICATION = "Newegg.asgi.application"
 
 
 # =========================================================
@@ -243,8 +245,12 @@ LOCALE_PATHS = [
 # =========================================================
 
 STATIC_URL = "/static/"
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 # =========================================================
 # MEDIA FILES

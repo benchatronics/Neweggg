@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>
+        Archived Conversations
+    </title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial,sans-serif;
+            background:#f5f6fa;
+        }
+
+        .wrapper{
+            max-width:1200px;
+            margin:20px auto;
+            padding:20px;
+        }
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .title{
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .back-btn{
+            padding:10px 16px;
+            background:#000;
+            color:#fff;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .conversation{
+            background:#fff;
+            padding:18px;
+            border-radius:12px;
+            margin-bottom:12px;
+            text-decoration:none;
+            display:block;
+            color:#000;
+            box-shadow:0 2px 8px rgba(0,0,0,.06);
+        }
+
+        .name{
+            font-size:18px;
+            font-weight:600;
+        }
+
+        .meta{
+            color:#777;
+            font-size:13px;
+            margin-top:6px;
+        }
+
+        .empty{
+            background:#fff;
+            padding:40px;
+            border-radius:12px;
+            text-align:center;
+            color:#777;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="header">
+
+        <div class="title">
+
+            Archived Conversations
+
+        </div>
+
+        <a
+            href="{% url 'livechat:staff_inbox' %}"
+            class="back-btn"
+        >
+            Inbox
+        </a>
+
+    </div>
+
+    {% for conversation in conversations %}
+
+    <button
+    onclick="
+        reopenConversation(
+            {{ conversation.id }}
+        )
+    "
+>
+    Reopen
+</button>
+
+        <a
+            href="{% url 'livechat:staff_conversation' conversation.id %}"
+            class="conversation"
+        >
+
+            <div class="name">
+
+                {% if conversation.customer %}
+
+                    {{ conversation.customer.username }}
+
+                {% elif conversation.guest_name %}
+
+                    {{ conversation.guest_name }}
+
+                {% else %}
+
+                    Guest Visitor
+
+                {% endif %}
+
+            </div>
+
+            <div class="meta">
+
+                Conversation #{{ conversation.id }}
+
+            </div>
+
+            <div class="meta">
+
+                Closed Conversation
+
+            </div>
+
+            <div class="meta">
+
+                {{ conversation.last_message_at }}
+
+            </div>
+
+        </a>
+
+    {% empty %}
+
+        <div class="empty">
+
+            No archived conversations.
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<script>
+
+function reopenConversation(
+    conversationId
+){
+
+    fetch(
+        "/livechat/api/reopen/",
+        {
+
+            method:"POST",
+
+            headers:{
+
+                "Content-Type":
+                "application/json",
+
+                "X-CSRFToken":
+                "{{ csrf_token }}"
+
+            },
+
+            body:JSON.stringify({
+
+                conversation_id:
+                conversationId
+
+            })
+
+        }
+
+    )
+
+    .then(
+        response => response.json()
+    )
+
+    .then(data => {
+
+        if(
+            data.success
+        ){
+
+            location.reload();
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

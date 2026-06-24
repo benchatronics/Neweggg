@@ -5,6 +5,18 @@ from django.db import models
 from django.utils import timezone
 
 
+
+class UserPresence(models.Model):
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE
+    )
+
+    last_seen = models.DateTimeField(
+        auto_now=True
+    )
+
 # =========================================================
 # CUSTOMER ADDRESS
 # =========================================================

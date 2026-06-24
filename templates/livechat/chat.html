@@ -1,0 +1,1333 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}
+Live Chat
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   CHAT PAGE
+===================================================== */
+
+.chat-page{
+    width:100%;
+}
+
+.chat-card{
+    background:#fff;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+    height:calc(100vh - 170px);
+    min-height:700px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.chat-header{
+    background:#f77c1f;
+    color:#fff;
+    padding:22px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-shrink:0;
+}
+
+.chat-header-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.chat-header-icon{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:rgba(255,255,255,.18);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.chat-header-icon svg{
+    width:28px;
+    height:28px;
+}
+
+.chat-title{
+    margin:0;
+    font-size:22px;
+    font-weight:800;
+}
+
+.support-status{
+    margin-top:6px;
+    font-size:13px;
+    font-weight:600;
+    opacity:.95;
+}
+
+/* =====================================================
+   MESSAGE AREA
+===================================================== */
+
+.chat-messages{
+    flex:1;
+    overflow-y:auto;
+    padding:24px;
+    background:#f8fafc;
+    scroll-behavior:smooth;
+}
+
+.chat-messages::-webkit-scrollbar{
+    width:6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb{
+    background:#ddd;
+    border-radius:20px;
+}
+
+/* =====================================================
+   MESSAGE BUBBLES
+===================================================== */
+
+.message-row{
+    display:flex;
+    margin-bottom:18px;
+}
+
+.message-row.support{
+    justify-content:flex-start;
+}
+
+.message-row.user{
+    justify-content:flex-end;
+}
+
+.message-bubble{
+    max-width:75%;
+    padding:14px 16px;
+    border-radius:18px;
+    position:relative;
+    word-break:break-word;
+}
+
+.message-row.support .message-bubble{
+    background:#fff;
+    color:#111;
+    border-bottom-left-radius:6px;
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+.message-row.user .message-bubble{
+    background:#f77c1f;
+    color:#fff;
+    border-bottom-right-radius:6px;
+}
+
+.message-sender{
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.message-row.support .message-sender{
+    color:#f77c1f;
+}
+
+.message-row.user .message-sender{
+    color:#fff;
+}
+
+.message-text{
+    line-height:1.6;
+    font-size:14px;
+}
+
+.message-time{
+    margin-top:8px;
+    font-size:11px;
+    opacity:.7;
+    text-align:right;
+}
+
+.message-image{
+    display:block;
+    width:100%;
+    max-width:260px;
+    margin-top:10px;
+    border-radius:12px;
+}
+
+.message-file{
+    margin-top:10px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+}
+
+.message-row.support .message-file{
+    color:#f77c1f;
+}
+
+.message-row.user .message-file{
+    color:#fff;
+}
+
+/* =====================================================
+   TYPING
+===================================================== */
+
+.typing-indicator{
+    display:none;
+    padding:12px 24px;
+    font-size:13px;
+    color:#666;
+    background:#fff;
+    border-top:1px solid #f0f0f0;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.chat-footer{
+    background:#fff;
+    border-top:1px solid #eee;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
+}
+
+.attachment-button{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#fff4eb;
+    color:#f77c1f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.2s;
+    flex-shrink:0;
+}
+
+.attachment-button:hover{
+    background:#ffe3cf;
+}
+
+.attachment-button svg{
+    width:22px;
+    height:22px;
+}
+
+#messageInput{
+    flex:1;
+    height:54px;
+    border:none;
+    outline:none;
+    background:#f5f6f8;
+    border-radius:30px;
+    padding:0 20px;
+    font-size:14px;
+}
+
+.send-button{
+    width:54px;
+    height:54px;
+    border:none;
+    border-radius:50%;
+    background:#f77c1f;
+    color:#fff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.2s;
+    flex-shrink:0;
+}
+
+.send-button:hover{
+    transform:scale(1.05);
+}
+
+.send-button svg{
+    width:20px;
+    height:20px;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.guest-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(6px);
+    z-index:99999;
+    padding:20px;
+}
+
+.guest-modal-card{
+    width:100%;
+    max-width:450px;
+    background:#fff;
+    border-radius:24px;
+    padding:28px;
+    margin:80px auto;
+    box-shadow:0 25px 60px rgba(0,0,0,.2);
+    animation:modalPop .25s ease;
+}
+
+@keyframes modalPop{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.guest-modal-header h2{
+    margin:0;
+    font-size:24px;
+    font-weight:800;
+    color:#111;
+}
+
+.guest-modal-header p{
+    margin-top:8px;
+    color:#666;
+    line-height:1.5;
+}
+
+.guest-form{
+    margin-top:24px;
+}
+
+.guest-form input{
+    width:100%;
+    height:54px;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:0 16px;
+    margin-bottom:14px;
+    outline:none;
+    transition:.2s;
+}
+
+.guest-form input:focus{
+    border-color:#f77c1f;
+}
+
+.guest-submit-btn{
+    width:100%;
+    height:54px;
+    border:none;
+    border-radius:14px;
+    background:#f77c1f;
+    color:#fff;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.message-row.support{
+    justify-content:flex-start;
+}
+
+.message-row.user{
+    justify-content:flex-end;
+}
+
+.message-row{
+    display:flex;
+    width:100%;
+    margin-bottom:16px;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:768px){
+
+    .chat-card{
+        height:calc(100vh - 110px);
+        min-height:auto;
+        border-radius:18px;
+    }
+
+    .chat-header{
+        padding:16px;
+    }
+
+    .chat-header-icon{
+        width:48px;
+        height:48px;
+    }
+
+    .chat-header-icon svg{
+        width:22px;
+        height:22px;
+    }
+
+    .chat-title{
+        font-size:18px;
+    }
+
+    .support-status{
+        font-size:12px;
+    }
+
+    .chat-messages{
+        padding:14px;
+    }
+
+    .message-bubble{
+        max-width:90%;
+        padding:12px;
+    }
+
+    .chat-footer{
+        padding:12px;
+        gap:8px;
+    }
+
+    .attachment-button{
+        width:44px;
+        height:44px;
+    }
+
+    #messageInput{
+        height:46px;
+        padding:0 14px;
+        font-size:14px;
+    }
+
+    .send-button{
+        width:46px;
+        height:46px;
+    }
+
+    .guest-modal-card{
+        margin:40px auto;
+        padding:22px;
+        border-radius:20px;
+    }
+
+}
+
+
+
+</style>
+
+<div class="chat-page">
+
+    <div class="chat-card">
+
+        <!-- Header -->
+
+        <div class="chat-header">
+
+            <div class="chat-header-left">
+
+                <div class="chat-header-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    >
+                        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-5 3V11.5A8.5 8.5 0 0 1 11.5 3H12a9 9 0 0 1 9 8.5z"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h1 class="chat-title">
+                        Live Chat
+                    </h1>
+
+                    <div
+                        id="supportStatus"
+                        class="support-status"
+                    >
+                        Checking support status...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Messages -->
+
+        <div
+            id="messages"
+            class="chat-messages"
+        >
+        </div>
+
+        <!-- Typing -->
+
+        <div
+            id="typingIndicator"
+            class="typing-indicator"
+        >
+        </div>
+
+        <!-- Footer -->
+
+        <div class="chat-footer">
+
+            <label
+                for="attachmentInput"
+                class="attachment-button"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                >
+                    <path d="M21.44 11.05L12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.2a2 2 0 0 1-2.82-2.83l8.48-8.48"/>
+                </svg>
+
+            </label>
+
+            <input
+              type="file"
+               id="attachmentInput"
+                hidden
+                onchange="uploadAttachment()"
+             >
+
+
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Type your message..."
+            >
+
+            <button
+                type="button"
+                class="send-button"
+                onclick="sendMessage()"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                >
+                    <path d="M3 20L22 12L3 4V11L16 12L3 13V20Z"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Guest Modal -->
+
+<div
+    id="guestContactModal"
+    class="guest-modal"
+>
+
+    <div class="guest-modal-card">
+
+        <div class="guest-modal-header">
+
+            <h2>
+                Contact Information
+            </h2>
+
+            <p>
+                Please provide your details before continuing.
+            </p>
+
+        </div>
+
+        <div class="guest-form">
+
+            <input
+                type="text"
+                id="guestName"
+                placeholder="Full Name"
+            >
+
+            <input
+                type="email"
+                id="guestEmail"
+                placeholder="Email Address"
+            >
+
+            <input
+                type="text"
+                id="guestPhone"
+                placeholder="Phone Number (Optional)"
+            >
+
+            <button
+                type="button"
+                class="guest-submit-btn"
+                onclick="saveGuestContact()"
+            >
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+/* =========================
+   LIVE CHAT SCRIPTS
+========================= */
+
+const conversationId =
+"{{ conversation.id }}";
+
+let contactCollected =
+{{ conversation.contact_collected|yesno:"true,false" }};
+
+const isLoggedIn =
+{% if request.user.is_authenticated %}
+true
+{% else %}
+false
+{% endif %};
+
+function loadMessages() {
+
+    fetch(
+        `/livechat/api/messages/${conversationId}/`
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (!data.success) {
+            return;
+        }
+
+        let html = "";
+
+        data.messages.forEach(msg => {
+
+            const sender =
+                msg.sender_name || "Guest";
+
+            const isMine =
+                msg.is_mine;
+
+            const attachmentsHtml =
+
+                (msg.attachments || [])
+
+                .map(function(a){
+
+                    const filename =
+                        (
+                            a.original_name
+                            ||
+                            ""
+                        )
+                        .toLowerCase();
+
+                    if(
+
+                        filename.endsWith(".jpg")
+
+                        ||
+
+                        filename.endsWith(".jpeg")
+
+                        ||
+
+                        filename.endsWith(".png")
+
+                        ||
+
+                        filename.endsWith(".gif")
+
+                        ||
+
+                        filename.endsWith(".webp")
+
+                    ){
+
+                        return `
+
+                            <div
+                                style="
+                                    margin-top:12px;
+                                "
+                            >
+
+                                <a
+                                    href="${a.file_url}"
+                                    target="_blank"
+                                >
+
+                                    <img
+                                        src="${a.file_url}"
+                                        style="
+                                            width:100%;
+                                            max-width:260px;
+                                            border-radius:12px;
+                                            display:block;
+                                            border:1px solid rgba(255,255,255,.15);
+                                        "
+                                    >
+
+                                </a>
+
+                            </div>
+
+                        `;
+
+                    }
+
+                    return `
+
+                        <div
+                            style="
+                                margin-top:10px;
+                            "
+                        >
+
+                            <a
+                                href="${a.file_url}"
+                                target="_blank"
+                                style="
+                                    text-decoration:none;
+                                    display:inline-block;
+                                    padding:10px 14px;
+                                    border-radius:10px;
+                                    background:rgba(255,255,255,.12);
+                                    color:#fff;
+                                "
+                            >
+
+                                📎 ${a.original_name}
+
+                            </a>
+
+                        </div>
+
+                    `;
+
+                })
+
+                .join("");
+
+            html += `
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:${
+                            isMine
+                            ?
+                            "flex-end"
+                            :
+                            "flex-start"
+                        };
+                        margin-bottom:18px;
+                    "
+                >
+
+                    <div
+                        style="
+                            max-width:78%;
+                            padding:14px;
+                            border-radius:22px;
+                            background:${
+                                isMine
+                                ?
+                                "#f58220"
+                                :
+                                "#171717"
+                            };
+                            color:#fff;
+                            box-shadow:
+                                0 4px 12px rgba(0,0,0,.15);
+                            word-break:break-word;
+                        "
+                    >
+
+                        <div
+                            style="
+                                font-weight:700;
+                                font-size:17px;
+                                margin-bottom:8px;
+                            "
+                        >
+
+                            ${sender}
+
+                        </div>
+
+                        ${
+                            msg.body &&
+                            msg.body !== "[Attachment]"
+                            ?
+
+                            `<div
+                                style="
+                                    font-size:16px;
+                                    line-height:1.5;
+                                "
+                            >
+                                ${msg.body}
+                            </div>`
+
+                            :
+
+                            ""
+                        }
+
+                        ${attachmentsHtml}
+
+                        <div
+                            style="
+                                margin-top:12px;
+                                text-align:right;
+                                font-size:12px;
+                                color:rgba(255,255,255,.75);
+                            "
+                        >
+
+                            ${msg.created_at}
+
+                            ${
+                                msg.is_read
+                                ?
+                                " ✓✓ Read"
+                                :
+                                " ✓ Sent"
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+        const messagesBox =
+            document.getElementById(
+                "messages"
+            );
+
+        messagesBox.innerHTML =
+            html;
+
+        messagesBox.scrollTop =
+            messagesBox.scrollHeight;
+
+    })
+
+    .catch(error => {
+
+        console.error(
+            "Load messages error:",
+            error
+        );
+
+    });
+
+}
+
+function showGuestModal() {
+
+    document.getElementById(
+        "guestContactModal"
+    ).style.display = "block";
+
+}
+
+
+function saveGuestContact() {
+
+    const name =
+        document.getElementById(
+            "guestName"
+        ).value.trim();
+
+    const email =
+        document.getElementById(
+            "guestEmail"
+        ).value.trim();
+
+    const phone =
+        document.getElementById(
+            "guestPhone"
+        ).value.trim();
+
+    fetch(
+        "/livechat/api/save-contact/",
+        {
+
+            method:"POST",
+
+            headers:{
+
+                "Content-Type":
+                "application/json",
+
+                "X-CSRFToken":
+                "{{ csrf_token }}"
+
+            },
+
+            body:JSON.stringify({
+
+                conversation_id:
+                conversationId,
+
+                name:name,
+
+                email:email,
+
+                phone:phone
+
+            })
+
+        }
+
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if(!data.success){
+
+            alert(
+                data.message
+            );
+
+            return;
+
+        }
+
+        contactCollected = true;
+
+        document.getElementById(
+            "guestContactModal"
+        ).style.display = "none";
+
+    })
+
+    .catch(error => {
+
+        console.error(error);
+
+    });
+
+}
+
+
+function loadSupportStatus(){
+
+    fetch(
+        "/livechat/api/status/"
+    )
+
+    .then(
+        response => response.json()
+    )
+
+    .then(data => {
+
+        document
+        .getElementById(
+            "supportStatus"
+        )
+        .innerHTML =
+
+            data.online
+
+            ?
+
+            "🟢 Support Online"
+
+            :
+
+            "🔴 Support Offline";
+
+    });
+
+}
+
+
+
+function sendMessage() {
+
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
+
+    const body =
+        input.value.trim();
+
+    if (!body) {
+        return;
+    }
+
+    fetch(
+        "/livechat/api/send/",
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                "application/json",
+
+                "X-CSRFToken":
+                "{{ csrf_token }}"
+
+            },
+
+            body: JSON.stringify({
+
+                conversation_id:
+                conversationId,
+
+                body: body
+
+            })
+
+        }
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (!data.success) {
+
+            alert(
+                data.message
+            );
+
+            return;
+        }
+
+        input.value = "";
+
+        loadMessages();
+
+        if(
+            !isLoggedIn
+            &&
+            !contactCollected
+        ){
+            showGuestModal();
+        }
+
+    })
+
+    .catch(error => {
+
+        console.error(
+            "Send message error:",
+            error
+        );
+
+    });
+
+}
+
+
+document
+.getElementById(
+    "messageInput"
+)
+.addEventListener(
+    "keypress",
+    function(event) {
+
+        if (
+            event.key === "Enter"
+        ) {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+);
+
+
+loadMessages();
+
+setInterval(
+    loadMessages,
+    3000
+);
+
+function uploadAttachment() {
+
+    const file =
+        document.getElementById(
+            "attachmentInput"
+        ).files[0];
+
+    if (!file) {
+        return;
+    }
+
+    const button =
+        document.querySelector(
+            ".attachment-button"
+        );
+
+    button.style.opacity = ".5";
+
+    const formData =
+        new FormData();
+
+    formData.append(
+        "conversation_id",
+        conversationId
+    );
+
+    formData.append(
+        "file",
+        file
+    );
+
+    fetch(
+        "/livechat/api/upload/",
+        {
+
+            method:"POST",
+
+            headers:{
+
+                "X-CSRFToken":
+                "{{ csrf_token }}"
+
+            },
+
+            body:formData
+
+        }
+
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        button.style.opacity = "1";
+
+        document.getElementById(
+            "attachmentInput"
+        ).value = "";
+
+        loadMessages();
+
+    })
+
+    .catch(error => {
+
+        button.style.opacity = "1";
+
+        console.error(
+            "UPLOAD ERROR:",
+            error
+        );
+
+    });
+
+}
+
+loadSupportStatus();
+
+setInterval(
+    loadSupportStatus,
+    30000
+);
+
+
+//typing scripts
+let typingTimeout;
+
+document
+.getElementById(
+    "messageInput"
+)
+.addEventListener(
+    "input",
+    function(){
+
+        sendTyping(
+            true
+        );
+
+        clearTimeout(
+            typingTimeout
+        );
+
+        typingTimeout =
+        setTimeout(
+            function(){
+
+                sendTyping(
+                    false
+                );
+
+            },
+            1500
+        );
+
+    }
+);
+
+
+function sendTyping(
+    status
+){
+
+    fetch(
+        "/livechat/api/typing/",
+        {
+
+            method:"POST",
+
+            headers:{
+
+                "Content-Type":
+                "application/json",
+
+                "X-CSRFToken":
+                "{{ csrf_token }}"
+
+            },
+
+            body:JSON.stringify({
+
+                conversation_id:
+                conversationId,
+
+                typing:status
+
+            })
+
+        }
+
+    );
+
+}
+
+
+
+
+function loadTyping(){
+
+    fetch(
+        `/livechat/api/typing/${conversationId}/`
+    )
+
+    .then(
+        response => response.json()
+    )
+
+    .then(data => {
+
+        const box =
+            document.getElementById(
+                "typingIndicator"
+            );
+
+        if(
+            data.staff_typing
+        ){
+
+            box.style.display =
+                "block";
+
+            box.innerHTML =
+                "💬 Support is typing...";
+
+        }
+
+        else{
+
+            box.style.display =
+                "none";
+
+        }
+
+    })
+
+    .catch(error => {
+
+        console.error(
+            error
+        );
+
+    });
+
+}
+
+setInterval(
+    loadTyping,
+    1000
+);
+
+</script>
+
+
+{% endblock %}
