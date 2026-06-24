@@ -660,7 +660,71 @@ const chatSocket = new WebSocket(
 
 );
 
-chatSocket.onmessage = function(){
+chatSocket.onmessage =
+function(e){
+
+    const data =
+
+        JSON.parse(
+            e.data
+        );
+
+    // =========================
+    // TYPING EVENT
+    // =========================
+
+    if(
+
+        data.action
+
+        ===
+
+        "typing"
+
+    ){
+
+        const box =
+
+            document.getElementById(
+                "typingIndicator"
+            );
+
+        if(
+
+            data.sender
+
+            ===
+
+            "staff"
+
+            &&
+
+            data.typing
+
+        ){
+
+            box.style.display =
+                "block";
+
+            box.innerHTML =
+                "Support is typing...";
+
+        }
+
+        else{
+
+            box.style.display =
+                "none";
+
+        }
+
+        return;
+
+    }
+
+    // =========================
+    // MESSAGE EVENT
+    // =========================
 
     loadMessages();
 
@@ -1210,10 +1274,6 @@ document
 
 loadMessages();
 
-setInterval(
-    loadMessages,
-    3000
-);
 
 function uploadAttachment() {
 
@@ -1329,11 +1389,6 @@ function uploadAttachment() {
 
 loadSupportStatus();
 
-setInterval(
-    loadSupportStatus,
-    30000
-);
-
 
 //typing scripts
 let typingTimeout;
@@ -1369,97 +1424,45 @@ document
     }
 );
 
-
 function sendTyping(
     status
 ){
 
-    fetch(
-        "/livechat/api/typing/",
-        {
+    if(
 
-            method:"POST",
+        chatSocket
 
-            headers:{
+        &&
 
-                "Content-Type":
-                "application/json",
+        chatSocket.readyState
 
-                "X-CSRFToken":
-                "{{ csrf_token }}"
+        ===
 
-            },
+        WebSocket.OPEN
 
-            body:JSON.stringify({
+    ){
 
-                conversation_id:
-                conversationId,
+        chatSocket.send(
 
-                typing:status
+            JSON.stringify({
+
+                action:
+                "typing",
+
+                typing:
+                status,
+
+                sender:
+                "customer"
 
             })
 
-        }
-
-    );
-
-}
-
-
-
-
-function loadTyping(){
-
-    fetch(
-        `/livechat/api/typing/${conversationId}/`
-    )
-
-    .then(
-        response => response.json()
-    )
-
-    .then(data => {
-
-        const box =
-            document.getElementById(
-                "typingIndicator"
-            );
-
-        if(
-            data.staff_typing
-        ){
-
-            box.style.display =
-                "block";
-
-            box.innerHTML =
-                "💬 Support is typing...";
-
-        }
-
-        else{
-
-            box.style.display =
-                "none";
-
-        }
-
-    })
-
-    .catch(error => {
-
-        console.error(
-            error
         );
 
-    });
+    }
 
 }
 
-setInterval(
-    loadTyping,
-    1000
-);
 
 </script>
 

@@ -710,9 +710,7 @@ let lastMessageCount = 0;
 let firstLoad = true;
 
 //websocket scripts
-alert(
-    "SCRIPT STARTED"
-);
+
 
 const wsScheme =
 
@@ -763,10 +761,6 @@ chatSocket.onopen = function(){
 
 chatSocket.onclose = function(){
 
-    alert(
-        "WebSocket Closed"
-    );
-
     console.log(
         "WebSocket Closed"
     );
@@ -789,9 +783,68 @@ chatSocket.onerror = function(error){
 chatSocket.onmessage =
 function(e){
 
-    alert(
-        "WebSocket Message Received"
-    );
+    const data =
+
+        JSON.parse(
+            e.data
+        );
+
+    // =========================
+    // TYPING EVENT
+    // =========================
+
+    if(
+
+        data.action
+
+        ===
+
+        "typing"
+
+    ){
+
+        const box =
+
+            document.getElementById(
+                "typingIndicator"
+            );
+
+        if(
+
+            data.sender
+
+            ===
+
+            "customer"
+
+            &&
+
+            data.typing
+
+        ){
+
+            box.style.display =
+                "block";
+
+            box.innerHTML =
+                "Customer is typing...";
+
+        }
+
+        else{
+
+            box.style.display =
+                "none";
+
+        }
+
+        return;
+
+    }
+
+    // =========================
+    // NEW MESSAGE EVENT
+    // =========================
 
     console.log(
         "Socket Event Received"
@@ -1226,11 +1279,6 @@ document
 
 loadMessages();
 
-/*setInterval(
-    loadMessages,
-    3000
-);*/
-
 
 function closeConversation() {
 
@@ -1585,8 +1633,10 @@ function removePreview(){
 }
 
 
+// =====================================
+// WEBSOCKET TYPING
+// =====================================
 
-//typing scripts
 let typingTimeout;
 
 document
@@ -1607,6 +1657,7 @@ document
 
         typingTimeout =
         setTimeout(
+
             function(){
 
                 sendTyping(
@@ -1614,116 +1665,57 @@ document
                 );
 
             },
+
             1500
+
         );
 
     }
 );
 
-
-
 function sendTyping(
     status
 ){
 
-    fetch(
-        "/livechat/api/typing/",
-        {
+    if(
 
-            method:"POST",
+        chatSocket
 
-            headers:{
+        &&
 
-                "Content-Type":
-                "application/json",
+        chatSocket.readyState
 
-                "X-CSRFToken":
-                "{{ csrf_token }}"
+        ===
 
-            },
+        WebSocket.OPEN
 
-            body:JSON.stringify({
+    ){
 
-                conversation_id:
-                conversationId,
+        chatSocket.send(
 
-                typing:status
+            JSON.stringify({
+
+                action:
+                "typing",
+
+                typing:
+                status,
+
+                sender:
+                "staff"
 
             })
 
-        }
+        );
 
-    );
-
-}
-
-
-function loadTyping(){
-
-    fetch(
-        `/livechat/api/typing/${conversationId}/`
-    )
-
-    .then(
-        response => response.json()
-    )
-
-    .then(data => {
-
-        const box =
-            document.getElementById(
-                "typingIndicator"
-            );
-
-        const typing =
-
-            currentStaff
-
-            ?
-
-            data.customer_typing
-
-            :
-
-            data.staff_typing;
-
-        if(typing){
-
-            box.style.display =
-                "block";
-
-            box.innerHTML =
-                currentStaff
-
-                ?
-
-                "Customer is typing..."
-
-                :
-
-                "Support is typing...";
-
-        }
-
-        else{
-
-            box.style.display =
-                "none";
-
-        }
-
-    });
+    }
 
 }
 
+// =====================================
+// END WEBSOCKET TYPING
+// =====================================
 
-
-setInterval(
-    loadTyping,
-    1000
-);
-
-//endof typing scripts
 </script>
 
 
