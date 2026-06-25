@@ -365,6 +365,7 @@ def staff_inbox(request):
 
     conversations = (
         Conversation.objects
+        .filter(status="open")
         .select_related(
             "customer",
             "assigned_staff"
