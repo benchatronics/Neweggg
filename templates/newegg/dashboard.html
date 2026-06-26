@@ -421,37 +421,95 @@
     padding-left: 24px;
   }
 
-  .order-status-purchased,
-  .order-status-pending {
-    display: inline-flex;
-    align-items: center;
-  }
 
-  .order-status-purchased {
-    color: #0ca642;
-  }
+.order-status{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-weight:600;
+    font-size:12px;
+}
 
-  .order-status-pending {
-    color: #f58a26;
-  }
+.order-status::before{
+    content:"";
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    display:inline-block;
+}
 
-  .order-status-purchased::before,
-  .order-status-pending::before {
-    content: "";
-    width: 9px;
-    height: 9px;
-    margin-right: 7px;
-    border-radius: 2px;
-    display: inline-block;
-  }
+/* Completed */
+.order-status-completed{
+    color:#16a34a;
+}
+.order-status-completed::before{
+    background:#16a34a;
+}
 
-  .order-status-purchased::before {
-    background: #51d46f;
-  }
+/* Active */
+.order-status-active{
+    color:#2563eb;
+}
+.order-status-active::before{
+    background:#2563eb;
+}
 
-  .order-status-pending::before {
-    background: #f58a26;
-  }
+/* Pending */
+.order-status-pending{
+    color:#f59e0b;
+}
+.order-status-pending::before{
+    background:#f59e0b;
+}
+
+/* Processing */
+.order-status-processing{
+    color:#8b5cf6;
+}
+.order-status-processing::before{
+    background:#8b5cf6;
+}
+
+/* Awaiting Payment */
+.order-status-awaiting{
+    color:#06b6d4;
+}
+.order-status-awaiting::before{
+    background:#06b6d4;
+}
+
+/* Cancelled */
+.order-status-cancelled{
+    color:#ef4444;
+}
+.order-status-cancelled::before{
+    background:#ef4444;
+}
+
+/* Rejected */
+.order-status-rejected{
+    color:#dc2626;
+}
+.order-status-rejected::before{
+    background:#dc2626;
+}
+
+/* Shipped */
+.order-status-shipped{
+    color:#0ea5e9;
+}
+.order-status-shipped::before{
+    background:#0ea5e9;
+}
+
+/* Purchased */
+.order-status-purchased{
+    color:#22c55e;
+}
+.order-status-purchased::before{
+    background:#22c55e;
+}
+
 
   .details-link {
     color: #005dff;
@@ -849,6 +907,12 @@ body{
 
 }
 
+.mobile-order-item .order-status{
+    justify-content:flex-end;
+    margin-top:6px;
+    font-size:11px;
+}
+
 </style>
 
 
@@ -1018,17 +1082,74 @@ body{
                 ${{ order.total_profit|floatformat:2 }}
               </td>
 
+
               <td>
-                {% if order.status == "completed" %}
-                  <span class="order-status-purchased">
-                    Completed
-                  </span>
-                {% else %}
-                  <span class="order-status-pending">
-                    {{ order.get_status_display }}
-                  </span>
-                {% endif %}
-              </td>
+
+{% if order.status == "completed" %}
+
+    <span class="order-status order-status-completed">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "active" %}
+
+    <span class="order-status order-status-active">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "pending" %}
+
+    <span class="order-status order-status-pending">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "processing" %}
+
+    <span class="order-status order-status-processing">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "awaiting_payment" %}
+
+    <span class="order-status order-status-awaiting">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "shipped" %}
+
+    <span class="order-status order-status-shipped">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "purchased" %}
+
+    <span class="order-status order-status-purchased">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "cancelled" %}
+
+    <span class="order-status order-status-cancelled">
+        {{ order.get_status_display }}
+    </span>
+
+{% elif order.status == "rejected" %}
+
+    <span class="order-status order-status-rejected">
+        {{ order.get_status_display }}
+    </span>
+
+{% else %}
+
+    <span class="order-status">
+        {{ order.get_status_display }}
+    </span>
+
+{% endif %}
+
+</td>
+
+
 
             </tr>
             {% empty %}
@@ -1062,9 +1183,68 @@ body{
                 ${{ order.customer_total|floatformat:2 }}
               </p>
 
-              <p>
-                {{ order.get_status_display }}
-              </p>
+              {% if order.status == "completed" %}
+
+<p class="order-status order-status-completed">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "active" %}
+
+<p class="order-status order-status-active">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "pending" %}
+
+<p class="order-status order-status-pending">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "processing" %}
+
+<p class="order-status order-status-processing">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "awaiting_payment" %}
+
+<p class="order-status order-status-awaiting">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "shipped" %}
+
+<p class="order-status order-status-shipped">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "purchased" %}
+
+<p class="order-status order-status-purchased">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "cancelled" %}
+
+<p class="order-status order-status-cancelled">
+    {{ order.get_status_display }}
+</p>
+
+{% elif order.status == "rejected" %}
+
+<p class="order-status order-status-rejected">
+    {{ order.get_status_display }}
+</p>
+
+{% else %}
+
+<p class="order-status">
+    {{ order.get_status_display }}
+</p>
+
+{% endif %}
+
             </div>
 
           </div>
