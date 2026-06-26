@@ -1359,13 +1359,8 @@ function closeConversation() {
         if(
             data.success
         ){
-
-            alert(
-                "Conversation closed."
-            );
-
-            location.reload();
-
+            window.location.href =
+            "{% url 'livechat:staff_inbox' %}";
         }
 
     });

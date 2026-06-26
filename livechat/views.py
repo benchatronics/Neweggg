@@ -349,7 +349,6 @@ def staff_inbox(request):
 # =========================================================
 # STAFF INBOX
 # =========================================================
-
 @staff_member_required
 def staff_inbox(request):
 
@@ -363,9 +362,15 @@ def staff_inbox(request):
         ""
     ).strip()
 
+    # =====================================
+    # DEFAULT QUERYSET (OPEN CHATS ONLY)
+    # =====================================
+
     conversations = (
         Conversation.objects
-        .filter(status="open")
+        .filter(
+            status="open"
+        )
         .select_related(
             "customer",
             "assigned_staff"
@@ -374,6 +379,26 @@ def staff_inbox(request):
             "messages"
         )
     )
+
+    # =====================================
+    # SHOW CLOSED CHATS IF REQUESTED
+    # =====================================
+
+    if status == "closed":
+
+        conversations = (
+            Conversation.objects
+            .filter(
+                status="closed"
+            )
+            .select_related(
+                "customer",
+                "assigned_staff"
+            )
+            .prefetch_related(
+                "messages"
+            )
+        )
 
     # =====================================
     # STAFF RESTRICTION
@@ -428,26 +453,10 @@ def staff_inbox(request):
         )
 
     # =====================================
-    # STATUS FILTER
+    # EXTRA FILTERS
     # =====================================
 
-    if status == "open":
-
-        conversations = (
-            conversations.filter(
-                status="open"
-            )
-        )
-
-    elif status == "closed":
-
-        conversations = (
-            conversations.filter(
-                status="closed"
-            )
-        )
-
-    elif status == "unread":
+    if status == "unread":
 
         conversations = (
             conversations.filter(
@@ -486,9 +495,13 @@ def staff_inbox(request):
             "status": status,
         }
     )
+
+
 # =========================================================
 # CUSTOMER / GUEST CHAT
 # =========================================================
+
+
 
 def chat_home(request):
 
