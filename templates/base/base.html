@@ -999,23 +999,6 @@
         </div>
         <span>Products</span>
       </a>
-
-     {% if request.user.is_staff or request.user.is_superuser %}
-
-
-    <a href="{% url 'newegg_app:staff_carts' %}" class="sidebar-card {% if active_tab == 'staff_carts' or active_tab == 'warehouse' %}active{% endif %}">
-        <div class="sidebar-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
-            <rect x="5" y="4" width="14" height="16" rx="3"/>
-            <path d="M9 4v4a3 3 0 0 0 6 0V4"/>
-          </svg>
-        </div>
-        <span>Products</span>
-      </a>
-      {% endif %}
-
-
-
       <a href="{% url 'orders:list' %}" class="sidebar-card {% if active_tab == 'orders' %}active{% endif %}">
         <div class="sidebar-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
@@ -1044,7 +1027,7 @@
 
       {% if request.user.is_staff or request.user.is_superuser %}
 
-      <a href="{% url 'newegg_app:marketplace' %}" class="sidebar-card {% if active_tab == 'wallet' %}active{% endif %}">
+      <a href="{% url 'newegg_app:marketplace' %}" class="sidebar-card {% if active_tab == 'marketplace' %}active{% endif %}">
         <div class="sidebar-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
             <rect x="4" y="6" width="16" height="12" rx="2"/>
@@ -1054,6 +1037,18 @@
         </div>
         <span>Carts</span>
       </a>
+
+      <a href="{% url 'newegg_app:staff_carts' %}" class="sidebar-card {% if active_tab == 'staff_carts' %}active{% endif %}">
+        <div class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="6" width="16" height="12" rx="2"/>
+            <path d="M16 12h4"/>
+            <path d="M7 9h5"/>
+          </svg>
+        </div>
+        <span>View Carts</span>
+      </a>
+
       {% endif %}
 
 
@@ -1337,7 +1332,7 @@
 
     {% if request.user.is_staff or request.user.is_superuser %}
 
-        <a href="{% url 'newegg_app:marketplace' %}" class="sidebar-card {% if active_tab == 'wallet' %}active{% endif %}">
+        <a href="{% url 'newegg_app:marketplace' %}" class="sidebar-card {% if active_tab == 'marketplace' %}active{% endif %}">
       <div class="sidebar-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
           <rect x="4" y="6" width="16" height="12" rx="2"/>

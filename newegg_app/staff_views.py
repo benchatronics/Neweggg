@@ -1007,6 +1007,8 @@ def staff_carts_view(request):
     )
 
     context = {
+        "active_tab": "staff_carts",
+
 
         'carts': carts,
 
