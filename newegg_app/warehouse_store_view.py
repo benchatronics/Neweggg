@@ -261,6 +261,11 @@ def import_product_view(
             "newegg_app:warehouse"
         )
 
+    # =================================
+    # ASSIGNED STAFF
+    # =================================
+    assigned_staff = request.user.customer_profile.assigned_staff
+
     if not warehouse_product.in_stock:
 
         messages.error(
@@ -278,6 +283,8 @@ def import_product_view(
             "newegg_app:warehouse"
         )
 
+
+
     store_product, created = (
 
         StoreProduct.objects.get_or_create(
@@ -294,6 +301,9 @@ def import_product_view(
 
                 "name":
                     warehouse_product.name,
+
+                "assigned_staff":
+                    assigned_staff,
 
                 "description":
                     warehouse_product.description,
