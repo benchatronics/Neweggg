@@ -736,7 +736,7 @@ def order_payment_view(
 
     )
 
-@staff_required
+
 @login_required
 @transaction.atomic
 def customer_pay_cart_view(
