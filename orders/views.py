@@ -377,7 +377,7 @@ def delete_address_view(
     )
 
 
-
+@login_required
 # =========================================================
 # ORDER LIST
 # =========================================================
@@ -549,6 +549,7 @@ def order_list_view(request):
         context,
 
     )
+
 
 # =========================================================
 # ORDER PAYMENT
@@ -1171,7 +1172,7 @@ def order_success_view(
     )
 
 """
-@staff_required
+
 @login_required
 def order_success_view(
     request,
