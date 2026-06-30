@@ -45,6 +45,188 @@ from wallet.utils import (
 )
 
 
+from decimal import Decimal
+
+from django.contrib.auth.decorators import login_required
+from django.db.models import (
+    Count,
+    Sum,
+)
+from django.db.models.functions import TruncDate
+
+from cart.models import Cart
+
+from wallet.utils import (
+    convert_from_usd,
+    CURRENCY_SYMBOLS,
+    CURRENCY_NAMES,
+)
+
+
+@login_required
+def reports(request):
+
+    wallet = request.user.wallet
+
+    display_currency = wallet.preferred_currency
+
+    # ==========================================
+    # BASE QUERYSET
+    # ==========================================
+
+    carts = Cart.objects.filter(
+        user=request.user
+    )
+
+    completed = carts.filter(
+        status="completed"
+    )
+
+    pending = carts.filter(
+        status__in=[
+            "active",
+            "staff_paid",
+            "customer_notified",
+            "waiting_approval",
+            "customer_paid",
+        ]
+    )
+
+    # ==========================================
+    # SUMMARY
+    # ==========================================
+
+    total_sales_usd = (
+        completed.aggregate(
+            total=Sum("customer_total")
+        )["total"]
+        or Decimal("0.00")
+    )
+
+    total_profit_usd = (
+        completed.aggregate(
+            total=Sum("total_profit")
+        )["total"]
+        or Decimal("0.00")
+    )
+
+    pending_amount_usd = (
+        pending.aggregate(
+            total=Sum("customer_total")
+        )["total"]
+        or Decimal("0.00")
+    )
+
+    total_orders = completed.count()
+
+    # ==========================================
+    # DAILY REPORT
+    # ==========================================
+
+    reports = (
+
+        completed
+
+        .annotate(
+            report_date=TruncDate(
+                "created_at"
+            )
+        )
+
+        .values(
+            "report_date"
+        )
+
+        .annotate(
+
+            orders=Count("id"),
+
+            profit=Sum("total_profit"),
+
+            sales=Sum("customer_total"),
+
+        )
+
+        .order_by(
+            "-report_date"
+        )
+
+    )
+
+    report_rows = []
+
+    for row in reports:
+
+        report_rows.append({
+
+            "date": row["report_date"],
+
+            "orders": row["orders"],
+
+            "profit": convert_from_usd(
+                row["profit"] or Decimal("0"),
+                display_currency,
+            ),
+
+            "sales": convert_from_usd(
+                row["sales"] or Decimal("0"),
+                display_currency,
+            ),
+
+        })
+
+    context = {
+
+        "active_tab": "wallet",
+
+        "currency_symbol":
+        CURRENCY_SYMBOLS.get(
+            display_currency,
+            "$",
+        ),
+
+        "currency_name":
+        CURRENCY_NAMES.get(
+            display_currency,
+            "US Dollar",
+        ),
+
+        "display_currency":
+        display_currency,
+
+        "total_sales":
+        convert_from_usd(
+            total_sales_usd,
+            display_currency,
+        ),
+
+        "pending_amount":
+        convert_from_usd(
+            pending_amount_usd,
+            display_currency,
+        ),
+
+        "total_profit":
+        convert_from_usd(
+            total_profit_usd,
+            display_currency,
+        ),
+
+        "total_orders":
+        total_orders,
+
+        "reports":
+        report_rows,
+
+    }
+
+    return render(
+        request,
+        "wallet/reports.html",
+        context,
+    )
+
+
 # =========================================================
 # WALLET DASHBOARD
 # =========================================================

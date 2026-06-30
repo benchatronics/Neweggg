@@ -19,6 +19,8 @@ app_name = 'wallet'
 
 urlpatterns = [
 
+    path("my-reports", views.reports, name="reports"),
+
     path("update-currency/", views.update_currency,
     name="update_currency"),
 

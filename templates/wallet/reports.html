@@ -1,0 +1,723 @@
+{% extends "base/base.html" %}
+
+{% block title %}Financial Report{% endblock %}
+
+
+
+{% block content %}
+<style>
+
+    /*==================================
+FINANCIAL REPORT - DESKTOP
+==================================*/
+
+.financial-report{
+    width:100%;
+    padding:22px 24px 35px;
+}
+
+.financial-report .back-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:70px;
+    height:40px;
+    padding:0 18px;
+    background:#1677ff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+    margin-bottom:22px;
+}
+
+.financial-report .back-btn:hover{
+    background:#0b63dc;
+}
+
+.financial-report .page-title{
+    font-size:28px;
+    font-weight:600;
+    color:#202020;
+    margin-bottom:28px;
+}
+
+
+/*==================================
+SUMMARY CARDS
+==================================*/
+
+.report-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    margin-bottom:28px;
+}
+
+.report-card{
+    background:#fff;
+    border-radius:18px;
+    padding:18px 18px 16px;
+    box-shadow:0 2px 8px rgba(0,0,0,.03);
+    transition:.25s;
+}
+
+.report-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,.06);
+}
+
+.report-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:48px;
+}
+
+.report-card-title{
+    font-size:16px;
+    font-weight:600;
+    color:#2b2b2b;
+}
+
+.report-icon{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.report-value{
+    font-size:42px;
+    line-height:1;
+    font-weight:600;
+    color:#202020;
+    margin-bottom:12px;
+}
+
+.report-growth{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.report-growth.up{
+    color:#17a44d;
+}
+
+.report-growth.down{
+    color:#dc3a3a;
+}
+
+.orange{
+    background:#fff2e8;
+    color:#ff8b1f;
+}
+
+.red{
+    background:#ffecec;
+    color:#ef4444;
+}
+
+.blue{
+    background:#edf5ff;
+    color:#2d7cff;
+}
+
+.green{
+    background:#edfcef;
+    color:#1ea94b;
+}
+
+
+/*==================================
+TABLE
+==================================*/
+
+.report-table{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+
+.report-table-header{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    align-items:center;
+    padding:24px;
+    color:#888;
+    font-size:16px;
+    font-weight:500;
+}
+
+.report-table-header span:nth-child(2){
+    text-align:center;
+}
+
+.report-table-header span:last-child{
+    text-align:right;
+}
+
+.report-table-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    align-items:center;
+    padding:18px 24px;
+    border-top:1px solid #eeeeee;
+    transition:.2s;
+}
+
+.report-table-row:hover{
+    background:#fafafa;
+}
+
+.report-table-row span{
+    font-size:17px;
+    color:#222;
+}
+
+.report-table-row span:nth-child(2){
+    text-align:center;
+}
+
+.report-table-row span:last-child{
+    text-align:right;
+    font-weight:500;
+}
+
+
+/*==================================
+EMPTY STATE
+==================================*/
+
+.report-table-row:only-child{
+    justify-items:center;
+}
+
+
+/*==================================
+DESKTOP ONLY
+==================================*/
+
+.mobile-report-list{
+    display:none;
+}
+
+
+/*==================================
+LARGE SCREEN
+==================================*/
+
+@media (max-width:1400px){
+
+.report-stats{
+    gap:18px;
+}
+
+.report-value{
+    font-size:36px;
+}
+
+}
+
+
+@media (max-width:1200px){
+
+.report-stats{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.report-value{
+    font-size:34px;
+}
+
+}
+
+/*==================================
+MOBILE
+==================================*/
+
+@media (max-width:768px){
+
+.financial-report{
+    padding:16px;
+}
+
+
+/*-----------------------------
+Back Button
+------------------------------*/
+
+.financial-report .back-btn{
+    height:42px;
+    padding:0 18px;
+    font-size:15px;
+    margin-bottom:20px;
+}
+
+
+/*-----------------------------
+Title
+------------------------------*/
+
+.financial-report .page-title{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:24px;
+}
+
+
+/*-----------------------------
+Statistics Cards
+------------------------------*/
+
+.report-stats{
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.report-card{
+    padding:16px;
+    border-radius:18px;
+    min-height:160px;
+}
+
+.report-card-top{
+    margin-bottom:45px;
+}
+
+.report-card-title{
+    font-size:15px;
+    line-height:1.4;
+}
+
+.report-icon{
+    width:28px;
+    height:28px;
+}
+
+.report-value{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.report-growth{
+    font-size:12px;
+}
+
+
+/*-----------------------------
+Desktop Table
+------------------------------*/
+
+.report-table{
+    display:none;
+}
+
+
+/*-----------------------------
+Mobile Cards
+------------------------------*/
+
+.mobile-report-list{
+    display:block;
+    background:#ffffff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+
+.mobile-report-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px;
+    border-bottom:1px solid #ececec;
+}
+
+.mobile-report-card:last-child{
+    border-bottom:none;
+}
+
+.mobile-left{
+    flex:1;
+}
+
+.mobile-left p{
+    margin:6px 0;
+    font-size:15px;
+    color:#666;
+    line-height:1.6;
+}
+
+.mobile-left strong{
+    color:#444;
+}
+
+.mobile-right{
+    text-align:right;
+    margin-left:20px;
+}
+
+.mobile-right span{
+    display:block;
+    color:#8a8a8a;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.mobile-right h4{
+    font-size:22px;
+    font-weight:600;
+    color:#222;
+}
+
+}
+
+
+/*==================================
+SMALL PHONES
+==================================*/
+
+@media (max-width:480px){
+
+.financial-report{
+    padding:14px;
+}
+
+.financial-report .page-title{
+    font-size:25px;
+}
+
+.report-stats{
+    gap:12px;
+}
+
+.report-card{
+    min-height:145px;
+    padding:14px;
+}
+
+.report-card-top{
+    margin-bottom:38px;
+}
+
+.report-card-title{
+    font-size:14px;
+}
+
+.report-value{
+    font-size:26px;
+}
+
+.report-growth{
+    font-size:11px;
+}
+
+.mobile-report-card{
+    padding:16px;
+}
+
+.mobile-left p{
+    font-size:14px;
+}
+
+.mobile-right h4{
+    font-size:20px;
+}
+
+}
+
+</style>
+
+<div class="financial-report">
+
+    <a href="javascript:history.back()" class="back-btn">
+        ← Back
+    </a>
+
+    <h2 class="page-title">
+        Financial Report
+    </h2>
+
+    <!-- =====================================
+         SUMMARY CARDS
+    ====================================== -->
+
+    <div class="report-stats">
+
+        <!-- Total Sales -->
+
+        <div class="report-card">
+
+            <div class="report-card-top">
+
+                <span class="report-card-title">
+                    Total Sales
+                </span>
+
+                <span class="report-icon orange">
+                    💰
+                </span>
+
+            </div>
+
+            <div class="report-value">
+                {{ currency_symbol }}{{ total_sales|floatformat:2 }}
+            </div>
+
+            <div class="report-growth up">
+
+                {% if total_sales > 0 %}
+                    ↑ Sales Generated
+                {% else %}
+                    No Sales
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending -->
+
+        <div class="report-card">
+
+            <div class="report-card-top">
+
+                <span class="report-card-title">
+                    Pending Amount
+                </span>
+
+                <span class="report-icon red">
+                    ⏳
+                </span>
+
+            </div>
+
+            <div class="report-value">
+                {{ currency_symbol }}{{ pending_amount|floatformat:2 }}
+            </div>
+
+            <div class="report-growth down">
+
+                {% if pending_amount > 0 %}
+                    Waiting Approval
+                {% else %}
+                    No Pending Orders
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Profit -->
+
+        <div class="report-card">
+
+            <div class="report-card-top">
+
+                <span class="report-card-title">
+                    Total Profit
+                </span>
+
+                <span class="report-icon blue">
+                    📈
+                </span>
+
+            </div>
+
+            <div class="report-value">
+                {{ currency_symbol }}{{ total_profit|floatformat:2 }}
+            </div>
+
+            <div class="report-growth up">
+
+                {% if total_profit > 0 %}
+                    Profit Earned
+                {% else %}
+                    No Profit
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Orders -->
+
+        <div class="report-card">
+
+            <div class="report-card-top">
+
+                <span class="report-card-title">
+                    Total Orders
+                </span>
+
+                <span class="report-icon green">
+                    🛒
+                </span>
+
+            </div>
+
+            <div class="report-value">
+                {{ total_orders }}
+            </div>
+
+            <div class="report-growth up">
+
+                {% if total_orders %}
+                    Orders Completed
+                {% else %}
+                    No Orders
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         DESKTOP TABLE
+    ====================================== -->
+
+    <div class="report-table">
+
+        <div class="report-table-header">
+
+            <span>Date</span>
+
+            <span>Total Orders</span>
+
+            <span>Profit</span>
+
+        </div>
+
+        {% for report in reports %}
+
+        <div class="report-table-row">
+
+            <span>
+
+                {{ report.date|date:"M d, Y" }}
+
+            </span>
+
+            <span>
+
+                {{ report.orders }}
+
+            </span>
+
+            <span>
+
+                {{ currency_symbol }}{{ report.profit|floatformat:2 }}
+
+            </span>
+
+        </div>
+
+        {% empty %}
+
+        <div class="report-table-row">
+
+            <span>No Reports</span>
+
+            <span>-</span>
+
+            <span>-</span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+
+
+    <!-- =====================================
+         MOBILE REPORTS
+    ====================================== -->
+
+    <div class="mobile-report-list">
+
+        {% for report in reports %}
+
+        <div class="mobile-report-card">
+
+            <div class="mobile-left">
+
+                <p>
+
+                    <strong>Date:</strong>
+
+                    {{ report.date|date:"M d, Y" }}
+
+                </p>
+
+                <p>
+
+                    <strong>Total Orders:</strong>
+
+                    {{ report.orders }}
+
+                </p>
+
+            </div>
+
+            <div class="mobile-right">
+
+                <span>
+
+                    Profit
+
+                </span>
+
+                <h4>
+
+                    {{ currency_symbol }}{{ report.profit|floatformat:2 }}
+
+                </h4>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="mobile-report-card">
+
+            <div class="mobile-left">
+
+                <p>
+
+                    No financial reports available.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+{% endblock %}
