@@ -701,12 +701,10 @@ def set_withdrawal_pin_view(request):
 
         form = SetWithdrawalPINForm()
 
-    return render(
-        request,
-        "wallet/set_withdrawal_pin.html",
-        {
-            "form": form
-        }
+
+    return render( request, "wallet/set_withdrawal_pin.html", { "form": form,
+    "next": request.GET.get("next", ""),
+    }
     )
 
 # =========================================================
