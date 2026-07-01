@@ -74,9 +74,21 @@ def reports(request):
     # BASE QUERYSET
     # ==========================================
 
-    carts = Cart.objects.filter(
-        user=request.user
-    )
+    # ==========================================
+    # BASE QUERYSET
+    # ==========================================
+
+    if request.user.is_superuser:
+        carts = Cart.objects.all()
+
+    elif request.user.is_staff:
+        carts = Cart.objects.filter(
+            assigned_staff=request.user
+            )
+    else:
+        carts = Cart.objects.filter(
+            user=request.user
+            )
 
     completed = carts.filter(
         status="completed"
