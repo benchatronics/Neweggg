@@ -617,7 +617,7 @@
     <!-- ACTION -->
     <td>
 
-        <a href="#">
+        <a href="{% url 'wallet:payment_details' transaction.id %}">
             Payment Details
         </a>
 
@@ -657,8 +657,12 @@
         <div class="mobile-transactions">
 
         {% for transaction in transactions %}
+        <a
+    href="{% url 'wallet:payment_details' transaction.id %}"
+    class="mobile-transaction-link">
 
-            <article class="mobile-transaction-card">
+
+    <article class="mobile-transaction-card">
 
     {% if transaction.transaction_type == 'deposit' %}
 
@@ -860,6 +864,7 @@
     </div>
 
 </article>
+</a>
 
         {% empty %}
 
@@ -883,6 +888,28 @@
 </div>
 
 <style>
+
+.mobile-transaction-link{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+}
+
+.mobile-transaction-link:hover,
+.mobile-transaction-link:visited,
+.mobile-transaction-link:active{
+    color:inherit;
+    text-decoration:none;
+}
+
+.mobile-transaction-link .mobile-transaction-card{
+    transition:.25s;
+}
+
+.mobile-transaction-link:hover .mobile-transaction-card{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
 /*svg icon for history*/
 
 .green-icon svg{

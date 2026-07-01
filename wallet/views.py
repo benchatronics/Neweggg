@@ -63,6 +63,123 @@ from wallet.utils import (
 )
 
 
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import (
+    render,
+    get_object_or_404,
+)
+
+from wallet.models import Transaction
+from wallet.utils import (
+    convert_from_usd,
+    CURRENCY_SYMBOLS,
+    CURRENCY_NAMES,
+)
+
+
+
+
+@login_required
+def payment_details_view(
+    request,
+    transaction_id,
+):
+
+    # ==========================================
+    # CUSTOMER
+    # ==========================================
+
+    if (
+        not request.user.is_staff
+        and
+        not request.user.is_superuser
+    ):
+
+        transaction = get_object_or_404(
+
+            Transaction,
+
+            id=transaction_id,
+
+            user=request.user,
+
+        )
+
+    # ==========================================
+    # STAFF / ADMIN
+    # ==========================================
+
+    else:
+
+        transaction = get_object_or_404(
+
+            Transaction,
+
+            id=transaction_id,
+
+        )
+
+    # ==========================================
+    # DISPLAY CURRENCY
+    # ==========================================
+
+    wallet = transaction.user.wallet
+
+    display_currency = wallet.preferred_currency
+
+    display_amount = convert_from_usd(
+
+        transaction.amount_usd,
+
+        display_currency,
+
+    )
+
+    context = {
+
+        "active_tab": "wallet",
+
+        "transaction": transaction,
+
+        "display_currency": display_currency,
+
+        "currency_name":
+
+            CURRENCY_NAMES.get(
+
+                display_currency,
+
+                "US Dollar",
+
+            ),
+
+        "currency_symbol":
+
+            CURRENCY_SYMBOLS.get(
+
+                display_currency,
+
+                "$",
+
+            ),
+
+        "display_amount": display_amount,
+
+        "wallet": wallet,
+
+    }
+
+    return render(
+
+        request,
+
+        "wallet/payment_details.html",
+
+        context,
+
+    )
+
+
 @login_required
 def reports(request):
 

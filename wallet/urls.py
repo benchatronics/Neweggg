@@ -19,6 +19,13 @@ app_name = 'wallet'
 
 urlpatterns = [
 
+    # Payment Details
+    path(
+        "payment/<uuid:transaction_id>/",
+        views.payment_details_view,
+        name="payment_details",
+        ),
+
     path("my-reports", views.reports, name="reports"),
 
     path("update-currency/", views.update_currency,
