@@ -24,5 +24,10 @@ urlpatterns = [
 
 
 ]
+
+handler400 = "homepage.views.error_400"
+handler403 = "homepage.views.error_403"
+handler404 = "homepage.views.error_404"
+handler500 = "homepage.views.error_500"
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,21 @@
+{% extends "errors/base_error.html" %}
+
+{% block title %}
+408 - Request Timeout
+{% endblock %}
+
+{% block error_code %}
+408
+{% endblock %}
+
+{% block left_message %}
+The request took too long to complete.
+{% endblock %}
+
+{% block heading %}
+Request Timed Out
+{% endblock %}
+
+{% block description %}
+The connection timed out before the request could be completed. Please try again.
+{% endblock %}

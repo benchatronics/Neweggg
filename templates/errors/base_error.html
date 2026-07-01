@@ -1,0 +1,425 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% block title %}
+
+        Negofficial
+
+        {% endblock %}
+
+    </title>
+
+    <style>
+
+    *{
+
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+
+    }
+
+    body{
+
+        font-family:Arial,sans-serif;
+
+        background:#f6f8fc;
+
+        color:#202020;
+
+        min-height:100vh;
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
+
+        padding:30px;
+
+    }
+
+    .error-wrapper{
+
+        width:100%;
+        max-width:1050px;
+
+        background:#ffffff;
+
+        border-radius:30px;
+
+        overflow:hidden;
+
+        display:grid;
+
+        grid-template-columns:430px 1fr;
+
+        box-shadow:0 25px 60px rgba(0,0,0,.08);
+
+    }
+
+    .left-side{
+
+        background:linear-gradient(135deg,#ff7b18,#ff9811);
+
+        color:#fff;
+
+        padding:60px 45px;
+
+        display:flex;
+
+        flex-direction:column;
+
+        justify-content:center;
+
+        position:relative;
+
+    }
+
+    .left-side::before{
+
+        content:"";
+
+        position:absolute;
+
+        width:280px;
+
+        height:280px;
+
+        border-radius:50%;
+
+        background:rgba(255,255,255,.08);
+
+        right:-120px;
+
+        top:-120px;
+
+    }
+
+    .left-side::after{
+
+        content:"";
+
+        position:absolute;
+
+        width:180px;
+
+        height:180px;
+
+        border-radius:50%;
+
+        background:rgba(255,255,255,.06);
+
+        left:-70px;
+
+        bottom:-70px;
+
+    }
+
+    .logo{
+
+        font-size:30px;
+
+        font-weight:700;
+
+        margin-bottom:50px;
+
+        position:relative;
+
+        z-index:2;
+
+    }
+
+    .error-code{
+
+        font-size:130px;
+
+        line-height:1;
+
+        font-weight:700;
+
+        position:relative;
+
+        z-index:2;
+
+    }
+
+    .left-side p{
+
+        margin-top:20px;
+
+        line-height:1.8;
+
+        opacity:.95;
+
+        position:relative;
+
+        z-index:2;
+
+    }
+
+    .right-side{
+
+        padding:70px;
+
+        display:flex;
+
+        flex-direction:column;
+
+        justify-content:center;
+
+    }
+
+    .right-side h1{
+
+        font-size:44px;
+
+        margin-bottom:18px;
+
+        color:#202020;
+
+    }
+
+    .right-side p{
+
+        font-size:18px;
+
+        color:#777;
+
+        line-height:1.9;
+
+        margin-bottom:40px;
+
+    }
+
+    .buttons{
+
+        display:flex;
+
+        gap:16px;
+
+        flex-wrap:wrap;
+
+    }
+
+    .btn{
+
+        height:52px;
+
+        padding:0 28px;
+
+        border-radius:12px;
+
+        display:inline-flex;
+
+        align-items:center;
+
+        justify-content:center;
+
+        text-decoration:none;
+
+        font-size:15px;
+
+        font-weight:700;
+
+        transition:.25s;
+
+    }
+
+    .btn-home{
+
+        background:#1677ff;
+
+        color:#fff;
+
+    }
+
+    .btn-home:hover{
+
+        background:#0c62d8;
+
+    }
+
+    .btn-back{
+
+        background:#eef5ff;
+
+        color:#1677ff;
+
+    }
+
+    .btn-back:hover{
+
+        background:#dfeeff;
+
+    }
+
+    .support{
+
+        margin-top:50px;
+
+        padding-top:25px;
+
+        border-top:1px solid #ececec;
+
+        color:#888;
+
+        font-size:14px;
+
+    }
+
+    @media(max-width:900px){
+
+    .error-wrapper{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .left-side{
+
+        padding:45px 30px;
+
+    }
+
+    .error-code{
+
+        font-size:90px;
+
+    }
+
+    .right-side{
+
+        padding:40px 28px;
+
+        text-align:center;
+
+    }
+
+    .right-side h1{
+
+        font-size:34px;
+
+    }
+
+    .right-side p{
+
+        font-size:16px;
+
+    }
+
+    .buttons{
+
+        justify-content:center;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="error-wrapper">
+
+    <div class="left-side">
+
+        <div class="logo">
+
+            NEGOFFICIAL
+
+        </div>
+
+        <div class="error-code">
+
+            {% block error_code %}
+
+            {% endblock %}
+
+        </div>
+
+        <p>
+
+            {% block left_message %}
+
+            {% endblock %}
+
+        </p>
+
+    </div>
+
+    <div class="right-side">
+
+        <h1>
+
+            {% block heading %}
+
+            {% endblock %}
+
+        </h1>
+
+        <p>
+
+            {% block description %}
+
+            {% endblock %}
+
+        </p>
+
+        <div class="buttons">
+
+            <a
+                href="/"
+                class="btn btn-home"
+            >
+
+                Go Home
+
+            </a>
+
+            <a
+                href="javascript:history.back()"
+                class="btn btn-back"
+            >
+
+                Go Back
+
+            </a>
+
+        </div>
+
+        <div class="support">
+
+            If this problem continues, please contact the Negofficial support team.
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

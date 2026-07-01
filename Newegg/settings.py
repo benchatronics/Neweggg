@@ -358,3 +358,7 @@ CHANNEL_LAYERS = {
     },
 
 }
+
+
+CSRF_FAILURE_VIEW = "homepage.views.error_403"
+

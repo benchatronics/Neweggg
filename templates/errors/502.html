@@ -1,0 +1,21 @@
+{% extends "errors/base_error.html" %}
+
+{% block title %}
+502 - Bad Gateway
+{% endblock %}
+
+{% block error_code %}
+502
+{% endblock %}
+
+{% block left_message %}
+The server received an invalid response.
+{% endblock %}
+
+{% block heading %}
+Bad Gateway
+{% endblock %}
+
+{% block description %}
+The service is temporarily unavailable because an upstream server returned an invalid response.
+{% endblock %}
