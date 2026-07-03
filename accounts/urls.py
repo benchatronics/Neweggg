@@ -96,6 +96,19 @@ urlpatterns = [
     name="mobile_pin",
 ),
 
+    path(
+    "impersonate/<int:user_id>/",
+    views.start_impersonation,
+    name="start_impersonation",
+),
+
+    path(
+    "stop-impersonation/",
+    views.stop_impersonation,
+    name="stop_impersonation",
+),
+
+
     path("change-password/", views.change_password_view, name="change_password",),
 
 ]

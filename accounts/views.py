@@ -860,6 +860,120 @@ def login_view(request):
     )
 
 
+
+
+from django.contrib.auth import login, get_user_model
+from django.contrib.auth.decorators import user_passes_test
+from django.shortcuts import get_object_or_404, redirect
+from django.utils import timezone
+
+from .models import ImpersonationLog
+
+User = get_user_model()
+
+
+def superuser_required(view_func):
+    return user_passes_test(
+        lambda u: u.is_authenticated and u.is_superuser
+    )(view_func)
+
+
+# =====================================================
+# START IMPERSONATION
+# =====================================================
+# =====================================================
+# START IMPERSONATION
+# =====================================================
+@superuser_required
+def start_impersonation(request, user_id):
+
+    customer = get_object_or_404(User, pk=user_id)
+
+    if customer == request.user:
+        messages.error(request, "You cannot impersonate yourself.")
+        return redirect("admin:index")
+
+    admin_id = request.user.id
+
+    login(
+        request,
+        customer,
+        backend="django.contrib.auth.backends.ModelBackend",
+    )
+
+    request.session["impersonator_id"] = admin_id
+
+    ImpersonationLog.objects.create(
+        admin_id=admin_id,
+        customer=customer,
+        ip_address=request.META.get("REMOTE_ADDR"),
+        user_agent=request.META.get("HTTP_USER_AGENT", ""),
+        active=True,
+    )
+
+    messages.success(
+        request,
+        f"You are now impersonating {customer.email}.",
+    )
+
+    return redirect("newegg_app:dashboard")
+
+# =====================================================
+# STOP IMPERSONATION
+# =====================================================
+# =====================================================
+# STOP IMPERSONATION
+# =====================================================
+
+@login_required
+def stop_impersonation(request):
+
+    impersonator_id = request.session.get(
+        "impersonator_id"
+    )
+
+    if not impersonator_id:
+
+        return redirect("newegg_app:dashboard")
+
+    # Store the impersonated customer before login()
+    customer = request.user
+
+    admin = get_object_or_404(
+        User,
+        pk=impersonator_id,
+    )
+
+    # Close the impersonation log first
+    ImpersonationLog.objects.filter(
+        admin=admin,
+        customer=customer,
+        active=True,
+    ).update(
+        active=False,
+        ended_at=timezone.now(),
+    )
+
+    # Switch back to the admin account
+    login(
+        request,
+        admin,
+        backend="django.contrib.auth.backends.ModelBackend",
+    )
+
+    # Remove the impersonation flag
+    request.session.pop(
+        "impersonator_id",
+        None,
+    )
+
+    messages.success(
+        request,
+        f"You have returned to your administrator account.",
+    )
+
+    return redirect("/django-admin/")
+
 # =========================================================
 # LOGOUT VIEW
 # =========================================================

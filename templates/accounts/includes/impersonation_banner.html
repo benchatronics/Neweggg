@@ -1,0 +1,21 @@
+{% if request.session.impersonator_id %}
+
+<div class="impersonation-banner">
+
+    <strong>
+
+        ⚠ You are impersonating
+
+        {{ request.user.username }}
+
+    </strong>
+
+    <a href="{% url 'accounts:stop_impersonation' %}">
+
+        Return to Admin
+
+    </a>
+
+</div>
+
+{% endif %}

@@ -1,6 +1,7 @@
 {% extends "base/base.html" %}
+{% load i18n %}
 
-{% block title %}Complete Profile{% endblock %}
+{% block title %} {% trans "Complete Profile" %} {% endblock %}
 
 {% block content %}
 
@@ -444,10 +445,12 @@
 
         <div class="profile-header">
 
-            <h1>Complete Your Profile</h1>
+            <h1>{% trans "Complete Your Profile" %}</h1>
 
             <p>
+                {% blocktrans %}
                 Please complete your account information before continuing.
+                {% endblocktrans %}
             </p>
 
         </div>
@@ -478,7 +481,9 @@
                     </label>
 
                     <div class="upload-text">
+                        {% blocktrans %}
                         Upload Shop Logo
+                        {% endblocktrans %}
                     </div>
 
                     {% for error in form.shop_logo.errors %}
@@ -494,7 +499,10 @@
                         <div class="field-group full">
 
                             <label class="field-label">
+                                {% blocktrans %}
                                 Legal Name
+                                {% endblocktrans %}
+
                                 <span class="required">*</span>
                             </label>
 
@@ -509,7 +517,7 @@
                         <div class="field-group full">
 
                             <label class="field-label">
-                                Phone
+                               {% trans "Phone" %}
                                 <span class="required">*</span>
                             </label>
 
@@ -530,7 +538,7 @@
                         <div class="field-group">
 
                             <label class="field-label">
-                                Nationality
+                                {% trans "Nationality" %}
                                 <span class="required">*</span>
                             </label>
 
@@ -545,7 +553,7 @@
                         <div class="field-group">
 
                             <label class="field-label">
-                                Gender
+                                {% trans "Gender" %}
                                 <span class="required">*</span>
                             </label>
 
@@ -569,7 +577,7 @@
                     type="submit"
                     class="submit-btn"
                 >
-                    Complete Profile
+                   {% trans "Complete Profile" %}
                 </button>
 
             </div>

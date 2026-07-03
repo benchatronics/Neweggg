@@ -8,6 +8,29 @@ from django.shortcuts import render, redirect
 def home(request):
     return render(request, "home.html")
 
+def csrf_failure(
+
+    request,
+
+    reason="",
+
+):
+
+    return render(
+
+        request,
+
+        "errors/403.html",
+
+        {
+
+            "reason": reason,
+
+        },
+
+        status=403,
+
+    )
 
 
 @login_required

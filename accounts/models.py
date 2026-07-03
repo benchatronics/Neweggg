@@ -577,3 +577,62 @@ class CustomerProfile(models.Model):
             self.account_status == 'active'
 
         )
+
+
+
+# =========================================================
+# IMPERSONATION LOG
+# =========================================================
+
+class ImpersonationLog(models.Model):
+
+    admin = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="impersonations_started",
+    )
+
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="impersonated_sessions",
+    )
+
+    started_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    ended_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    ip_address = models.GenericIPAddressField(
+        null=True,
+        blank=True,
+    )
+
+    user_agent = models.TextField(
+        blank=True,
+        null=True,
+    )
+
+    active = models.BooleanField(
+        default=True
+    )
+
+    class Meta:
+
+        ordering = [
+            "-started_at"
+        ]
+
+    def __str__(self):
+
+        return (
+
+            f"{self.admin} → "
+
+            f"{self.customer}"
+
+        )

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-29 04:22+0000\n"
+"POT-Creation-Date: 2026-07-02 11:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,100 +17,94 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: Newegg/languages.py:4
-msgid "English"
-msgstr "Anglais"
+#: templates/accounts/language_settings.html:113
+msgid "Language"
+msgstr "Langue"
 
-#: Newegg/languages.py:5
-msgid "French"
-msgstr "Français"
-
-#: Newegg/languages.py:6
-msgid "German"
-msgstr "Allemand"
-
-#: Newegg/languages.py:7
-msgid "Spanish"
-msgstr "Espagnol"
-
-#: Newegg/languages.py:8
-msgid "Arabic"
-msgstr "arabe"
-
-#: Newegg/languages.py:9
-msgid "Portuguese"
-msgstr "portugais"
-
-#: Newegg/languages.py:10
-msgid "Italian"
-msgstr "italien"
-
-#: Newegg/languages.py:11
-msgid "Yoruba"
-msgstr "Yorouba"
-
-#: Newegg/languages.py:12
-msgid "Igbo"
-msgstr "Igbo"
-
-#: Newegg/languages.py:13
-msgid "Hausa"
-msgstr "Haoussa"
-
-#: templates/staff/marketplace.html:368
+#: templates/staff/marketplace.html:870
 msgid "Category"
 msgstr "Catégorie"
 
-#: templates/staff/marketplace.html:377
+#: templates/staff/marketplace.html:879
 msgid "All Categories"
 msgstr "Toutes les catégories"
 
-#: templates/staff/marketplace.html:401
+#: templates/staff/marketplace.html:903
 msgid "Price"
 msgstr "Prix"
 
-#: templates/staff/marketplace.html:410
+#: templates/staff/marketplace.html:912
 msgid "All Prices"
 msgstr "Tous les prix"
 
-#: templates/staff/marketplace.html:419
+#: templates/staff/marketplace.html:921
 msgid "$0 - $500"
 msgstr "0 $ - 500 $"
 
-#: templates/staff/marketplace.html:428
+#: templates/staff/marketplace.html:930
 msgid "$500 - $1000"
 msgstr "500 $ - 1 000 $"
 
-#: templates/staff/marketplace.html:437
+#: templates/staff/marketplace.html:939
 msgid "$1000+"
 msgstr "1 000 $+"
 
-#: templates/staff/marketplace.html:498
+#: templates/staff/marketplace.html:1010
 #, python-format
 msgid "By %(store_name)s"
 msgstr "Par %(store_name)s"
 
-#: templates/staff/marketplace.html:582 templates/staff/marketplace.html:984
-#: templates/staff/marketplace.html:1021 templates/staff/marketplace.html:1061
+#: templates/staff/marketplace.html:1094 templates/staff/marketplace.html:1522
+#: templates/staff/marketplace.html:1559 templates/staff/marketplace.html:1599
 msgid "Add to cart"
 msgstr "Ajouter au panier"
 
-#: templates/staff/marketplace.html:596
+#: templates/staff/marketplace.html:1108
 msgid "No products found."
 msgstr "Aucun produit trouvé."
 
-#: templates/staff/marketplace.html:823
+#: templates/staff/marketplace.html:1361
 msgid "Adding..."
 msgstr "Ajout..."
 
-#: templates/staff/marketplace.html:934
+#: templates/staff/marketplace.html:1472
 msgid "Invalid JSON Response:"
 msgstr "Réponse JSON invalide :"
 
-#: templates/staff/marketplace.html:974
+#: templates/staff/marketplace.html:1512
 msgid "Added ✓"
 msgstr "Ajouté ✓"
 
-#: templates/staff/marketplace.html:1041
+#: templates/staff/marketplace.html:1579
 msgid "JS ERROR:"
 msgstr "ERREUR JS :"
+
+#~ msgid "English"
+#~ msgstr "Anglais"
+
+#~ msgid "French"
+#~ msgstr "Français"
+
+#~ msgid "German"
+#~ msgstr "Allemand"
+
+#~ msgid "Spanish"
+#~ msgstr "Espagnol"
+
+#~ msgid "Arabic"
+#~ msgstr "arabe"
+
+#~ msgid "Portuguese"
+#~ msgstr "portugais"
+
+#~ msgid "Italian"
+#~ msgstr "italien"
+
+#~ msgid "Yoruba"
+#~ msgstr "Yorouba"
+
+#~ msgid "Igbo"
+#~ msgstr "Igbo"
+
+#~ msgid "Hausa"
+#~ msgstr "Haoussa"

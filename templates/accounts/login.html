@@ -1,10 +1,11 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login</title>
+    <title>{% trans "Login" %}</title>
 
     <style>
         /* =========================
@@ -633,8 +634,8 @@
 
             <!-- Main welcome text -->
             <div class="welcome-copy">
-                <h1>Welcome<br />Back</h1>
-                <p>Enter your account info</p>
+                <h1>{% trans "Welcome" %}<br /> {% trans "Back" %}</h1>
+                <p>{% trans "Enter your account info" %}</p>
             </div>
 
             <!-- Happy shoppers image -->
@@ -650,16 +651,16 @@
             <div class="form-wrap">
                 <!-- Sign up / login tabs -->
                 <nav class="tabs" aria-label="Authentication navigation">
-                    <a href="{% url 'accounts:signup' %}" class="tab-link">Sign Up</a>
-                    <a href="{% url 'accounts:login' %}" class="tab-link active">Login</a>
+                    <a href="{% url 'accounts:signup' %}" class="tab-link">{% trans "Sign Up" %}</a>
+                    <a href="{% url 'accounts:login' %}" class="tab-link active">{% trans "Login" %}</a>
                 </nav>
 
-                <h2 class="form-title">Login your account</h2>
+                <h2 class="form-title">{% trans "Login your account" %}</h2>
 
                 <!-- Email / phone login switch -->
                 <div class="login-switch" aria-label="Login method switch">
-                    <button type="button" class="switch-btn active" data-login-tab="email">Email</button>
-                    <button type="button" class="switch-btn" data-login-tab="phone">Phone</button>
+                    <button type="button" class="switch-btn active" data-login-tab="email">{% trans "Email" %}</button>
+                    <button type="button" class="switch-btn" data-login-tab="phone">{% trans "Phone" %}</button>
                 </div>
 
                 {% if messages %}
@@ -683,7 +684,7 @@
 
                     <div class="field-group">
                         <label class="field-label" for="id_identifier_email">
-                            Email <span class="required">*</span>
+                           {% trans "Email" %} <span class="required">*</span>
                         </label>
 
                         <input
@@ -703,7 +704,7 @@
 
                     <div class="field-group">
                         <label class="field-label" for="id_password_email">
-                            Password <span class="required">*</span>
+                            {% trans "Password" %} <span class="required">*</span>
                         </label>
 
                         <div class="password-wrap">
@@ -736,8 +737,8 @@
                         {% endfor %}
                     </div>
 
-                    <button type="submit" class="submit-btn">Login</button>
-                    <a href="{% url 'accounts:password_reset' %}" class="forgot-password">Forgotten Password?</a>
+                    <button type="submit" class="submit-btn">{% trans "Login" %}</button>
+                    <a href="{% url 'accounts:password_reset' %}" class="forgot-password">{% blocktrans %} Forgotten Password? {% endblocktrans %}</a>
                 </form>
 
                 <!-- PHONE LOGIN FORM -->
@@ -748,13 +749,13 @@
 
                     <div class="field-group">
                         <label class="field-label" for="id_phone_login">
-                            Phone <span class="required">*</span>
+                            {% trans "Phone" %} <span class="required">*</span>
                         </label>
 
                         <div class="phone-row">
                             <select id="id_login_country_code" aria-label="Country code">
                                 {% for value, label in form.country_code.field.choices %}
-                                    <option value="{{ value }}" {% if form.country_code.value == value or value == "+49" %}selected{% endif %}>
+                                    <option value="{{ value }}" {% if form.country_code.value == value or value == "+49" %} {% trans "selected" %} {% endif %}>
                                         {{ label }}
                                     </option>
                                 {% endfor %}
@@ -775,7 +776,7 @@
 
                     <div class="field-group">
                         <label class="field-label" for="id_password_phone">
-                            Password <span class="required">*</span>
+                            {% trans "Password" %}<span class="required">*</span>
                         </label>
 
                         <div class="password-wrap">
@@ -808,8 +809,8 @@
                         {% endfor %}
                     </div>
 
-                    <button type="submit" class="submit-btn">Login</button>
-                    <a href="{% url 'accounts:password_reset' %}" class="forgot-password">Forgotten Password?</a>
+                    <button type="submit" class="submit-btn">{% trans "Login" %}</button>
+                    <a href="{% url 'accounts:password_reset' %}" class="forgot-password">{% trans "Forgotten Password?" %}</a>
                 </form>
             </div>
         </section>

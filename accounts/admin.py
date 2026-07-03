@@ -204,6 +204,8 @@ class CustomerProfileAdmin(
 
         "reset_password_link",
 
+        "impersonate_link",
+
         "created_at",
 
     )
@@ -476,6 +478,32 @@ class CustomerProfileAdmin(
 
         )
 
+
+    @admin.display(description="Login As")
+    def impersonate_link(self, obj):
+        if obj.user.is_superuser:
+            return "-"
+
+        url = reverse(
+            "admin:accounts_customerprofile_impersonate",
+            args=[obj.pk],
+            )
+        return format_html(
+
+        '<a class="button" '
+        'style="background:#f58220;'
+        'color:white;'
+        'padding:6px 12px;'
+        'border-radius:5px;'
+        'text-decoration:none;" '
+        'href="{}">'
+        'Impersonate'
+        '</a>',
+
+        url,
+
+    )
+
     # =====================================================
     # RESTRICT STAFF VISIBILITY
     # =====================================================
@@ -560,6 +588,12 @@ class CustomerProfileAdmin(
         urls = super().get_urls()
 
         custom_urls = [
+
+            path("<int:profile_id>/impersonate/", self.admin_site.admin_view(
+                self.impersonate_customer
+                ),
+                name="accounts_customerprofile_impersonate",
+                ),
 
             path(
 
@@ -727,3 +761,34 @@ class CustomerProfileAdmin(
             context,
 
         )
+
+    # =====================================================
+    # IMPERSONATE CUSTOMER
+    # =====================================================
+
+    def impersonate_customer(self, request, profile_id,):
+        profile = self.get_object( request, profile_id,)
+
+        if profile is None:
+            messages.error(request, "Customer profile not found.",)
+            return redirect(
+
+        "admin:accounts_customerprofile_changelist",
+
+    )
+
+        if not request.user.is_superuser:
+            messages.error( request,
+
+        "Only superusers can impersonate customers.",)
+            return redirect(
+
+        "admin:accounts_customerprofile_changelist",
+
+    )
+
+        return redirect( reverse( "accounts:start_impersonation",
+
+        args=[profile.user.id],)
+        )
+

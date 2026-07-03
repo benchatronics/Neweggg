@@ -8,6 +8,50 @@
   <title>{% block title %}Dashboard Base{% endblock %}</title>
 
   <style>
+
+  /* impersonatoon */
+  .impersonation-banner{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:99999;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#dc2626;
+
+    color:#fff;
+
+    padding:14px 24px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+.impersonation-banner a{
+
+    color:#fff;
+
+    text-decoration:none;
+
+    background:#111;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+}
+
+
+
     * {
       margin: 0;
       padding: 0;
@@ -924,6 +968,8 @@
 </head>
 
 <body>
+
+    {% include "accounts/includes/impersonation_banner.html" %}
 
 
 <div class="dashboard-page">
