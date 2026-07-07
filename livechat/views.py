@@ -176,7 +176,7 @@ def test_email(request):
         "Email system working.",
         settings.DEFAULT_FROM_EMAIL,
         [
-            "bechatronics@gmail.com"
+            "mail.negofficial@gmail.com"
         ],
         fail_silently=False,
     )
@@ -582,7 +582,7 @@ Open dashboard to reply.
             body,
             settings.DEFAULT_FROM_EMAIL,
             [
-                "bechatronics@gmail.com"
+                "mail.negofficial@gmail.com"
             ],
             fail_silently=True,
         )
