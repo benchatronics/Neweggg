@@ -1,112 +1,276 @@
-
 import random
 from decimal import Decimal
+
 from django.core.management.base import BaseCommand
-from newegg_app.warehouse_store_model import WarehouseCategory, WarehouseProduct
+
+from newegg_app.warehouse_store_model import (
+    WarehouseCategory,
+    WarehouseProduct,
+)
+
+
+# =====================================================
+# ADD YOUR PRODUCTS HERE
+# =====================================================
 
 PRODUCTS = [
-    {"category":"Clothing","name":"Men's Cotton Polo Shirt","price":39.99},
-    {"category":"Clothing","name":"Women's Slim Fit Jeans","price":59.99},
-    {"category":"Clothing","name":"Men's Business Suit","price":249.99},
-    {"category":"Clothing","name":"Women's Floral Maxi Dress","price":79.99},
-    {"category":"Clothing","name":"Unisex Hooded Sweatshirt","price":54.99},
 
-    {"category":"Sneakers","name":"Nike Air Zoom Pegasus 41","price":140.00},
-    {"category":"Sneakers","name":"Adidas Ultraboost Light","price":190.00},
-    {"category":"Sneakers","name":"Puma RS-X Heritage","price":110.00},
-    {"category":"Sneakers","name":"New Balance 990v6","price":200.00},
+# ==========================
+# BABY
+# ==========================
 
-    {"category":"Bag","name":"Leather Laptop Backpack","price":99.99},
-    {"category":"Bag","name":"Women's Designer Handbag","price":149.99},
-    {"category":"Bag","name":"Travel Duffel Bag","price":79.99},
+{"category":"Baby","name":"Baby Travel Stroller","price":249.99},
+{"category":"Baby","name":"Baby Car Seat","price":199.99},
+{"category":"Baby","name":"Electric Baby Bottle Warmer","price":49.99},
+{"category":"Baby","name":"Baby Diaper Backpack","price":69.99},
+{"category":"Baby","name":"Baby Safety Playpen","price":159.99},
 
-    {"category":"Beauty","name":"Vitamin C Brightening Serum","price":24.99},
-    {"category":"Beauty","name":"Hydrating Face Moisturizer","price":19.99},
-    {"category":"Beauty","name":"Matte Liquid Lipstick Set","price":34.99},
-    {"category":"Beauty","name":"Gentle Facial Cleanser","price":18.99},
+# ==========================
+# TOYS
+# ==========================
 
-    {"category":"Perfume","name":"Dior Sauvage Eau de Parfum 100ml","price":145.00},
-    {"category":"Perfume","name":"Bleu de Chanel Parfum 100ml","price":160.00},
-    {"category":"Perfume","name":"Versace Eros Flame 100ml","price":120.00},
+{"category":"Toys","name":"LEGO City Police Station","price":109.99},
+{"category":"Toys","name":"Remote Control Monster Truck","price":89.99},
+{"category":"Toys","name":"Educational Alphabet Blocks","price":29.99},
+{"category":"Toys","name":"Kids Kitchen Play Set","price":79.99},
+{"category":"Toys","name":"Electric Ride-On Car","price":329.99},
 
-    {"category":"Jewelry","name":"18K Gold Chain Necklace","price":599.99},
-    {"category":"Jewelry","name":"Sterling Silver Bracelet","price":99.99},
-    {"category":"Jewelry","name":"Diamond Stud Earrings","price":899.99},
-    {"category":"Jewelry","name":"Rose Gold Engagement Ring","price":1299.99},
+# ==========================
+# TOOLS
+# ==========================
 
-    {"category":"Sporting Goods","name":"Wilson Professional Football","price":39.99},
-    {"category":"Sporting Goods","name":"Spalding Basketball","price":34.99},
-    {"category":"Sporting Goods","name":"Bowflex Adjustable Dumbbell Set","price":349.99},
-    {"category":"Sporting Goods","name":"Premium Yoga Mat","price":29.99},
+{"category":"Tools","name":"DeWalt Cordless Drill Kit","price":189.99},
+{"category":"Tools","name":"Stanley 150-Piece Tool Set","price":129.99},
+{"category":"Tools","name":"Bosch Laser Distance Meter","price":99.99},
+{"category":"Tools","name":"Heavy Duty Hydraulic Jack","price":149.99},
+{"category":"Tools","name":"Adjustable Wrench Set","price":59.99},
 
-    {"category":"Food","name":"Organic Honey 1kg","price":17.99},
-    {"category":"Food","name":"Premium Arabica Coffee Beans 1kg","price":22.99},
-    {"category":"Food","name":"Extra Virgin Olive Oil 1L","price":19.99},
-    {"category":"Food","name":"Basmati Rice 5kg","price":27.99},
+# ==========================
+# AUTOMOTIVE
+# ==========================
 
-    {"category":"Dogs","name":"Premium Dry Dog Food 15kg","price":64.99},
-    {"category":"Dogs","name":"Orthopedic Dog Bed","price":79.99},
-    {"category":"Dogs","name":"Adjustable Dog Harness","price":24.99},
-    {"category":"Dogs","name":"Stainless Steel Dog Bowl Set","price":17.99},
-    {"category":"Dogs","name":"Interactive Dog Chew Toy","price":14.99},
+{"category":"Automotive","name":"Portable Car Jump Starter","price":139.99},
+{"category":"Automotive","name":"Digital Tire Inflator","price":49.99},
+{"category":"Automotive","name":"Car Vacuum Cleaner","price":59.99},
+{"category":"Automotive","name":"Wireless Car Phone Holder","price":29.99},
+{"category":"Automotive","name":"Dash Camera 4K","price":179.99},
 
-    {"category":"Cap","name":"Classic Baseball Cap","price":19.99},
-    {"category":"Cap","name":"Snapback Street Cap","price":24.99},
-    {"category":"Cap","name":"Sports Running Cap","price":18.99},
-    {"category":"Cap","name":"Outdoor Sun Protection Cap","price":21.99},
+# ==========================
+# SMART HOME
+# ==========================
 
-    {"category":"Home & Office","name":"Executive Filing Cabinet","price":249.99},
-    {"category":"Home & Office","name":"LED Study Desk Lamp","price":44.99},
+{"category":"Smart Home","name":"Google Nest Hub","price":129.99},
+{"category":"Smart Home","name":"Amazon Echo Show 8","price":149.99},
+{"category":"Smart Home","name":"Smart WiFi Light Bulb Pack","price":39.99},
+{"category":"Smart Home","name":"Smart Door Lock","price":249.99},
+{"category":"Smart Home","name":"Smart Video Doorbell","price":199.99},
 
-    {"category":"Appliances","name":"Electric Rice Cooker","price":79.99},
-    {"category":"Appliances","name":"Stainless Steel Electric Kettle","price":49.99},
-    {"category":"Appliances","name":"Robot Vacuum Cleaner","price":399.99},
+# ==========================
+# AUDIO
+# ==========================
 
-    {"category":"Computer","name":"Logitech MX Keys S Keyboard","price":109.99},
-    {"category":"Computer","name":"Dell UltraSharp 27 Inch IPS Monitor","price":329.99},
+{"category":"Audio","name":"Bose QuietComfort Ultra Headphones","price":429.99},
+{"category":"Audio","name":"Marshall Acton III Speaker","price":299.99},
+{"category":"Audio","name":"Audio-Technica AT2020 Microphone","price":119.99},
+{"category":"Audio","name":"Focusrite Scarlett Solo","price":149.99},
+{"category":"Audio","name":"JBL PartyBox Club 120","price":549.99},
 
-    {"category":"Electronics","name":"Anker Nebula Capsule 3 Projector","price":499.99},
+# ==========================
+# KITCHEN
+# ==========================
 
-    {"category":"Gaming","name":"SteelSeries Arctis Nova 7 Gaming Headset","price":179.99},
+{"category":"Kitchen","name":"KitchenAid Food Processor","price":249.99},
+{"category":"Kitchen","name":"Nespresso Vertuo Coffee Machine","price":229.99},
+{"category":"Kitchen","name":"Chef Knife 8 Inch","price":89.99},
+{"category":"Kitchen","name":"Non-Stick Cookware Set","price":179.99},
+{"category":"Kitchen","name":"Digital Kitchen Scale","price":39.99},
 
-    {"category":"Watch","name":"Citizen Eco-Drive Chronograph","price":375.00},
+# ==========================
+# OUTDOOR
+# ==========================
+
+{"category":"Outdoor","name":"Camping Sleeping Bag","price":89.99},
+{"category":"Outdoor","name":"Portable Camping Stove","price":79.99},
+{"category":"Outdoor","name":"4-Person Camping Tent","price":249.99},
+{"category":"Outdoor","name":"Rechargeable Camping Lantern","price":44.99},
+{"category":"Outdoor","name":"Foldable Camping Chair","price":59.99},
+
+# ==========================
+# GARDEN
+# ==========================
+
+{"category":"Garden","name":"Electric Lawn Mower","price":399.99},
+{"category":"Garden","name":"Garden Hose 50ft","price":49.99},
+{"category":"Garden","name":"Pressure Washer","price":299.99},
+{"category":"Garden","name":"Cordless Leaf Blower","price":179.99},
+{"category":"Garden","name":"Garden Tool Kit","price":69.99},
+
+# ==========================
+# OFFICE
+# ==========================
+
+{"category":"Office","name":"HP Color LaserJet Printer","price":449.99},
+{"category":"Office","name":"Paper Shredder","price":99.99},
+{"category":"Office","name":"Conference Webcam 4K","price":199.99},
+{"category":"Office","name":"Adjustable Laptop Stand","price":59.99},
+{"category":"Office","name":"Wireless Presentation Clicker","price":39.99},
+
 ]
-class Command(BaseCommand):
-    help = "Seed 50 warehouse products"
 
-    def handle(self,*args,**kwargs):
+# =====================================================
+# SEED COMMAND
+# =====================================================
+
+class Command(BaseCommand):
+    help = "Seed warehouse products"
+
+    def handle(self, *args, **kwargs):
+
         created = 0
+        skipped = 0
+
         for item in PRODUCTS:
-            category,_ = WarehouseCategory.objects.get_or_create(
-                name=item["category"]
+
+            # -----------------------------------------
+            # Category
+            # -----------------------------------------
+
+            category, _ = WarehouseCategory.objects.get_or_create(
+                name=item["category"],
+                defaults={
+                    "is_active": True,
+                },
             )
 
             name = item["name"]
-            if WarehouseProduct.objects.filter(name=name).exists():
+
+            # -----------------------------------------
+            # Skip duplicate products
+            # -----------------------------------------
+
+            if WarehouseProduct.objects.filter(
+                name=name,
+                category=category,
+            ).exists():
+
+                skipped += 1
                 continue
+
+            # -----------------------------------------
+            # Pricing
+            # -----------------------------------------
 
             price = Decimal(str(item["price"]))
 
-            WarehouseProduct.objects.create(
-                category=category,
-                name=name,
-                description=f"Premium {name} with excellent quality and durability.",
-                price=price,
-                old_price=price + Decimal(random.randint(10,100)),
-                estimated_profit=(price * Decimal("0.15")).quantize(Decimal("0.01")),
-                estimated_shipping_fee=Decimal(random.randint(5,30)),
-                estimated_processing_fee=Decimal(random.randint(1,10)),
-                rating=Decimal(str(round(random.uniform(4.0,5.0),1))),
-                rating_count=random.randint(5,500),
-                warehouse_stock=random.randint(10,200),
-                import_count=random.randint(0,100),
-                order_count=random.randint(0,50),
-                is_active=True,
-                is_featured=random.choice([True,False]),
-                admin_note="Seed Batch 3",
+            old_price = (
+                price * Decimal("1.20")
+            ).quantize(
+                Decimal("0.01")
             )
+
+            estimated_profit = (
+                price * Decimal("0.15")
+            ).quantize(
+                Decimal("0.01")
+            )
+
+            estimated_shipping_fee = Decimal(
+                random.randint(5, 30)
+            )
+
+            estimated_processing_fee = Decimal(
+                random.randint(1, 10)
+            )
+
+            # -----------------------------------------
+            # Create Product
+            # -----------------------------------------
+
+            WarehouseProduct.objects.create(
+
+                category=category,
+
+                name=name,
+
+                description=(
+                    f"Premium {name} "
+                    "with excellent quality, "
+                    "durability and reliable performance."
+                ),
+
+                price=price,
+
+                old_price=old_price,
+
+                estimated_profit=estimated_profit,
+
+                estimated_shipping_fee=estimated_shipping_fee,
+
+                estimated_processing_fee=estimated_processing_fee,
+
+                rating=Decimal(
+                    str(
+                        round(
+                            random.uniform(4.0, 5.0),
+                            1,
+                        )
+                    )
+                ),
+
+                rating_count=random.randint(
+                    20,
+                    800,
+                ),
+
+                warehouse_stock=random.randint(
+                    20,
+                    300,
+                ),
+
+                import_count=random.randint(
+                    0,
+                    150,
+                ),
+
+                order_count=random.randint(
+                    0,
+                    80,
+                ),
+
+                is_active=True,
+
+                is_featured=random.choice(
+                    [True, False]
+                ),
+
+                admin_note="Seed Batch",
+
+            )
+
             created += 1
 
+        # =====================================================
+        # RESULT
+        # =====================================================
+
+        self.stdout.write("")
+
         self.stdout.write(
-            self.style.SUCCESS(f"Added {created} products.")
+            self.style.SUCCESS(
+                f"✓ Added: {created} products"
+            )
         )
+
+        self.stdout.write(
+            self.style.WARNING(
+                f"✓ Skipped: {skipped} duplicate products"
+            )
+        )
+
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"✓ Total Warehouse Products: {WarehouseProduct.objects.count()}"
+            )
+        )
+
+        self.stdout.write("")
