@@ -1,103 +1,112 @@
 
-"""
-seed_products.py
-
-PLACE THIS FILE IN:
-newegg_app/management/commands/seed_products.py
-
-NOTE:
-This is a TEMPLATE that demonstrates the management command structure.
-Replace PRODUCT_NAMES with as many names as you like (200+).
-Each execution ADDS new products only. Existing products are never deleted.
-"""
-
 import random
 from decimal import Decimal
 from django.core.management.base import BaseCommand
-from django.utils.text import slugify
+from newegg_app.warehouse_store_model import WarehouseCategory, WarehouseProduct
 
-from newegg_app.warehouse_store_model import (
-    WarehouseCategory,
-    WarehouseProduct,
-)
+PRODUCTS = [
+    {"category":"Clothing","name":"Men's Cotton Polo Shirt","price":39.99},
+    {"category":"Clothing","name":"Women's Slim Fit Jeans","price":59.99},
+    {"category":"Clothing","name":"Men's Business Suit","price":249.99},
+    {"category":"Clothing","name":"Women's Floral Maxi Dress","price":79.99},
+    {"category":"Clothing","name":"Unisex Hooded Sweatshirt","price":54.99},
 
-PRODUCT_NAMES = [
-    "Apple iPhone 17 Pro Max",
-    "Samsung Galaxy S25 Ultra",
-    "Google Pixel 10 Pro",
-    "OnePlus 14",
-    "Nothing Phone 4",
-    "Xiaomi Redmi Note 15 Pro",
-    "MacBook Air M5",
-    "Dell XPS 15 OLED",
-    "Lenovo Legion Pro 7",
-    "ASUS ROG Strix G18",
-    "Apple Watch Ultra 3",
-    "Sony WH-1000XM6",
-    "Canon EOS R8",
-    "Nintendo Switch OLED",
-    "PlayStation 5 Slim",
-    "Xbox Series X",
-    "LG OLED Smart TV",
-    "Air Fryer XL",
-    "Executive Office Chair",
-    "Premium Backpack",
+    {"category":"Sneakers","name":"Nike Air Zoom Pegasus 41","price":140.00},
+    {"category":"Sneakers","name":"Adidas Ultraboost Light","price":190.00},
+    {"category":"Sneakers","name":"Puma RS-X Heritage","price":110.00},
+    {"category":"Sneakers","name":"New Balance 990v6","price":200.00},
+
+    {"category":"Bag","name":"Leather Laptop Backpack","price":99.99},
+    {"category":"Bag","name":"Women's Designer Handbag","price":149.99},
+    {"category":"Bag","name":"Travel Duffel Bag","price":79.99},
+
+    {"category":"Beauty","name":"Vitamin C Brightening Serum","price":24.99},
+    {"category":"Beauty","name":"Hydrating Face Moisturizer","price":19.99},
+    {"category":"Beauty","name":"Matte Liquid Lipstick Set","price":34.99},
+    {"category":"Beauty","name":"Gentle Facial Cleanser","price":18.99},
+
+    {"category":"Perfume","name":"Dior Sauvage Eau de Parfum 100ml","price":145.00},
+    {"category":"Perfume","name":"Bleu de Chanel Parfum 100ml","price":160.00},
+    {"category":"Perfume","name":"Versace Eros Flame 100ml","price":120.00},
+
+    {"category":"Jewelry","name":"18K Gold Chain Necklace","price":599.99},
+    {"category":"Jewelry","name":"Sterling Silver Bracelet","price":99.99},
+    {"category":"Jewelry","name":"Diamond Stud Earrings","price":899.99},
+    {"category":"Jewelry","name":"Rose Gold Engagement Ring","price":1299.99},
+
+    {"category":"Sporting Goods","name":"Wilson Professional Football","price":39.99},
+    {"category":"Sporting Goods","name":"Spalding Basketball","price":34.99},
+    {"category":"Sporting Goods","name":"Bowflex Adjustable Dumbbell Set","price":349.99},
+    {"category":"Sporting Goods","name":"Premium Yoga Mat","price":29.99},
+
+    {"category":"Food","name":"Organic Honey 1kg","price":17.99},
+    {"category":"Food","name":"Premium Arabica Coffee Beans 1kg","price":22.99},
+    {"category":"Food","name":"Extra Virgin Olive Oil 1L","price":19.99},
+    {"category":"Food","name":"Basmati Rice 5kg","price":27.99},
+
+    {"category":"Dogs","name":"Premium Dry Dog Food 15kg","price":64.99},
+    {"category":"Dogs","name":"Orthopedic Dog Bed","price":79.99},
+    {"category":"Dogs","name":"Adjustable Dog Harness","price":24.99},
+    {"category":"Dogs","name":"Stainless Steel Dog Bowl Set","price":17.99},
+    {"category":"Dogs","name":"Interactive Dog Chew Toy","price":14.99},
+
+    {"category":"Cap","name":"Classic Baseball Cap","price":19.99},
+    {"category":"Cap","name":"Snapback Street Cap","price":24.99},
+    {"category":"Cap","name":"Sports Running Cap","price":18.99},
+    {"category":"Cap","name":"Outdoor Sun Protection Cap","price":21.99},
+
+    {"category":"Home & Office","name":"Executive Filing Cabinet","price":249.99},
+    {"category":"Home & Office","name":"LED Study Desk Lamp","price":44.99},
+
+    {"category":"Appliances","name":"Electric Rice Cooker","price":79.99},
+    {"category":"Appliances","name":"Stainless Steel Electric Kettle","price":49.99},
+    {"category":"Appliances","name":"Robot Vacuum Cleaner","price":399.99},
+
+    {"category":"Computer","name":"Logitech MX Keys S Keyboard","price":109.99},
+    {"category":"Computer","name":"Dell UltraSharp 27 Inch IPS Monitor","price":329.99},
+
+    {"category":"Electronics","name":"Anker Nebula Capsule 3 Projector","price":499.99},
+
+    {"category":"Gaming","name":"SteelSeries Arctis Nova 7 Gaming Headset","price":179.99},
+
+    {"category":"Watch","name":"Citizen Eco-Drive Chronograph","price":375.00},
 ]
-
-LOREM = (
-    "Premium quality product with excellent build quality, "
-    "modern design and reliable performance."
-)
-
 class Command(BaseCommand):
-    help = "Add new warehouse products without deleting existing ones."
+    help = "Seed 50 warehouse products"
 
-    def handle(self, *args, **kwargs):
-        categories = list(WarehouseCategory.objects.all())
-
-        if not categories:
-            defaults = [
-                "Appliances","Bag","Beauty","Camera","Cap","Clothing",
-                "Computer","Dogs","Electronics","Food","Gaming",
-                "Home & Office","Jewelry","Laptop","Perfume",
-                "Phone","Sneakers","Sporting Goods","Tablet","Watch"
-            ]
-            for name in defaults:
-                categories.append(WarehouseCategory.objects.create(name=name))
-
+    def handle(self,*args,**kwargs):
         created = 0
+        for item in PRODUCTS:
+            category,_ = WarehouseCategory.objects.get_or_create(
+                name=item["category"]
+            )
 
-        for i in range(200):
-            base = PRODUCT_NAMES[i % len(PRODUCT_NAMES)]
-            name = f"{base} #{WarehouseProduct.objects.count()+1}"
-            slug = slugify(name)
+            name = item["name"]
+            if WarehouseProduct.objects.filter(name=name).exists():
+                continue
 
-            while WarehouseProduct.objects.filter(slug=slug).exists():
-                slug = f"{slug}-{random.randint(1000,9999)}"
-
-            price = Decimal(random.randint(50, 5000))
-            old_price = price + Decimal(random.randint(10, 500))
+            price = Decimal(str(item["price"]))
 
             WarehouseProduct.objects.create(
-                category=random.choice(categories),
+                category=category,
                 name=name,
-                slug=slug,
-                description=LOREM,
+                description=f"Premium {name} with excellent quality and durability.",
                 price=price,
-                old_price=old_price,
-                estimated_profit=Decimal(random.randint(10,300)),
-                estimated_shipping_fee=Decimal(random.randint(5,50)),
-                estimated_processing_fee=Decimal(random.randint(1,20)),
-                rating=Decimal(str(round(random.uniform(3.5,5.0),1))),
-                rating_count=random.randint(0,500),
-                warehouse_stock=random.randint(5,300),
+                old_price=price + Decimal(random.randint(10,100)),
+                estimated_profit=(price * Decimal("0.15")).quantize(Decimal("0.01")),
+                estimated_shipping_fee=Decimal(random.randint(5,30)),
+                estimated_processing_fee=Decimal(random.randint(1,10)),
+                rating=Decimal(str(round(random.uniform(4.0,5.0),1))),
+                rating_count=random.randint(5,500),
+                warehouse_stock=random.randint(10,200),
                 import_count=random.randint(0,100),
-                order_count=random.randint(0,100),
+                order_count=random.randint(0,50),
                 is_active=True,
-                is_featured=random.choice([True, False]),
+                is_featured=random.choice([True,False]),
+                admin_note="Seed Batch 3",
             )
             created += 1
 
         self.stdout.write(
-            self.style.SUCCESS(f"Added {created} new products successfully.")
+            self.style.SUCCESS(f"Added {created} products.")
         )
