@@ -501,13 +501,15 @@
     </div>
 
     <h3 class="product-name">
-        {{ product.name }}
+       <!-- {# {product.name} #}-->
     </h3>
 </a>
 
 
             {% else %}
+            <a class"product-link" href"{% url 'newegg_app:warehouse_product_detail' product.id %}">
               <img src="{% static 'newegg/images/product-placeholder.png' %}" class="product-image" alt="{{ product.name }}">
+            </a>
             {% endif %}
           </div>
 
