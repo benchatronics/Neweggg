@@ -8,6 +8,158 @@ from newegg_app.warehouse_store_model import (
     WarehouseProduct,
 )
 
+ADJECTIVES = [
+    "premium",
+    "high-performance",
+    "innovative",
+    "professional-grade",
+    "modern",
+    "advanced",
+    "reliable",
+    "top-quality",
+    "durable",
+    "efficient",
+]
+
+FEATURES = {
+    "Phone": [
+        "5G connectivity",
+        "AI-powered camera",
+        "long-lasting battery",
+        "fast charging",
+        "AMOLED display",
+        "high-speed processor",
+        "premium design",
+        "advanced security",
+        "smooth multitasking",
+        "crystal-clear photography",
+    ],
+
+    "Laptop": [
+        "powerful performance",
+        "lightweight chassis",
+        "fast SSD storage",
+        "long battery life",
+        "vibrant display",
+        "efficient cooling",
+        "premium keyboard",
+        "multitasking capability",
+        "business productivity",
+        "creative workflows",
+    ],
+
+    "Camera": [
+        "professional image quality",
+        "fast autofocus",
+        "4K video recording",
+        "low-light photography",
+        "high-resolution sensor",
+        "advanced stabilization",
+        "creative shooting modes",
+    ],
+
+    "Gaming": [
+        "ultra-low latency",
+        "immersive gameplay",
+        "RGB lighting",
+        "competitive performance",
+        "ergonomic comfort",
+        "high precision",
+    ],
+
+    "Computer": [
+        "high-speed performance",
+        "excellent reliability",
+        "efficient multitasking",
+        "next-generation technology",
+        "optimized productivity",
+    ],
+
+    "Electronics": [
+        "energy efficiency",
+        "smart functionality",
+        "compact design",
+        "advanced connectivity",
+        "premium build quality",
+    ],
+
+    "Appliances": [
+        "energy-saving operation",
+        "quiet performance",
+        "smart controls",
+        "easy maintenance",
+        "modern technology",
+    ],
+
+    "Beauty": [
+        "skin nourishment",
+        "hydrating formula",
+        "professional skincare",
+        "healthy glow",
+        "daily protection",
+    ],
+
+    "Perfume": [
+        "long-lasting fragrance",
+        "luxurious aroma",
+        "fresh citrus notes",
+        "woody undertones",
+        "elegant scent",
+    ],
+
+    "Jewelry": [
+        "fine craftsmanship",
+        "luxury finish",
+        "timeless elegance",
+        "premium materials",
+        "beautiful detailing",
+    ],
+
+    "Clothing": [
+        "comfortable fabric",
+        "breathable material",
+        "modern styling",
+        "perfect fit",
+        "all-day comfort",
+    ],
+
+    "Sneakers": [
+        "responsive cushioning",
+        "breathable mesh",
+        "excellent grip",
+        "lightweight comfort",
+        "sport-inspired design",
+    ],
+
+    "Home & Office": [
+        "modern appearance",
+        "space-saving design",
+        "durable construction",
+        "practical functionality",
+    ],
+
+    "Food": [
+        "premium ingredients",
+        "rich flavour",
+        "carefully selected quality",
+        "healthy nutrition",
+    ],
+
+    "Dogs": [
+        "pet comfort",
+        "durable materials",
+        "safe design",
+        "daily convenience",
+    ],
+
+    "Watch": [
+        "fitness tracking",
+        "health monitoring",
+        "premium craftsmanship",
+        "smart connectivity",
+        "long battery life",
+    ],
+}
 
 # =====================================================
 # ADD YOUR PRODUCTS HERE
@@ -16,104 +168,196 @@ from newegg_app.warehouse_store_model import (
 PRODUCTS = [
 
 # ==========================
-# BABY
+# PHONES
 # ==========================
 
-{"category":"Baby","name":"Baby Travel Stroller","price":249.99},
-{"category":"Baby","name":"Baby Car Seat","price":199.99},
-{"category":"Baby","name":"Electric Baby Bottle Warmer","price":49.99},
-{"category":"Baby","name":"Baby Diaper Backpack","price":69.99},
-{"category":"Baby","name":"Baby Safety Playpen","price":159.99},
+{"category":"Phone","name":"Samsung Galaxy A56 5G","price":499.99},
+{"category":"Phone","name":"Apple iPhone 16 Plus 256GB","price":999.99},
+{"category":"Phone","name":"Google Pixel 9a","price":499.99},
+{"category":"Phone","name":"Honor Magic 7 Pro","price":1099.99},
+{"category":"Phone","name":"Motorola Edge 60 Pro","price":699.99},
 
 # ==========================
-# TOYS
+# LAPTOPS
 # ==========================
 
-{"category":"Toys","name":"LEGO City Police Station","price":109.99},
-{"category":"Toys","name":"Remote Control Monster Truck","price":89.99},
-{"category":"Toys","name":"Educational Alphabet Blocks","price":29.99},
-{"category":"Toys","name":"Kids Kitchen Play Set","price":79.99},
-{"category":"Toys","name":"Electric Ride-On Car","price":329.99},
+{"category":"Laptop","name":"Lenovo ThinkPad X1 Carbon Gen 13","price":1899.99},
+{"category":"Laptop","name":"HP EliteBook 840 G11","price":1649.99},
+{"category":"Laptop","name":"ASUS Zenbook 14 OLED","price":1399.99},
+{"category":"Laptop","name":"MSI Katana 17 Gaming Laptop","price":1599.99},
+{"category":"Laptop","name":"Acer Swift Go 14","price":999.99},
 
 # ==========================
-# TOOLS
+# WATCH
 # ==========================
 
-{"category":"Tools","name":"DeWalt Cordless Drill Kit","price":189.99},
-{"category":"Tools","name":"Stanley 150-Piece Tool Set","price":129.99},
-{"category":"Tools","name":"Bosch Laser Distance Meter","price":99.99},
-{"category":"Tools","name":"Heavy Duty Hydraulic Jack","price":149.99},
-{"category":"Tools","name":"Adjustable Wrench Set","price":59.99},
+{"category":"Watch","name":"Apple Watch Series 10 GPS","price":399.99},
+{"category":"Watch","name":"Samsung Galaxy Watch Ultra","price":649.99},
+{"category":"Watch","name":"Garmin Forerunner 965","price":599.99},
+{"category":"Watch","name":"Huawei Watch GT 5 Pro","price":349.99},
+{"category":"Watch","name":"Amazfit Balance Smartwatch","price":249.99},
 
 # ==========================
-# AUTOMOTIVE
+# CAMERA
 # ==========================
 
-{"category":"Automotive","name":"Portable Car Jump Starter","price":139.99},
-{"category":"Automotive","name":"Digital Tire Inflator","price":49.99},
-{"category":"Automotive","name":"Car Vacuum Cleaner","price":59.99},
-{"category":"Automotive","name":"Wireless Car Phone Holder","price":29.99},
-{"category":"Automotive","name":"Dash Camera 4K","price":179.99},
+{"category":"Camera","name":"Sony ZV-E10 II","price":999.99},
+{"category":"Camera","name":"Canon EOS R10","price":1099.99},
+{"category":"Camera","name":"Nikon Z50 II","price":999.99},
+{"category":"Camera","name":"DJI Osmo Pocket 3","price":519.99},
+{"category":"Camera","name":"GoPro HERO13 Black","price":399.99},
 
 # ==========================
-# SMART HOME
+# GAMING
 # ==========================
 
-{"category":"Smart Home","name":"Google Nest Hub","price":129.99},
-{"category":"Smart Home","name":"Amazon Echo Show 8","price":149.99},
-{"category":"Smart Home","name":"Smart WiFi Light Bulb Pack","price":39.99},
-{"category":"Smart Home","name":"Smart Door Lock","price":249.99},
-{"category":"Smart Home","name":"Smart Video Doorbell","price":199.99},
+{"category":"Gaming","name":"ASUS ROG Ally X","price":799.99},
+{"category":"Gaming","name":"PlayStation Portal","price":199.99},
+{"category":"Gaming","name":"Xbox Wireless Controller","price":59.99},
+{"category":"Gaming","name":"Logitech G923 Racing Wheel","price":349.99},
+{"category":"Gaming","name":"Razer Kishi Ultra","price":149.99},
 
 # ==========================
-# AUDIO
+# ELECTRONICS
 # ==========================
 
-{"category":"Audio","name":"Bose QuietComfort Ultra Headphones","price":429.99},
-{"category":"Audio","name":"Marshall Acton III Speaker","price":299.99},
-{"category":"Audio","name":"Audio-Technica AT2020 Microphone","price":119.99},
-{"category":"Audio","name":"Focusrite Scarlett Solo","price":149.99},
-{"category":"Audio","name":"JBL PartyBox Club 120","price":549.99},
+{"category":"Electronics","name":"Anker Prime Power Bank 27650mAh","price":179.99},
+{"category":"Electronics","name":"UGREEN Nexode 140W Charger","price":99.99},
+{"category":"Electronics","name":"Belkin MagSafe Charger","price":49.99},
+{"category":"Electronics","name":"Samsung T9 Portable SSD 2TB","price":229.99},
+{"category":"Electronics","name":"SanDisk Extreme Pro SDXC 256GB","price":79.99},
 
 # ==========================
-# KITCHEN
+# COMPUTER
 # ==========================
 
-{"category":"Kitchen","name":"KitchenAid Food Processor","price":249.99},
-{"category":"Kitchen","name":"Nespresso Vertuo Coffee Machine","price":229.99},
-{"category":"Kitchen","name":"Chef Knife 8 Inch","price":89.99},
-{"category":"Kitchen","name":"Non-Stick Cookware Set","price":179.99},
-{"category":"Kitchen","name":"Digital Kitchen Scale","price":39.99},
+{"category":"Computer","name":"Logitech MX Master 3S Mouse","price":99.99},
+{"category":"Computer","name":"Keychron K8 Pro Mechanical Keyboard","price":109.99},
+{"category":"Computer","name":"Dell WD22TB4 Thunderbolt Dock","price":299.99},
+{"category":"Computer","name":"Samsung Odyssey G5 32 Monitor","price":329.99},
+{"category":"Computer","name":"Crucial X10 Pro Portable SSD","price":169.99},
 
 # ==========================
-# OUTDOOR
+# HOME & OFFICE
 # ==========================
 
-{"category":"Outdoor","name":"Camping Sleeping Bag","price":89.99},
-{"category":"Outdoor","name":"Portable Camping Stove","price":79.99},
-{"category":"Outdoor","name":"4-Person Camping Tent","price":249.99},
-{"category":"Outdoor","name":"Rechargeable Camping Lantern","price":44.99},
-{"category":"Outdoor","name":"Foldable Camping Chair","price":59.99},
+{"category":"Home & Office","name":"Herman Miller Aeron Chair","price":1499.99},
+{"category":"Home & Office","name":"FlexiSpot Standing Desk E7","price":499.99},
+{"category":"Home & Office","name":"Brother ADS-1700W Scanner","price":299.99},
+{"category":"Home & Office","name":"Philips LED Desk Lamp","price":69.99},
+{"category":"Home & Office","name":"Steel Storage Cabinet","price":269.99},
 
 # ==========================
-# GARDEN
+# APPLIANCES
 # ==========================
 
-{"category":"Garden","name":"Electric Lawn Mower","price":399.99},
-{"category":"Garden","name":"Garden Hose 50ft","price":49.99},
-{"category":"Garden","name":"Pressure Washer","price":299.99},
-{"category":"Garden","name":"Cordless Leaf Blower","price":179.99},
-{"category":"Garden","name":"Garden Tool Kit","price":69.99},
+{"category":"Appliances","name":"Dyson V15 Detect Vacuum","price":749.99},
+{"category":"Appliances","name":"Shark FlexStyle Hair Dryer","price":299.99},
+{"category":"Appliances","name":"Breville Smart Oven Air Fryer","price":399.99},
+{"category":"Appliances","name":"Instant Pot Duo 8L","price":129.99},
+{"category":"Appliances","name":"Philips Air Purifier 3000i","price":349.99},
+
 
 # ==========================
-# OFFICE
+# PHONES
 # ==========================
 
-{"category":"Office","name":"HP Color LaserJet Printer","price":449.99},
-{"category":"Office","name":"Paper Shredder","price":99.99},
-{"category":"Office","name":"Conference Webcam 4K","price":199.99},
-{"category":"Office","name":"Adjustable Laptop Stand","price":59.99},
-{"category":"Office","name":"Wireless Presentation Clicker","price":39.99},
+{"category":"Phone","name":"OnePlus 13","price":899.99},
+{"category":"Phone","name":"Xiaomi 15 Ultra","price":1099.99},
+{"category":"Phone","name":"OPPO Find X8 Pro","price":999.99},
+{"category":"Phone","name":"Vivo X200 Pro","price":999.99},
+{"category":"Phone","name":"Nothing Phone 3","price":699.99},
+
+# ==========================
+# LAPTOPS
+# ==========================
+
+{"category":"Laptop","name":"Dell Inspiron 16 Plus","price":1299.99},
+{"category":"Laptop","name":"HP OMEN 16 Gaming Laptop","price":1599.99},
+{"category":"Laptop","name":"Lenovo Yoga 9i","price":1799.99},
+{"category":"Laptop","name":"ASUS Vivobook S15 OLED","price":1099.99},
+{"category":"Laptop","name":"Microsoft Surface Laptop 7","price":1499.99},
+
+# ==========================
+# TABLETS
+# ==========================
+
+{"category":"Tablet","name":"Apple iPad Air M3","price":699.99},
+{"category":"Tablet","name":"Samsung Galaxy Tab S10+","price":999.99},
+{"category":"Tablet","name":"OnePlus Pad 2","price":549.99},
+{"category":"Tablet","name":"HONOR MagicPad 2","price":649.99},
+{"category":"Tablet","name":"Lenovo Tab Plus","price":329.99},
+
+# ==========================
+# WATCHES
+# ==========================
+
+{"category":"Watch","name":"Garmin Instinct 3 Solar","price":499.99},
+{"category":"Watch","name":"COROS Pace Pro","price":349.99},
+{"category":"Watch","name":"Fitbit Sense 3","price":299.99},
+{"category":"Watch","name":"Suunto Race S","price":399.99},
+{"category":"Watch","name":"Casio Edifice ECB-2200","price":249.99},
+
+# ==========================
+# CAMERAS
+# ==========================
+
+{"category":"Camera","name":"Sony A6700 Mirrorless Camera","price":1499.99},
+{"category":"Camera","name":"Canon PowerShot V10","price":429.99},
+{"category":"Camera","name":"Insta360 X4 Action Camera","price":499.99},
+{"category":"Camera","name":"DJI Action 5 Pro","price":399.99},
+{"category":"Camera","name":"Fujifilm Instax Mini 99","price":199.99},
+
+# ==========================
+# GAMING
+# ==========================
+
+{"category":"Gaming","name":"SteelSeries Apex Pro Keyboard","price":199.99},
+{"category":"Gaming","name":"HyperX Cloud III Wireless","price":169.99},
+{"category":"Gaming","name":"Logitech G502 X Plus Mouse","price":159.99},
+{"category":"Gaming","name":"Elgato Stream Deck XL","price":249.99},
+{"category":"Gaming","name":"Nintendo Switch Pro Controller","price":69.99},
+
+# ==========================
+# ELECTRONICS
+# ==========================
+
+{"category":"Electronics","name":"Sony SRS-XG300 Speaker","price":299.99},
+{"category":"Electronics","name":"Apple AirPods 4 ANC","price":179.99},
+{"category":"Electronics","name":"Samsung Galaxy Buds3 Pro","price":249.99},
+{"category":"Electronics","name":"DJI Mic 2 Wireless Microphone","price":349.99},
+{"category":"Electronics","name":"EcoFlow River 2 Portable Power Station","price":249.99},
+
+# ==========================
+# COMPUTER
+# ==========================
+
+{"category":"Computer","name":"Kingston Fury Beast DDR5 32GB","price":149.99},
+{"category":"Computer","name":"Samsung 990 EVO Plus 2TB SSD","price":189.99},
+{"category":"Computer","name":"ASUS TUF RTX 5070 Graphics Card","price":699.99},
+{"category":"Computer","name":"AMD Ryzen 7 9800X3D Processor","price":479.99},
+{"category":"Computer","name":"MSI MAG B850 Tomahawk Motherboard","price":279.99},
+
+# ==========================
+# HOME & OFFICE
+# ==========================
+
+{"category":"Home & Office","name":"Ergonomic Mesh Office Chair","price":299.99},
+{"category":"Home & Office","name":"L-Shaped Computer Desk","price":249.99},
+{"category":"Home & Office","name":"Fireproof Document Safe","price":189.99},
+{"category":"Home & Office","name":"Adjustable Monitor Stand","price":69.99},
+{"category":"Home & Office","name":"Portable Whiteboard Easel","price":99.99},
+
+# ==========================
+# APPLIANCES
+# ==========================
+
+{"category":"Appliances","name":"Bosch Series 8 Dishwasher","price":1199.99},
+{"category":"Appliances","name":"LG InstaView Refrigerator","price":2499.99},
+{"category":"Appliances","name":"Samsung Bespoke AI Washer","price":1499.99},
+{"category":"Appliances","name":"Ninja Creami Ice Cream Maker","price":229.99},
+{"category":"Appliances","name":"KitchenAid Artisan Stand Mixer","price":449.99},
+
 
 ]
 
@@ -182,6 +426,30 @@ class Command(BaseCommand):
                 random.randint(1, 10)
             )
 
+            adjective = random.choice(ADJECTIVES)
+
+            features = FEATURES.get( category.name,
+            [
+                "excellent quality", "reliable performance"
+            ]
+            )
+            selected = random.sample(
+                features,
+                min(3, len(features))
+                )
+
+            description = (
+              f"The {name} is a {adjective} product designed for customers "
+              f"who value quality, durability and performance. "
+              f"It features {', '.join(selected)}, "
+              f"making it an excellent choice for everyday use. "
+              f"Manufactured with attention to detail and dependable materials, "
+              f"this product offers outstanding value, reliable operation "
+              f"and a modern user experience suitable for both personal "
+              f"and professional use."
+              )
+
+
             # -----------------------------------------
             # Create Product
             # -----------------------------------------
@@ -192,11 +460,7 @@ class Command(BaseCommand):
 
                 name=name,
 
-                description=(
-                    f"Premium {name} "
-                    "with excellent quality, "
-                    "durability and reliable performance."
-                ),
+                description=description,
 
                 price=price,
 
@@ -218,23 +482,23 @@ class Command(BaseCommand):
                 ),
 
                 rating_count=random.randint(
-                    20,
+                    100,
                     800,
                 ),
 
                 warehouse_stock=random.randint(
-                    20,
-                    300,
+                    5000,
+                    10000,
                 ),
 
                 import_count=random.randint(
-                    0,
-                    150,
+                    100,
+                    1000,
                 ),
 
                 order_count=random.randint(
-                    0,
-                    80,
+                    100,
+                    200,
                 ),
 
                 is_active=True,
@@ -274,3 +538,6 @@ class Command(BaseCommand):
         )
 
         self.stdout.write("")
+
+
+
