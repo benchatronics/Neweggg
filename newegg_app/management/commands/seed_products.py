@@ -167,512 +167,371 @@ FEATURES = {
 
 PRODUCTS = [
 
-
-# ==========================
-# PHONE
-# ==========================
-
-{"category":"Phone","name":"Google Pixel 10 XL","price":1099.99},
-{"category":"Phone","name":"Honor GT Pro","price":699.99},
-{"category":"Phone","name":"Realme GT Neo 7","price":579.99},
-{"category":"Phone","name":"Vivo iQOO 13","price":799.99},
-{"category":"Phone","name":"Nubia RedMagic Nova","price":899.99},
-
-# ==========================
-# LAPTOP
-# ==========================
-
-{"category":"Laptop","name":"Apple MacBook Pro M5 Max 16-inch","price":3899.99},
-{"category":"Laptop","name":"ASUS ROG Zephyrus G16","price":2599.99},
-{"category":"Laptop","name":"Lenovo ThinkBook 16 Gen 7","price":1399.99},
-{"category":"Laptop","name":"Dell Alienware x16 R2","price":3199.99},
-{"category":"Laptop","name":"MSI Creator Z17 HX Studio","price":2899.99},
-
-# ==========================
-# TABLET
-# ==========================
-
-{"category":"Tablet","name":"Samsung Galaxy Tab Active5 Pro","price":699.99},
-{"category":"Tablet","name":"Lenovo Yoga Tab Plus","price":749.99},
-{"category":"Tablet","name":"Xiaomi Pad 7","price":449.99},
-{"category":"Tablet","name":"HONOR Pad V9","price":499.99},
-{"category":"Tablet","name":"TCL NXTPAPER 14","price":549.99},
-
-# ==========================
-# CAMERA
-# ==========================
-
-{"category":"Camera","name":"Canon EOS R3","price":4999.99},
-{"category":"Camera","name":"Sony FX3 Cinema Camera","price":3899.99},
-{"category":"Camera","name":"Nikon Z9","price":5499.99},
-{"category":"Camera","name":"Leica Q3","price":6299.99},
-{"category":"Camera","name":"Panasonic Lumix GH7","price":2199.99},
-
-# ==========================
-# WATCH
-# ==========================
-
-{"category":"Watch","name":"Apple Watch Ultra 3","price":799.99},
-{"category":"Watch","name":"Samsung Galaxy Watch 8 Classic","price":449.99},
-{"category":"Watch","name":"Garmin Approach S70","price":649.99},
-{"category":"Watch","name":"Casio Pro Trek PRW-6900","price":399.99},
-{"category":"Watch","name":"Suunto Vertical Titanium","price":799.99},
-
-# ==========================
-# GAMING
-# ==========================
-
-{"category":"Gaming","name":"Sony INZONE H9 Gaming Headset","price":299.99},
-{"category":"Gaming","name":"Corsair Darkstar Wireless Mouse","price":169.99},
-{"category":"Gaming","name":"Razer Huntsman V3 Pro","price":249.99},
-{"category":"Gaming","name":"ASUS ROG Swift OLED PG32UCDM","price":1299.99},
-{"category":"Gaming","name":"Elgato Facecam Pro","price":299.99},
-
-# ==========================
-# COMPUTER
-# ==========================
-
-{"category":"Computer","name":"NVIDIA RTX 5080 Founders Edition","price":1299.99},
-{"category":"Computer","name":"Corsair Dominator Titanium DDR5 96GB","price":599.99},
-{"category":"Computer","name":"Gigabyte AORUS X870E Master","price":549.99},
-{"category":"Computer","name":"Samsung 990 Pro 4TB SSD","price":379.99},
-{"category":"Computer","name":"NZXT Kraken Elite 360 RGB","price":329.99},
-
-# ==========================
-# HOME & OFFICE
-# ==========================
-
-{"category":"Home & Office","name":"Executive Walnut Office Desk","price":899.99},
-{"category":"Home & Office","name":"Luxury Mesh Ergonomic Chair","price":599.99},
-{"category":"Home & Office","name":"Oak Book Display Shelf","price":279.99},
-{"category":"Home & Office","name":"Smart Filing Storage Cabinet","price":349.99},
-{"category":"Home & Office","name":"Reception Lounge Sofa","price":1199.99},
-
-# ==========================
-# APPLIANCES
-# ==========================
-
-{"category":"Appliances","name":"LG WashTower Laundry Center","price":2599.99},
-{"category":"Appliances","name":"Samsung Family Hub Refrigerator","price":3499.99},
-{"category":"Appliances","name":"Dyson Gen5 Detect Vacuum","price":949.99},
-{"category":"Appliances","name":"Breville Barista Touch Impress","price":1499.99},
-{"category":"Appliances","name":"Philips Dual Basket Air Fryer XXL","price":299.99},
-
-# ==========================
-# ELECTRONICS
-# ==========================
-
-{"category":"Electronics","name":"Sony Bravia 9 Mini LED TV 75 Inch","price":3999.99},
-{"category":"Electronics","name":"LG OLED evo C5 65 Inch","price":2799.99},
-{"category":"Electronics","name":"Anker SOLIX F2000 Power Station","price":1799.99},
-{"category":"Electronics","name":"Marshall Stanmore III Speaker","price":379.99},
-{"category":"Electronics","name":"Sonos Arc Ultra Soundbar","price":999.99},
-
-
-# ==========================
-# PHONE
-# ==========================
-
-{"category":"Phone","name":"Honor X70","price":399.99},
-{"category":"Phone","name":"Tecno Spark 40 Pro","price":329.99},
-{"category":"Phone","name":"Infinix Note 50 Pro","price":379.99},
-{"category":"Phone","name":"Redmi Note 15 5G","price":299.99},
-{"category":"Phone","name":"Vivo V50 Lite","price":449.99},
-
-# ==========================
-# LAPTOP
-# ==========================
-
-{"category":"Laptop","name":"MSI Prestige 16 AI Studio","price":2199.99},
-{"category":"Laptop","name":"Huawei MateBook X Pro","price":1999.99},
-{"category":"Laptop","name":"Acer Aspire Go 15","price":749.99},
-{"category":"Laptop","name":"Dell XPS 14","price":2299.99},
-{"category":"Laptop","name":"HP Envy x360 15","price":1399.99},
-
-# ==========================
-# TABLET
-# ==========================
-
-{"category":"Tablet","name":"Lenovo Xiaoxin Pad Pro","price":479.99},
-{"category":"Tablet","name":"Doogee T40 Pro","price":289.99},
-{"category":"Tablet","name":"Teclast P50 AI","price":249.99},
-{"category":"Tablet","name":"Huawei MatePad SE 11","price":279.99},
-{"category":"Tablet","name":"Alldocube iPlay 70","price":219.99},
-
-# ==========================
-# CAMERA
-# ==========================
-
-{"category":"Camera","name":"Sony Alpha A1 II","price":6499.99},
-{"category":"Camera","name":"Canon EOS C80 Cinema Camera","price":5499.99},
-{"category":"Camera","name":"Nikon Z8","price":3999.99},
-{"category":"Camera","name":"Sigma BF Mirrorless Camera","price":1999.99},
-{"category":"Camera","name":"Kodak PixPro AZ528","price":329.99},
-
-# ==========================
-# WATCH
-# ==========================
-
-{"category":"Watch","name":"Garmin Lily 2 Active","price":299.99},
-{"category":"Watch","name":"Amazfit Active 2","price":179.99},
-{"category":"Watch","name":"CMF Watch Pro 2","price":99.99},
-{"category":"Watch","name":"OnePlus Watch 3","price":349.99},
-{"category":"Watch","name":"Xiaomi Watch S4","price":199.99},
-
-# ==========================
-# GAMING
-# ==========================
-
-{"category":"Gaming","name":"Corsair Scimitar Elite Mouse","price":109.99},
-{"category":"Gaming","name":"Razer BlackShark V2 Pro","price":199.99},
-{"category":"Gaming","name":"ASUS ROG Falchion RX Keyboard","price":169.99},
-{"category":"Gaming","name":"AverMedia Live Gamer Ultra","price":179.99},
-{"category":"Gaming","name":"SteelSeries QcK Prism XL Mouse Pad","price":69.99},
-
-# ==========================
-# COMPUTER
-# ==========================
-
-{"category":"Computer","name":"AMD Ryzen 9 9950X3D","price":699.99},
-{"category":"Computer","name":"Intel Core Ultra 9 285K","price":629.99},
-{"category":"Computer","name":"G.Skill Trident Z5 RGB 64GB","price":289.99},
-{"category":"Computer","name":"ASUS ProArt X870E Creator WiFi","price":499.99},
-{"category":"Computer","name":"Samsung 9100 Pro 2TB SSD","price":269.99},
-
-# ==========================
-# HOME & OFFICE
-# ==========================
-
-{"category":"Home & Office","name":"Executive Leather Office Sofa","price":899.99},
-{"category":"Home & Office","name":"Walnut Conference Table","price":1299.99},
-{"category":"Home & Office","name":"Steel Mobile Pedestal Cabinet","price":159.99},
-{"category":"Home & Office","name":"Premium Reception Desk","price":1499.99},
-{"category":"Home & Office","name":"Smart Height Adjustable Desk","price":649.99},
-
-# ==========================
-# APPLIANCES
-# ==========================
-
-{"category":"Appliances","name":"Samsung Jet Bot Combo AI","price":1199.99},
-{"category":"Appliances","name":"LG Styler Steam Closet","price":1899.99},
-{"category":"Appliances","name":"Bosch Built-in Oven","price":999.99},
-{"category":"Appliances","name":"Whirlpool Double Door Refrigerator","price":1599.99},
-{"category":"Appliances","name":"Midea Smart Dishwasher","price":749.99},
-
-# ==========================
-# ELECTRONICS
-# ==========================
-
-{"category":"Electronics","name":"Apple HomePod 2","price":299.99},
-{"category":"Electronics","name":"Bose Smart Soundbar 900","price":899.99},
-{"category":"Electronics","name":"LG UltraFine 5K Monitor","price":1299.99},
-{"category":"Electronics","name":"Yeelight Smart Ceiling Light","price":149.99},
-{"category":"Electronics","name":"DJI Power 1000 Portable Station","price":999.99},
-
-
-# ==========================
-# PHONE
-# ==========================
-
-{"category":"Phone","name":"Xiaomi MIX Flip 2","price":1199.99},
-{"category":"Phone","name":"Motorola Moto G96 5G","price":449.99},
-{"category":"Phone","name":"Huawei Pura 80 Ultra","price":1499.99},
-{"category":"Phone","name":"Honor X9c Smart","price":399.99},
-{"category":"Phone","name":"Realme 15 Pro Plus","price":529.99},
-
-# ==========================
-# LAPTOP
-# ==========================
-
-{"category":"Laptop","name":"HP Elite Dragonfly G5","price":2399.99},
-{"category":"Laptop","name":"Dell Pro Max 16 Plus","price":2199.99},
-{"category":"Laptop","name":"Acer TravelMate P6","price":1699.99},
-{"category":"Laptop","name":"ASUS Chromebook Plus CX34","price":649.99},
-{"category":"Laptop","name":"Lenovo ThinkPad T16 Gen 4","price":1999.99},
-
-# ==========================
-# TABLET
-# ==========================
-
-{"category":"Tablet","name":"Blackview Active 10 Pro","price":499.99},
-{"category":"Tablet","name":"Doogee U11 Tablet","price":229.99},
-{"category":"Tablet","name":"Oukitel OT8","price":259.99},
-{"category":"Tablet","name":"Lenovo Tab K11 Plus","price":329.99},
-{"category":"Tablet","name":"Huawei MatePad Air","price":599.99},
-
-# ==========================
-# CAMERA
-# ==========================
-
-{"category":"Camera","name":"Sony Alpha A7R V","price":3899.99},
-{"category":"Camera","name":"Canon EOS R5 Mark II","price":4299.99},
-{"category":"Camera","name":"Fujifilm X100VI","price":1799.99},
-{"category":"Camera","name":"DJI Air 3S Drone","price":1499.99},
-{"category":"Camera","name":"Insta360 GO 3S","price":399.99},
-
-# ==========================
-# WATCH
-# ==========================
-
-{"category":"Watch","name":"Garmin Enduro 3","price":899.99},
-{"category":"Watch","name":"Citizen Series 8 Automatic","price":1099.99},
-{"category":"Watch","name":"Bulova Lunar Pilot","price":699.99},
-{"category":"Watch","name":"Casio Oceanus OCW-T4000","price":1199.99},
-{"category":"Watch","name":"Huawei Watch Ultimate","price":799.99},
-
-# ==========================
-# GAMING
-# ==========================
-
-{"category":"Gaming","name":"Logitech G915 X Lightspeed Keyboard","price":249.99},
-{"category":"Gaming","name":"Razer DeathAdder V4 Pro","price":169.99},
-{"category":"Gaming","name":"HyperX Alloy Rise Keyboard","price":199.99},
-{"category":"Gaming","name":"AOC AGON PRO OLED Monitor","price":999.99},
-{"category":"Gaming","name":"Corsair Virtuoso Max Wireless","price":329.99},
-
-# ==========================
-# COMPUTER
-# ==========================
-
-{"category":"Computer","name":"AMD Radeon RX 8900 XT","price":1099.99},
-{"category":"Computer","name":"Intel Arc B770 Graphics Card","price":649.99},
-{"category":"Computer","name":"Kingston Fury Renegade 4TB SSD","price":399.99},
-{"category":"Computer","name":"Corsair 1000D Super Tower Case","price":599.99},
-{"category":"Computer","name":"Noctua NF-A14 PWM Fan Kit","price":99.99},
-
-# ==========================
-# HOME & OFFICE
-# ==========================
-
-{"category":"Home & Office","name":"Premium Executive Meeting Table","price":1899.99},
-{"category":"Home & Office","name":"Luxury Leather Visitor Chair","price":399.99},
-{"category":"Home & Office","name":"Smart Office Storage Locker","price":499.99},
-{"category":"Home & Office","name":"Wooden Display Cabinet","price":599.99},
-{"category":"Home & Office","name":"Modern Home Study Table","price":299.99},
-
-# ==========================
-# APPLIANCES
-# ==========================
-
-{"category":"Appliances","name":"Samsung WindFree Air Conditioner","price":1399.99},
-{"category":"Appliances","name":"LG InstaView Dishwasher","price":1099.99},
-{"category":"Appliances","name":"Bosch Series 8 Dryer","price":1399.99},
-{"category":"Appliances","name":"Panasonic Smart Refrigerator","price":1899.99},
-{"category":"Appliances","name":"Sharp Microwave Grill Oven","price":349.99},
-
-# ==========================
-# ELECTRONICS
-# ==========================
-
-{"category":"Electronics","name":"Apple TV 4K 2026","price":179.99},
-{"category":"Electronics","name":"Google Nest WiFi Pro 3-Pack","price":399.99},
-{"category":"Electronics","name":"TP-Link Omada ER8411 Router","price":449.99},
-{"category":"Electronics","name":"Ubiquiti UniFi U7 Pro Access Point","price":219.99},
-{"category":"Electronics","name":"ViewSonic VX2758A-4K Monitor","price":449.99},
-
-
-# ==========================
-# PHONE
-# ==========================
-
-{"category":"Phone","name":"Meizu Lucky 09","price":349.99},
-{"category":"Phone","name":"Realme C75 Ultra","price":279.99},
-{"category":"Phone","name":"Tecno Pova 7 Ultra","price":419.99},
-{"category":"Phone","name":"Infinix Zero Ultra 2","price":649.99},
-{"category":"Phone","name":"ZTE Blade V70 Max","price":299.99},
-
-# ==========================
-# LAPTOP
-# ==========================
-
-{"category":"Laptop","name":"ASUS TUF Gaming A18","price":1899.99},
-{"category":"Laptop","name":"Gigabyte G6X Gaming Laptop","price":1499.99},
-{"category":"Laptop","name":"Dell Vostro 16","price":1199.99},
-{"category":"Laptop","name":"HP ProBook 460 G11","price":1299.99},
-{"category":"Laptop","name":"Lenovo IdeaPad Pro 5i","price":1399.99},
-
-# ==========================
-# TABLET
-# ==========================
-
-{"category":"Tablet","name":"OnePlus Pad Go 2","price":399.99},
-{"category":"Tablet","name":"Acer Iconia X12","price":469.99},
-{"category":"Tablet","name":"Chuwi Hi10 Max","price":289.99},
-{"category":"Tablet","name":"Blackview Mega 2","price":249.99},
-{"category":"Tablet","name":"Xiaomi Redmi Pad 3","price":299.99},
-
-# ==========================
-# WATCH
-# ==========================
-
-{"category":"Watch","name":"Garmin Vivoactive 6","price":349.99},
-{"category":"Watch","name":"Polar Ignite 4","price":299.99},
-{"category":"Watch","name":"Timex Expedition North Solar","price":249.99},
-{"category":"Watch","name":"Citizen Eco-Drive Sport","price":379.99},
-{"category":"Watch","name":"Casio Vintage A168 Premium","price":99.99},
-
-# ==========================
-# CAMERA
-# ==========================
-
-{"category":"Camera","name":"Canon PowerShot SX70 HS","price":699.99},
-{"category":"Camera","name":"Sony Alpha A6400","price":999.99},
-{"category":"Camera","name":"Nikon D780 DSLR","price":1999.99},
-{"category":"Camera","name":"OM System Tough TG-7","price":549.99},
-{"category":"Camera","name":"Fujifilm X-S20","price":1399.99},
-
-# ==========================
-# GAMING
-# ==========================
-
-{"category":"Gaming","name":"Logitech G733 Lightspeed Headset","price":159.99},
-{"category":"Gaming","name":"Razer Basilisk V4","price":129.99},
-{"category":"Gaming","name":"Corsair MM700 RGB Mouse Pad","price":79.99},
-{"category":"Gaming","name":"ASUS ROG Delta II Headset","price":249.99},
-{"category":"Gaming","name":"HyperX QuadCast 2 Microphone","price":199.99},
-
-# ==========================
-# COMPUTER
-# ==========================
-
-{"category":"Computer","name":"ASUS Dual RTX 5070 OC","price":899.99},
-{"category":"Computer","name":"Gigabyte RTX 5060 Ti Eagle","price":649.99},
-{"category":"Computer","name":"MSI MPG X870 Carbon WiFi","price":459.99},
-{"category":"Computer","name":"Seagate FireCuda 540 4TB SSD","price":449.99},
-{"category":"Computer","name":"Corsair iCUE Link RX120 Fan Kit","price":159.99},
-
-# ==========================
-# APPLIANCES
-# ==========================
-
-{"category":"Appliances","name":"Hisense Smart Chest Freezer","price":799.99},
-{"category":"Appliances","name":"Whirlpool Front Load Washer","price":999.99},
-{"category":"Appliances","name":"Electrolux Steam Iron","price":149.99},
-{"category":"Appliances","name":"Kenwood MultiPro Express","price":249.99},
-{"category":"Appliances","name":"Russell Hobbs Toaster","price":69.99},
-
-# ==========================
-# HOME & OFFICE
-# ==========================
-
-{"category":"Home & Office","name":"Luxury Reception Counter","price":1699.99},
-{"category":"Home & Office","name":"4 Door Steel Office Cabinet","price":459.99},
-{"category":"Home & Office","name":"Designer Coffee Table","price":389.99},
-{"category":"Home & Office","name":"Executive Visitor Sofa","price":999.99},
-{"category":"Home & Office","name":"Adjustable Office Footrest","price":89.99},
-
-# ==========================
-# ELECTRONICS
-# ==========================
-
-{"category":"Electronics","name":"Samsung SmartThings Hub","price":149.99},
-{"category":"Electronics","name":"Anker Prime 250W Charging Station","price":179.99},
-{"category":"Electronics","name":"Belkin Thunderbolt 4 Dock Pro","price":329.99},
-{"category":"Electronics","name":"Netgear Orbi 970 Mesh WiFi","price":1999.99},
-{"category":"Electronics","name":"Epson EcoTank ET-2860 Printer","price":329.99},
-
-# ==========================
-# PHONE
-# ==========================
-
-{"category":"Phone","name":"Sharp Aquos R10","price":899.99},
-{"category":"Phone","name":"Honor Play 70 Plus","price":319.99},
-{"category":"Phone","name":"Realme Narzo 80x","price":259.99},
-{"category":"Phone","name":"Tecno Spark Go 2","price":189.99},
-{"category":"Phone","name":"Infinix Smart 10 HD","price":159.99},
-
-# ==========================
-# LAPTOP
-# ==========================
-
-{"category":"Laptop","name":"Samsung Galaxy Book Edge","price":1799.99},
-{"category":"Laptop","name":"Acer Nitro 17","price":1599.99},
-{"category":"Laptop","name":"MSI Cyborg 15 AI","price":1349.99},
-{"category":"Laptop","name":"Lenovo Slim 7i Aura Edition","price":1899.99},
-{"category":"Laptop","name":"Dell Latitude 5550","price":1699.99},
-
-# ==========================
-# TABLET
-# ==========================
-
-{"category":"Tablet","name":"Acer Iconia Tab P11","price":399.99},
-{"category":"Tablet","name":"Honor Pad X10","price":329.99},
-{"category":"Tablet","name":"Xiaomi Pad 7 Ultra","price":799.99},
-{"category":"Tablet","name":"Doogee T50 Max","price":359.99},
-{"category":"Tablet","name":"Blackview Tab 20 Pro","price":299.99},
-
-# ==========================
-# WATCH
-# ==========================
-
-{"category":"Watch","name":"Casio Edifice ECB-S100","price":299.99},
-{"category":"Watch","name":"Timex Marlin Automatic","price":349.99},
-{"category":"Watch","name":"Garmin Descent G2","price":749.99},
-{"category":"Watch","name":"Huawei Watch Fit SE","price":169.99},
-{"category":"Watch","name":"Fossil Neutra Chronograph","price":229.99},
-
-# ==========================
-# CAMERA
-# ==========================
-
-{"category":"Camera","name":"Canon EOS M200","price":649.99},
-{"category":"Camera","name":"Sony RX100 VII","price":1399.99},
-{"category":"Camera","name":"Nikon D850 DSLR","price":2799.99},
-{"category":"Camera","name":"Fujifilm GFX100S II","price":4999.99},
-{"category":"Camera","name":"Panasonic Lumix TZ99","price":649.99},
-
-# ==========================
-# GAMING
-# ==========================
-
-{"category":"Gaming","name":"Alienware AW3225QF OLED Monitor","price":1199.99},
-{"category":"Gaming","name":"Corsair K70 Core RGB Keyboard","price":129.99},
-{"category":"Gaming","name":"Razer Kraken V4 X","price":149.99},
-{"category":"Gaming","name":"Logitech G309 Lightspeed Mouse","price":89.99},
-{"category":"Gaming","name":"HyperX Pulsefire Saga Mouse","price":99.99},
-
-# ==========================
-# COMPUTER
-# ==========================
-
-{"category":"Computer","name":"Intel NUC 15 Pro Mini PC","price":899.99},
-{"category":"Computer","name":"ASUS Prime X870-P WiFi","price":269.99},
-{"category":"Computer","name":"Crucial Pro DDR5 96GB Kit","price":429.99},
-{"category":"Computer","name":"Western Digital SN7100 SSD","price":229.99},
-{"category":"Computer","name":"Lian Li O11 Vision Case","price":199.99},
-
-# ==========================
-# APPLIANCES
-# ==========================
-
-{"category":"Appliances","name":"Braun MultiQuick 9 Blender","price":179.99},
-{"category":"Appliances","name":"De'Longhi Magnifica Evo Coffee Machine","price":799.99},
-{"category":"Appliances","name":"Karcher K5 Pressure Washer","price":429.99},
-{"category":"Appliances","name":"Philips Steam Generator Iron","price":349.99},
-{"category":"Appliances","name":"Tefal Easy Fry Grill XXL","price":229.99},
-
-# ==========================
-# HOME & OFFICE
-# ==========================
-
-{"category":"Home & Office","name":"Industrial Metal Bookshelf","price":329.99},
-{"category":"Home & Office","name":"Premium Executive Drawer Desk","price":899.99},
-{"category":"Home & Office","name":"Luxury Waiting Room Sofa","price":1299.99},
-{"category":"Home & Office","name":"Ergonomic Kneeling Chair","price":249.99},
-{"category":"Home & Office","name":"Rolling Whiteboard Stand","price":179.99},
-
-# ==========================
-# ELECTRONICS
 # ==========================
+# HEALTH & MEDICAL
+# ==========================
+
+{"category":"Health & Medical","name":"Digital Blood Pressure Monitor","price":69.99},
+{"category":"Health & Medical","name":"Finger Pulse Oximeter","price":29.99},
+{"category":"Health & Medical","name":"Infrared Forehead Thermometer","price":39.99},
+{"category":"Health & Medical","name":"Portable Nebulizer Machine","price":79.99},
+{"category":"Health & Medical","name":"Blood Glucose Monitoring Kit","price":49.99},
+{"category":"Health & Medical","name":"Digital Body Weight Scale","price":44.99},
+{"category":"Health & Medical","name":"Electric Heating Pad","price":34.99},
+{"category":"Health & Medical","name":"Hot Water Therapy Bottle","price":19.99},
+{"category":"Health & Medical","name":"First Aid Emergency Kit","price":54.99},
+{"category":"Health & Medical","name":"Adjustable Wheelchair","price":329.99},
+
+{"category":"Health & Medical","name":"Foldable Walking Cane","price":39.99},
+{"category":"Health & Medical","name":"Aluminum Walking Frame","price":89.99},
+{"category":"Health & Medical","name":"Electric Toothbrush","price":79.99},
+{"category":"Health & Medical","name":"Water Flosser","price":64.99},
+{"category":"Health & Medical","name":"Orthopedic Neck Pillow","price":49.99},
+{"category":"Health & Medical","name":"Memory Foam Back Support","price":34.99},
+{"category":"Health & Medical","name":"Adjustable Knee Brace","price":24.99},
+{"category":"Health & Medical","name":"Compression Ankle Support","price":19.99},
+{"category":"Health & Medical","name":"Posture Corrector Belt","price":29.99},
+{"category":"Health & Medical","name":"Portable Massage Gun","price":139.99},
+
+{"category":"Health & Medical","name":"Shiatsu Neck Massager","price":89.99},
+{"category":"Health & Medical","name":"Electric Foot Massager","price":169.99},
+{"category":"Health & Medical","name":"Eye Massage Device","price":119.99},
+{"category":"Health & Medical","name":"Rechargeable Heating Blanket","price":79.99},
+{"category":"Health & Medical","name":"Digital Medicine Organizer","price":29.99},
+{"category":"Health & Medical","name":"Adult Crutches","price":69.99},
+{"category":"Health & Medical","name":"Portable Oxygen Concentrator","price":899.99},
+{"category":"Health & Medical","name":"Steam Inhaler","price":34.99},
+{"category":"Health & Medical","name":"Air Compression Leg Massager","price":189.99},
+{"category":"Health & Medical","name":"Orthopedic Seat Cushion","price":44.99},
+
+{"category":"Health & Medical","name":"Disposable Medical Gloves Box","price":14.99},
+{"category":"Health & Medical","name":"Reusable Face Shield","price":12.99},
+{"category":"Health & Medical","name":"Medical Stethoscope","price":69.99},
+{"category":"Health & Medical","name":"Professional Otoscope","price":99.99},
+{"category":"Health & Medical","name":"Digital ECG Monitor","price":299.99},
+{"category":"Health & Medical","name":"Electronic Pill Crusher","price":39.99},
+{"category":"Health & Medical","name":"Hospital Bedside Table","price":199.99},
+{"category":"Health & Medical","name":"Foldable Shower Chair","price":89.99},
+{"category":"Health & Medical","name":"Bathroom Safety Grab Bar","price":24.99},
+{"category":"Health & Medical","name":"Anti-Slip Bath Mat","price":29.99},
+
+{"category":"Health & Medical","name":"Adjustable Cervical Collar","price":19.99},
+{"category":"Health & Medical","name":"Medical Ice Pack Set","price":24.99},
+{"category":"Health & Medical","name":"Cold Therapy Wrap","price":34.99},
+{"category":"Health & Medical","name":"Reusable Gel Heat Pack","price":22.99},
+{"category":"Health & Medical","name":"Orthopedic Lumbar Support Belt","price":39.99},
+{"category":"Health & Medical","name":"CPR Pocket Mask","price":16.99},
+{"category":"Health & Medical","name":"Emergency Survival Blanket","price":12.99},
+{"category":"Health & Medical","name":"Medical Storage Cabinet","price":249.99},
+{"category":"Health & Medical","name":"Adjustable Examination Stool","price":149.99},
+{"category":"Health & Medical","name":"Clinical Instrument Tray","price":59.99},
+
+
+# ==========================
+# MUSICAL INSTRUMENTS
+# ==========================
+
+{"category":"Musical Instruments","name":"Yamaha PSR-E383 Portable Keyboard","price":299.99},
+{"category":"Musical Instruments","name":"Casio CT-S300 Electronic Keyboard","price":249.99},
+{"category":"Musical Instruments","name":"Roland FP-30X Digital Piano","price":799.99},
+{"category":"Musical Instruments","name":"Yamaha P-225 Digital Piano","price":899.99},
+{"category":"Musical Instruments","name":"Alesis Recital Pro Digital Piano","price":449.99},
+
+{"category":"Musical Instruments","name":"Fender Player II Stratocaster","price":899.99},
+{"category":"Musical Instruments","name":"Gibson Les Paul Studio","price":1699.99},
+{"category":"Musical Instruments","name":"Ibanez RG550 Electric Guitar","price":1199.99},
+{"category":"Musical Instruments","name":"PRS SE Custom 24","price":949.99},
+{"category":"Musical Instruments","name":"Squier Classic Vibe Telecaster","price":459.99},
+
+{"category":"Musical Instruments","name":"Yamaha F310 Acoustic Guitar","price":199.99},
+{"category":"Musical Instruments","name":"Taylor Academy 12","price":699.99},
+{"category":"Musical Instruments","name":"Martin D-X2E Acoustic Guitar","price":749.99},
+{"category":"Musical Instruments","name":"Epiphone J-45 Studio","price":429.99},
+{"category":"Musical Instruments","name":"Cordoba C5 Classical Guitar","price":399.99},
+
+{"category":"Musical Instruments","name":"Yamaha TRBX304 Bass Guitar","price":499.99},
+{"category":"Musical Instruments","name":"Ibanez SR300E Bass Guitar","price":429.99},
+{"category":"Musical Instruments","name":"Fender Player Precision Bass","price":949.99},
+{"category":"Musical Instruments","name":"Sterling StingRay Ray4 Bass","price":449.99},
+{"category":"Musical Instruments","name":"Jackson Spectra JS3 Bass","price":399.99},
+
+{"category":"Musical Instruments","name":"Pearl Roadshow Drum Set","price":799.99},
+{"category":"Musical Instruments","name":"Yamaha Rydeen Drum Kit","price":749.99},
+{"category":"Musical Instruments","name":"Roland TD-17KVX Electronic Drums","price":1799.99},
+{"category":"Musical Instruments","name":"Alesis Nitro Max Drum Kit","price":499.99},
+{"category":"Musical Instruments","name":"Mapex Tornado Drum Set","price":699.99},
+
+{"category":"Musical Instruments","name":"Yamaha YFL-222 Flute","price":699.99},
+{"category":"Musical Instruments","name":"Jean Paul AS-400 Alto Saxophone","price":699.99},
+{"category":"Musical Instruments","name":"Yamaha YTR-2330 Trumpet","price":899.99},
+{"category":"Musical Instruments","name":"Eastar Bb Clarinet","price":249.99},
+{"category":"Musical Instruments","name":"Mendini Student Violin","price":199.99},
+
+{"category":"Musical Instruments","name":"Blue Yeti USB Microphone","price":129.99},
+{"category":"Musical Instruments","name":"Shure SM58 Vocal Microphone","price":109.99},
+{"category":"Musical Instruments","name":"Rode NT1 Studio Microphone","price":279.99},
+{"category":"Musical Instruments","name":"Audio-Technica AT4040","price":299.99},
+{"category":"Musical Instruments","name":"AKG P220 Condenser Microphone","price":169.99},
+
+{"category":"Musical Instruments","name":"Behringer Xenyx Q1202USB Mixer","price":149.99},
+{"category":"Musical Instruments","name":"Yamaha MG10XU Mixer","price":269.99},
+{"category":"Musical Instruments","name":"Focusrite Scarlett 2i2 4th Gen","price":219.99},
+{"category":"Musical Instruments","name":"PreSonus AudioBox USB 96","price":129.99},
+{"category":"Musical Instruments","name":"Universal Audio Volt 2","price":189.99},
+
+{"category":"Musical Instruments","name":"Boss Katana-50 Guitar Amplifier","price":299.99},
+{"category":"Musical Instruments","name":"Fender Mustang LT50 Amplifier","price":249.99},
+{"category":"Musical Instruments","name":"Marshall MG30GFX Amplifier","price":329.99},
+{"category":"Musical Instruments","name":"Orange Crush 35RT Amplifier","price":319.99},
+{"category":"Musical Instruments","name":"VOX Pathfinder 10 Amplifier","price":129.99},
+
+{"category":"Musical Instruments","name":"Korg B2 Digital Piano","price":599.99},
+{"category":"Musical Instruments","name":"Roland GO:KEYS 5 Keyboard","price":549.99},
+{"category":"Musical Instruments","name":"Novation Launchkey 49 MK4","price":299.99},
+{"category":"Musical Instruments","name":"Akai MPK Mini Plus","price":169.99},
+{"category":"Musical Instruments","name":"Arturia KeyLab Essential 61 MK3","price":349.99},
+
+# ==========================
+# BOOKS & STATIONERY
+# ==========================
+
+{"category":"Books & Stationery","name":"A4 Premium Copy Paper 500 Sheets","price":9.99},
+{"category":"Books & Stationery","name":"Executive Leather Notebook","price":24.99},
+{"category":"Books & Stationery","name":"Spiral Notebook Set","price":14.99},
+{"category":"Books & Stationery","name":"Hardcover Daily Planner","price":29.99},
+{"category":"Books & Stationery","name":"Academic Year Planner","price":19.99},
+{"category":"Books & Stationery","name":"Luxury Fountain Pen","price":79.99},
+{"category":"Books & Stationery","name":"Gel Ink Pen Pack","price":12.99},
+{"category":"Books & Stationery","name":"Mechanical Pencil Set","price":18.99},
+{"category":"Books & Stationery","name":"Permanent Marker Pack","price":16.99},
+{"category":"Books & Stationery","name":"Whiteboard Marker Set","price":14.99},
+{"category":"Books & Stationery","name":"Desktop Stapler","price":18.99},
+{"category":"Books & Stationery","name":"Heavy Duty Hole Punch","price":29.99},
+{"category":"Books & Stationery","name":"Paper Cutter Trimmer","price":49.99},
+{"category":"Books & Stationery","name":"Desktop Tape Dispenser","price":12.99},
+{"category":"Books & Stationery","name":"Clipboard Folder","price":15.99},
+{"category":"Books & Stationery","name":"Document Storage Box","price":34.99},
+{"category":"Books & Stationery","name":"Expanding File Organizer","price":22.99},
+{"category":"Books & Stationery","name":"Magazine File Holder","price":16.99},
+{"category":"Books & Stationery","name":"Desktop Letter Tray","price":24.99},
+{"category":"Books & Stationery","name":"Mesh Pen Holder","price":11.99},
+{"category":"Books & Stationery","name":"Desk Organizer Set","price":39.99},
+{"category":"Books & Stationery","name":"Office Scissors","price":10.99},
+{"category":"Books & Stationery","name":"Premium Glue Stick Pack","price":8.99},
+{"category":"Books & Stationery","name":"Transparent Sticky Notes","price":13.99},
+{"category":"Books & Stationery","name":"Color Sticky Note Pack","price":11.99},
+{"category":"Books & Stationery","name":"Business Card Holder","price":19.99},
+{"category":"Books & Stationery","name":"Desktop Calendar","price":17.99},
+{"category":"Books & Stationery","name":"Book Stand","price":32.99},
+{"category":"Books & Stationery","name":"Reading Lamp","price":34.99},
+{"category":"Books & Stationery","name":"Bookends Pair","price":29.99},
+{"category":"Books & Stationery","name":"Student Geometry Set","price":14.99},
+{"category":"Books & Stationery","name":"Scientific Calculator","price":39.99},
+{"category":"Books & Stationery","name":"Financial Calculator","price":59.99},
+{"category":"Books & Stationery","name":"Drawing Compass Set","price":21.99},
+{"category":"Books & Stationery","name":"Architect Scale Ruler","price":17.99},
+{"category":"Books & Stationery","name":"Premium Sketchbook A4","price":19.99},
+{"category":"Books & Stationery","name":"Watercolor Paper Pad","price":24.99},
+{"category":"Books & Stationery","name":"Professional Colored Pencil Set","price":44.99},
+{"category":"Books & Stationery","name":"Artist Acrylic Paint Set","price":54.99},
+{"category":"Books & Stationery","name":"Canvas Panel Pack","price":32.99},
+{"category":"Books & Stationery","name":"Portable Easel Stand","price":79.99},
+{"category":"Books & Stationery","name":"Premium Paint Brush Set","price":27.99},
+{"category":"Books & Stationery","name":"Calligraphy Pen Kit","price":36.99},
+{"category":"Books & Stationery","name":"Premium Journal Diary","price":28.99},
+{"category":"Books & Stationery","name":"Luxury Desk Pad","price":42.99},
+{"category":"Books & Stationery","name":"Desktop File Cabinet","price":89.99},
+{"category":"Books & Stationery","name":"Office Storage Basket","price":24.99},
+{"category":"Books & Stationery","name":"Premium Certificate Frame","price":49.99},
+{"category":"Books & Stationery","name":"Portable Presentation Folder","price":26.99},
+{"category":"Books & Stationery","name":"Professional Resume Portfolio","price":39.99},
+
+
+# ==========================
+# SECURITY & SURVEILLANCE
+# ==========================
+
+{"category":"Security & Surveillance","name":"4 Channel DVR Security System","price":249.99},
+{"category":"Security & Surveillance","name":"8 Channel NVR Security System","price":499.99},
+{"category":"Security & Surveillance","name":"4K Outdoor Bullet Camera","price":129.99},
+{"category":"Security & Surveillance","name":"4K Indoor Dome Camera","price":119.99},
+{"category":"Security & Surveillance","name":"WiFi Smart Security Camera","price":79.99},
+{"category":"Security & Surveillance","name":"Wireless Video Doorbell Camera","price":169.99},
+{"category":"Security & Surveillance","name":"Smart Motion Sensor","price":34.99},
+{"category":"Security & Surveillance","name":"Door & Window Alarm Sensor","price":29.99},
+{"category":"Security & Surveillance","name":"Smart Smoke Detector","price":49.99},
+{"category":"Security & Surveillance","name":"Carbon Monoxide Detector","price":54.99},
+
+{"category":"Security & Surveillance","name":"Smart Water Leak Sensor","price":39.99},
+{"category":"Security & Surveillance","name":"Glass Break Sensor","price":44.99},
+{"category":"Security & Surveillance","name":"Outdoor PIR Motion Detector","price":59.99},
+{"category":"Security & Surveillance","name":"Biometric Fingerprint Door Lock","price":299.99},
+{"category":"Security & Surveillance","name":"Digital Keypad Door Lock","price":179.99},
+{"category":"Security & Surveillance","name":"RFID Smart Door Lock","price":249.99},
+{"category":"Security & Surveillance","name":"Electronic Hotel Door Lock","price":199.99},
+{"category":"Security & Surveillance","name":"Fireproof Home Safe","price":229.99},
+{"category":"Security & Surveillance","name":"Fingerprint Security Safe","price":399.99},
+{"category":"Security & Surveillance","name":"Cash Deposit Safe","price":349.99},
+
+{"category":"Security & Surveillance","name":"Document Fireproof Box","price":69.99},
+{"category":"Security & Surveillance","name":"Wireless Alarm Siren","price":39.99},
+{"category":"Security & Surveillance","name":"GSM Home Alarm Panel","price":149.99},
+{"category":"Security & Surveillance","name":"Home Security Control Panel","price":249.99},
+{"category":"Security & Surveillance","name":"Security Camera Power Supply","price":59.99},
+{"category":"Security & Surveillance","name":"1000VA UPS Backup","price":159.99},
+{"category":"Security & Surveillance","name":"2000VA UPS Backup","price":299.99},
+{"category":"Security & Surveillance","name":"Outdoor CCTV Junction Box","price":19.99},
+{"category":"Security & Surveillance","name":"Security Camera Mount Bracket","price":24.99},
+{"category":"Security & Surveillance","name":"Coaxial CCTV Cable Kit","price":39.99},
+
+{"category":"Security & Surveillance","name":"Cat6 Network Cable 100m","price":59.99},
+{"category":"Security & Surveillance","name":"PoE Network Switch 8-Port","price":139.99},
+{"category":"Security & Surveillance","name":"PoE Injector Adapter","price":29.99},
+{"category":"Security & Surveillance","name":"Video Intercom Monitor","price":279.99},
+{"category":"Security & Surveillance","name":"Apartment Video Intercom Kit","price":449.99},
+{"category":"Security & Surveillance","name":"Wireless Driveway Alarm","price":69.99},
+{"category":"Security & Surveillance","name":"Outdoor Floodlight Camera","price":159.99},
+{"category":"Security & Surveillance","name":"AI Face Recognition Camera","price":499.99},
+{"category":"Security & Surveillance","name":"PTZ Security Camera","price":399.99},
+{"category":"Security & Surveillance","name":"Night Vision CCTV Camera","price":149.99},
+
+{"category":"Security & Surveillance","name":"Body Worn Security Camera","price":249.99},
+{"category":"Security & Surveillance","name":"Metal Detector Hand Scanner","price":79.99},
+{"category":"Security & Surveillance","name":"Walk Through Metal Detector","price":1299.99},
+{"category":"Security & Surveillance","name":"Access Control Card Reader","price":89.99},
+{"category":"Security & Surveillance","name":"Biometric Time Attendance Machine","price":249.99},
+{"category":"Security & Surveillance","name":"Visitor Management Kiosk","price":799.99},
+{"category":"Security & Surveillance","name":"Electric Gate Controller","price":349.99},
+{"category":"Security & Surveillance","name":"Automatic Gate Motor Kit","price":999.99},
+{"category":"Security & Surveillance","name":"Parking Barrier Gate","price":1499.99},
+{"category":"Security & Surveillance","name":"Emergency Exit Alarm","price":69.99},
+
+
+
+# ==========================
+# FITNESS EQUIPMENT
+# ==========================
+
+{"category":"Fitness Equipment","name":"Commercial Treadmill","price":1899.99},
+{"category":"Fitness Equipment","name":"Folding Electric Treadmill","price":899.99},
+{"category":"Fitness Equipment","name":"Exercise Bike","price":699.99},
+{"category":"Fitness Equipment","name":"Indoor Cycling Bike","price":799.99},
+{"category":"Fitness Equipment","name":"Rowing Machine","price":999.99},
+{"category":"Fitness Equipment","name":"Elliptical Trainer","price":1199.99},
+{"category":"Fitness Equipment","name":"Smith Machine","price":2499.99},
+{"category":"Fitness Equipment","name":"Functional Trainer","price":2899.99},
+{"category":"Fitness Equipment","name":"Power Rack","price":899.99},
+{"category":"Fitness Equipment","name":"Half Squat Rack","price":649.99},
+
+{"category":"Fitness Equipment","name":"Olympic Weight Plate Set","price":499.99},
+{"category":"Fitness Equipment","name":"Rubber Bumper Plates","price":399.99},
+{"category":"Fitness Equipment","name":"Adjustable Weight Bench","price":299.99},
+{"category":"Fitness Equipment","name":"Flat Utility Bench","price":179.99},
+{"category":"Fitness Equipment","name":"Cable Pulley Machine","price":799.99},
+{"category":"Fitness Equipment","name":"Lat Pulldown Machine","price":999.99},
+{"category":"Fitness Equipment","name":"Leg Press Machine","price":1899.99},
+{"category":"Fitness Equipment","name":"Hack Squat Machine","price":1699.99},
+{"category":"Fitness Equipment","name":"Leg Extension Machine","price":1099.99},
+{"category":"Fitness Equipment","name":"Seated Leg Curl Machine","price":1199.99},
+
+{"category":"Fitness Equipment","name":"Chest Press Machine","price":1399.99},
+{"category":"Fitness Equipment","name":"Shoulder Press Machine","price":1399.99},
+{"category":"Fitness Equipment","name":"Pec Deck Machine","price":1499.99},
+{"category":"Fitness Equipment","name":"Assisted Dip Station","price":899.99},
+{"category":"Fitness Equipment","name":"Pull Up Station","price":349.99},
+{"category":"Fitness Equipment","name":"Battle Rope 15m","price":129.99},
+{"category":"Fitness Equipment","name":"Suspension Trainer Kit","price":99.99},
+{"category":"Fitness Equipment","name":"Foam Roller","price":39.99},
+{"category":"Fitness Equipment","name":"Massage Roller Stick","price":24.99},
+{"category":"Fitness Equipment","name":"Ab Roller Wheel","price":29.99},
+
+{"category":"Fitness Equipment","name":"Push Up Board","price":34.99},
+{"category":"Fitness Equipment","name":"Weighted Jump Rope","price":24.99},
+{"category":"Fitness Equipment","name":"Speed Agility Ladder","price":39.99},
+{"category":"Fitness Equipment","name":"Medicine Ball 10kg","price":69.99},
+{"category":"Fitness Equipment","name":"Wall Ball 12kg","price":89.99},
+{"category":"Fitness Equipment","name":"Slam Ball 15kg","price":79.99},
+{"category":"Fitness Equipment","name":"Balance Trainer Ball","price":149.99},
+{"category":"Fitness Equipment","name":"Resistance Tube Set","price":34.99},
+{"category":"Fitness Equipment","name":"Pilates Ring","price":29.99},
+{"category":"Fitness Equipment","name":"Yoga Wheel","price":44.99},
+
+{"category":"Fitness Equipment","name":"Gymnastics Rings","price":59.99},
+{"category":"Fitness Equipment","name":"Weighted Vest 20kg","price":149.99},
+{"category":"Fitness Equipment","name":"Grip Strength Trainer","price":24.99},
+{"category":"Fitness Equipment","name":"Hand Grip Exerciser Set","price":19.99},
+{"category":"Fitness Equipment","name":"Recovery Stretch Strap","price":18.99},
+{"category":"Fitness Equipment","name":"Gym Timer Clock","price":199.99},
+{"category":"Fitness Equipment","name":"Heart Rate Chest Strap","price":79.99},
+{"category":"Fitness Equipment","name":"Fitness Mirror Display","price":1499.99},
+{"category":"Fitness Equipment","name":"Commercial Gym Flooring Tiles","price":299.99},
+{"category":"Fitness Equipment","name":"Gym Equipment Storage Rack","price":249.99},
+
+
+
+# ==========================
+# FURNITURE
+# ==========================
+
+{"category":"Furniture","name":"Modern L-Shaped Sofa","price":1599.99},
+{"category":"Furniture","name":"Luxury Velvet Sofa","price":1899.99},
+{"category":"Furniture","name":"Solid Wood Coffee Table","price":349.99},
+{"category":"Furniture","name":"Marble Top Coffee Table","price":499.99},
+{"category":"Furniture","name":"Glass Center Table","price":279.99},
+{"category":"Furniture","name":"6-Seater Dining Table Set","price":1299.99},
+{"category":"Furniture","name":"8-Seater Dining Table Set","price":1799.99},
+{"category":"Furniture","name":"Oak Dining Chair","price":149.99},
+{"category":"Furniture","name":"King Size Bed Frame","price":999.99},
+{"category":"Furniture","name":"Queen Size Bed Frame","price":849.99},
+
+{"category":"Furniture","name":"Luxury Mattress 12 Inch","price":799.99},
+{"category":"Furniture","name":"Memory Foam Mattress","price":699.99},
+{"category":"Furniture","name":"Wooden Nightstand","price":179.99},
+{"category":"Furniture","name":"3 Door Wardrobe","price":899.99},
+{"category":"Furniture","name":"Sliding Door Wardrobe","price":1199.99},
+{"category":"Furniture","name":"Wooden Chest of Drawers","price":499.99},
+{"category":"Furniture","name":"TV Entertainment Stand","price":399.99},
+{"category":"Furniture","name":"Corner TV Cabinet","price":349.99},
+{"category":"Furniture","name":"Bookshelf Cabinet","price":299.99},
+{"category":"Furniture","name":"Display Glass Cabinet","price":799.99},
+
+{"category":"Furniture","name":"Luxury Recliner Chair","price":899.99},
+{"category":"Furniture","name":"Accent Lounge Chair","price":429.99},
+{"category":"Furniture","name":"Fabric Ottoman","price":159.99},
+{"category":"Furniture","name":"Storage Ottoman Bench","price":249.99},
+{"category":"Furniture","name":"Wooden Shoe Cabinet","price":379.99},
+{"category":"Furniture","name":"Console Entry Table","price":329.99},
+{"category":"Furniture","name":"Hallway Storage Bench","price":289.99},
+{"category":"Furniture","name":"Wall Mounted Floating Shelf","price":69.99},
+{"category":"Furniture","name":"Wooden Corner Shelf","price":129.99},
+{"category":"Furniture","name":"Adjustable Computer Desk","price":399.99},
+
+{"category":"Furniture","name":"Gaming Computer Desk","price":449.99},
+{"category":"Furniture","name":"Executive Office Table","price":999.99},
+{"category":"Furniture","name":"Reception Counter Desk","price":1499.99},
+{"category":"Furniture","name":"Wooden Filing Cabinet","price":349.99},
+{"category":"Furniture","name":"4 Shelf Bookcase","price":219.99},
+{"category":"Furniture","name":"Metal Storage Rack","price":259.99},
+{"category":"Furniture","name":"Kitchen Pantry Cabinet","price":649.99},
+{"category":"Furniture","name":"Bathroom Storage Cabinet","price":229.99},
+{"category":"Furniture","name":"Balcony Bistro Table Set","price":399.99},
+{"category":"Furniture","name":"Outdoor Patio Sofa Set","price":1999.99},
+
+{"category":"Furniture","name":"Garden Bench","price":349.99},
+{"category":"Furniture","name":"Picnic Dining Table","price":699.99},
+{"category":"Furniture","name":"Kids Study Desk","price":249.99},
+{"category":"Furniture","name":"Kids Bookshelf","price":179.99},
+{"category":"Furniture","name":"Baby Changing Table","price":299.99},
+{"category":"Furniture","name":"Rolling Kitchen Island","price":549.99},
+{"category":"Furniture","name":"Bar Stool Set of 2","price":279.99},
+{"category":"Furniture","name":"Wooden Wine Rack","price":189.99},
+{"category":"Furniture","name":"Decorative Wall Mirror","price":249.99},
+{"category":"Furniture","name":"Bedroom Vanity Table","price":699.99},
 
-{"category":"Electronics","name":"Brother HL-L2460DW Laser Printer","price":249.99},
-{"category":"Electronics","name":"Epson WorkForce Pro WF-4830","price":299.99},
-{"category":"Electronics","name":"Philips Hue Starter Kit","price":229.99},
-{"category":"Electronics","name":"Segway Ninebot Max G2 Scooter","price":999.99},
-{"category":"Electronics","name":"XGIMI Horizon Ultra Projector","price":1699.99},
 
 
 ]
+
 
 # =====================================================
 # SEED COMMAND
