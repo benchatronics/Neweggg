@@ -266,7 +266,7 @@ class StoreProductAdmin(admin.ModelAdmin):
                     "image",
                     "category",
                     "image_url",
-                )?
+                )
             },
         ),
         (
