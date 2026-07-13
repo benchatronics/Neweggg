@@ -272,7 +272,7 @@ class StoreProductAdmin(admin.ModelAdmin):
         (
             "Pricing & Rating",
             {
-                "fiw    ?   elds": (
+                "fields": (
                     "price",
                     "estimated_profit",
                     "customer_price",
