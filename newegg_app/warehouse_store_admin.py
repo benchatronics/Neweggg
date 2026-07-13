@@ -160,6 +160,7 @@ class WarehouseProductAdmin(admin.ModelAdmin):
                     "category",
                     "description",
                     "image",
+                    "image_url",
                 )
             },
         ),
@@ -264,13 +265,14 @@ class StoreProductAdmin(admin.ModelAdmin):
                     "description",
                     "image",
                     "category",
-                )
+                    "image_url",
+                )?
             },
         ),
         (
             "Pricing & Rating",
             {
-                "fields": (
+                "fiw    ?   elds": (
                     "price",
                     "estimated_profit",
                     "customer_price",

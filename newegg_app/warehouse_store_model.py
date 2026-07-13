@@ -240,6 +240,13 @@ class WarehouseProduct(models.Model):
 
     )
 
+    image_url = models.URLField(
+    blank=True,
+    default="",
+    max_length=1000,
+
+    )
+
     # =====================================================
     # PRICING
     # =====================================================
@@ -382,6 +389,15 @@ class WarehouseProduct(models.Model):
             models.Index(fields=["is_featured"]),
 
         ]
+
+
+    @property
+    def display_image(self):
+        if self.image:
+            return self.image.url
+        if self.image_url:
+            return self.image_url
+        return None
 
     @property
     def in_stock(self):

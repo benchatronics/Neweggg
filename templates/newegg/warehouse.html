@@ -486,7 +486,7 @@
       {% for product in products %}
         <article class="product-card">
           <div class="product-image-wrap">
-            {% if product.image %}
+            {% if product.display_image %}
 
             <a
     href="{% url 'newegg_app:warehouse_product_detail' product.id %}"
@@ -494,7 +494,7 @@
          >
     <div class="product-image-wrap">
         <img
-            src="{{ product.image.url }}"
+            src="{{ product.display_image }}"
             class="product-image"
             alt="{{ product.name }}"
         >
@@ -565,4 +565,5 @@
     <div class="empty-state">No warehouse products found.</div>
   {% endif %}
 </section>
+
 {% endblock %}
