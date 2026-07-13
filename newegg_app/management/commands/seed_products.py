@@ -166,198 +166,408 @@ FEATURES = {
 # =====================================================
 
 PRODUCTS = [
-
 # ==========================
-# PHONES
-# ==========================
-
-{"category":"Phone","name":"Samsung Galaxy A56 5G","price":499.99},
-{"category":"Phone","name":"Apple iPhone 16 Plus 256GB","price":999.99},
-{"category":"Phone","name":"Google Pixel 9a","price":499.99},
-{"category":"Phone","name":"Honor Magic 7 Pro","price":1099.99},
-{"category":"Phone","name":"Motorola Edge 60 Pro","price":699.99},
-
-# ==========================
-# LAPTOPS
+# BABY
 # ==========================
 
-{"category":"Laptop","name":"Lenovo ThinkPad X1 Carbon Gen 13","price":1899.99},
-{"category":"Laptop","name":"HP EliteBook 840 G11","price":1649.99},
-{"category":"Laptop","name":"ASUS Zenbook 14 OLED","price":1399.99},
-{"category":"Laptop","name":"MSI Katana 17 Gaming Laptop","price":1599.99},
-{"category":"Laptop","name":"Acer Swift Go 14","price":999.99},
+{"category":"Baby","name":"Baby Monitor with Camera","price":129.99},
+{"category":"Baby","name":"Convertible Baby High Chair","price":159.99},
+{"category":"Baby","name":"Portable Baby Crib","price":189.99},
+{"category":"Baby","name":"Baby Walker","price":79.99},
+{"category":"Baby","name":"Silicone Baby Feeding Set","price":29.99},
+
+# ==========================
+# TOYS
+# ==========================
+
+{"category":"Toys","name":"Wooden Train Set","price":49.99},
+{"category":"Toys","name":"Barbie Dreamhouse","price":249.99},
+{"category":"Toys","name":"Hot Wheels Ultimate Garage","price":139.99},
+{"category":"Toys","name":"Rubik's Cube Speed Edition","price":19.99},
+{"category":"Toys","name":"Magnetic Building Blocks Set","price":59.99},
+
+# ==========================
+# TOOLS
+# ==========================
+
+{"category":"Tools","name":"Makita Impact Driver Kit","price":249.99},
+{"category":"Tools","name":"Digital Multimeter","price":49.99},
+{"category":"Tools","name":"Heavy Duty Tool Chest","price":399.99},
+{"category":"Tools","name":"Cordless Heat Gun","price":89.99},
+{"category":"Tools","name":"Electric Angle Grinder","price":129.99},
+
+# ==========================
+# GARDEN
+# ==========================
+
+{"category":"Garden","name":"Automatic Garden Sprinkler","price":39.99},
+{"category":"Garden","name":"Outdoor Patio Umbrella","price":159.99},
+{"category":"Garden","name":"Raised Garden Bed","price":119.99},
+{"category":"Garden","name":"Solar Garden Lights Pack","price":49.99},
+{"category":"Garden","name":"Garden Wheelbarrow","price":149.99},
+
+# ==========================
+# OUTDOOR
+# ==========================
+
+{"category":"Outdoor","name":"Inflatable Kayak","price":499.99},
+{"category":"Outdoor","name":"Portable Picnic Table","price":119.99},
+{"category":"Outdoor","name":"Camping Cookware Set","price":79.99},
+{"category":"Outdoor","name":"Hiking Backpack 60L","price":149.99},
+{"category":"Outdoor","name":"Binoculars 20x50","price":129.99},
+
+# ==========================
+# FOOD
+# ==========================
+
+{"category":"Food","name":"Organic Green Tea 100 Bags","price":18.99},
+{"category":"Food","name":"Pure Maple Syrup 1L","price":29.99},
+{"category":"Food","name":"Roasted Cashew Nuts 1kg","price":24.99},
+{"category":"Food","name":"Natural Peanut Butter 1kg","price":16.99},
+{"category":"Food","name":"Organic Chia Seeds 1kg","price":19.99},
+
+# ==========================
+# DOGS
+# ==========================
+
+{"category":"Dogs","name":"Automatic Pet Water Fountain","price":59.99},
+{"category":"Dogs","name":"Foldable Dog Crate","price":129.99},
+{"category":"Dogs","name":"Dog Grooming Kit","price":69.99},
+{"category":"Dogs","name":"GPS Dog Tracker Collar","price":149.99},
+{"category":"Dogs","name":"Luxury Leather Dog Leash","price":34.99},
+
+# ==========================
+# HOME & OFFICE
+# ==========================
+
+{"category":"Home & Office","name":"Digital Wall Clock","price":39.99},
+{"category":"Home & Office","name":"Wooden Shoe Rack","price":119.99},
+{"category":"Home & Office","name":"Modern Coffee Table","price":249.99},
+{"category":"Home & Office","name":"3 Drawer Filing Cabinet","price":169.99},
+{"category":"Home & Office","name":"Adjustable Floor Lamp","price":89.99},
+
+# ==========================
+# SPORTING GOODS
+# ==========================
+
+{"category":"Sporting Goods","name":"Olympic Barbell 20kg","price":249.99},
+{"category":"Sporting Goods","name":"Punching Bag Set","price":199.99},
+{"category":"Sporting Goods","name":"Exercise Bike","price":599.99},
+{"category":"Sporting Goods","name":"Treadmill Pro","price":1299.99},
+{"category":"Sporting Goods","name":"Kettlebell Set","price":149.99},
+
+# ==========================
+# KITCHEN
+# ==========================
+
+{"category":"Kitchen","name":"Bamboo Cutting Board Set","price":49.99},
+{"category":"Kitchen","name":"Electric Pepper Grinder","price":34.99},
+{"category":"Kitchen","name":"Vacuum Food Sealer Machine","price":119.99},
+{"category":"Kitchen","name":"Stainless Steel Cookware Set","price":229.99},
+{"category":"Kitchen","name":"Electric Egg Cooker","price":39.99},
+
+# ==========================
+# PHONE
+# ==========================
+
+{"category":"Phone","name":"realme GT 7 Pro","price":849.99},
+{"category":"Phone","name":"Sony Xperia 1 VII","price":1299.99},
+{"category":"Phone","name":"ASUS ROG Phone 9 Pro","price":1199.99},
+{"category":"Phone","name":"nubia Z70 Ultra","price":899.99},
+{"category":"Phone","name":"Tecno Phantom V Fold 2","price":999.99},
+
+# ==========================
+# LAPTOP
+# ==========================
+
+{"category":"Laptop","name":"Gigabyte Aorus 17X","price":2399.99},
+{"category":"Laptop","name":"Razer Blade 16","price":2999.99},
+{"category":"Laptop","name":"Alienware m18 R2","price":2899.99},
+{"category":"Laptop","name":"Framework Laptop 16","price":1899.99},
+{"category":"Laptop","name":"LG Gram Pro 16","price":1799.99},
+
+# ==========================
+# TABLET
+# ==========================
+
+{"category":"Tablet","name":"Xiaomi Pad 7 Pro","price":649.99},
+{"category":"Tablet","name":"Google Pixel Tablet","price":499.99},
+{"category":"Tablet","name":"Huawei MatePad Pro 13.2","price":899.99},
+{"category":"Tablet","name":"Redmi Pad SE","price":249.99},
+{"category":"Tablet","name":"Doogee T30 Max","price":349.99},
 
 # ==========================
 # WATCH
 # ==========================
 
-{"category":"Watch","name":"Apple Watch Series 10 GPS","price":399.99},
-{"category":"Watch","name":"Samsung Galaxy Watch Ultra","price":649.99},
-{"category":"Watch","name":"Garmin Forerunner 965","price":599.99},
-{"category":"Watch","name":"Huawei Watch GT 5 Pro","price":349.99},
-{"category":"Watch","name":"Amazfit Balance Smartwatch","price":249.99},
+{"category":"Watch","name":"Garmin Venu 3","price":449.99},
+{"category":"Watch","name":"Polar Vantage V3","price":599.99},
+{"category":"Watch","name":"Tissot PRX Powermatic 80","price":725.00},
+{"category":"Watch","name":"Seiko Prospex Diver","price":895.00},
+{"category":"Watch","name":"Citizen Promaster Dive","price":495.00},
 
 # ==========================
 # CAMERA
 # ==========================
 
-{"category":"Camera","name":"Sony ZV-E10 II","price":999.99},
-{"category":"Camera","name":"Canon EOS R10","price":1099.99},
-{"category":"Camera","name":"Nikon Z50 II","price":999.99},
-{"category":"Camera","name":"DJI Osmo Pocket 3","price":519.99},
-{"category":"Camera","name":"GoPro HERO13 Black","price":399.99},
+{"category":"Camera","name":"Canon EOS R6 Mark II","price":2499.99},
+{"category":"Camera","name":"Sony Alpha A7C II","price":2199.99},
+{"category":"Camera","name":"Nikon Zf Mirrorless","price":1999.99},
+{"category":"Camera","name":"Panasonic Lumix S5 II","price":1999.99},
+{"category":"Camera","name":"Ricoh GR IIIx","price":1099.99},
 
 # ==========================
 # GAMING
 # ==========================
 
-{"category":"Gaming","name":"ASUS ROG Ally X","price":799.99},
-{"category":"Gaming","name":"PlayStation Portal","price":199.99},
-{"category":"Gaming","name":"Xbox Wireless Controller","price":59.99},
-{"category":"Gaming","name":"Logitech G923 Racing Wheel","price":349.99},
-{"category":"Gaming","name":"Razer Kishi Ultra","price":149.99},
-
-# ==========================
-# ELECTRONICS
-# ==========================
-
-{"category":"Electronics","name":"Anker Prime Power Bank 27650mAh","price":179.99},
-{"category":"Electronics","name":"UGREEN Nexode 140W Charger","price":99.99},
-{"category":"Electronics","name":"Belkin MagSafe Charger","price":49.99},
-{"category":"Electronics","name":"Samsung T9 Portable SSD 2TB","price":229.99},
-{"category":"Electronics","name":"SanDisk Extreme Pro SDXC 256GB","price":79.99},
+{"category":"Gaming","name":"ASUS ROG Chakram X Mouse","price":149.99},
+{"category":"Gaming","name":"Corsair K100 RGB Keyboard","price":229.99},
+{"category":"Gaming","name":"Secretlab Titan Evo Chair","price":599.99},
+{"category":"Gaming","name":"Elgato HD60 X Capture Card","price":199.99},
+{"category":"Gaming","name":"AOC 27 Inch Gaming Monitor","price":329.99},
 
 # ==========================
 # COMPUTER
 # ==========================
 
-{"category":"Computer","name":"Logitech MX Master 3S Mouse","price":99.99},
-{"category":"Computer","name":"Keychron K8 Pro Mechanical Keyboard","price":109.99},
-{"category":"Computer","name":"Dell WD22TB4 Thunderbolt Dock","price":299.99},
-{"category":"Computer","name":"Samsung Odyssey G5 32 Monitor","price":329.99},
-{"category":"Computer","name":"Crucial X10 Pro Portable SSD","price":169.99},
-
-# ==========================
-# HOME & OFFICE
-# ==========================
-
-{"category":"Home & Office","name":"Herman Miller Aeron Chair","price":1499.99},
-{"category":"Home & Office","name":"FlexiSpot Standing Desk E7","price":499.99},
-{"category":"Home & Office","name":"Brother ADS-1700W Scanner","price":299.99},
-{"category":"Home & Office","name":"Philips LED Desk Lamp","price":69.99},
-{"category":"Home & Office","name":"Steel Storage Cabinet","price":269.99},
+{"category":"Computer","name":"Intel Core Ultra 7 265K","price":459.99},
+{"category":"Computer","name":"Corsair RM1000x Power Supply","price":199.99},
+{"category":"Computer","name":"Noctua NH-D15 CPU Cooler","price":119.99},
+{"category":"Computer","name":"WD Black SN850X 4TB SSD","price":329.99},
+{"category":"Computer","name":"NZXT H9 Flow Case","price":199.99},
 
 # ==========================
 # APPLIANCES
 # ==========================
 
-{"category":"Appliances","name":"Dyson V15 Detect Vacuum","price":749.99},
-{"category":"Appliances","name":"Shark FlexStyle Hair Dryer","price":299.99},
-{"category":"Appliances","name":"Breville Smart Oven Air Fryer","price":399.99},
-{"category":"Appliances","name":"Instant Pot Duo 8L","price":129.99},
-{"category":"Appliances","name":"Philips Air Purifier 3000i","price":349.99},
+{"category":"Appliances","name":"Dyson Purifier Cool TP10","price":499.99},
+{"category":"Appliances","name":"Samsung Microwave Oven","price":249.99},
+{"category":"Appliances","name":"Bosch Coffee Machine","price":899.99},
+{"category":"Appliances","name":"Tefal Steam Iron","price":119.99},
+{"category":"Appliances","name":"Midea Chest Freezer","price":699.99},
+
+# ==========================
+# HOME & OFFICE
+# ==========================
+
+{"category":"Home & Office","name":"Standing Bookshelf","price":219.99},
+{"category":"Home & Office","name":"Executive Office Desk","price":499.99},
+{"category":"Home & Office","name":"Wooden TV Console","price":329.99},
+{"category":"Home & Office","name":"Modern Bedside Cabinet","price":149.99},
+{"category":"Home & Office","name":"Memory Foam Office Cushion","price":49.99},
+
+# ==========================
+# ELECTRONICS
+# ==========================
+
+{"category":"Electronics","name":"TP-Link Archer BE800 Router","price":599.99},
+{"category":"Electronics","name":"Synology DS224+ NAS","price":349.99},
+{"category":"Electronics","name":"Google Chromecast 4K","price":69.99},
+{"category":"Electronics","name":"Amazon Fire TV Stick 4K Max","price":59.99},
+{"category":"Electronics","name":"Epson EcoTank ET-4850 Printer","price":449.99},
 
 
 # ==========================
-# PHONES
+# PHONE
 # ==========================
 
-{"category":"Phone","name":"OnePlus 13","price":899.99},
-{"category":"Phone","name":"Xiaomi 15 Ultra","price":1099.99},
-{"category":"Phone","name":"OPPO Find X8 Pro","price":999.99},
-{"category":"Phone","name":"Vivo X200 Pro","price":999.99},
-{"category":"Phone","name":"Nothing Phone 3","price":699.99},
+{"category":"Phone","name":"Honor 400 Pro","price":799.99},
+{"category":"Phone","name":"Infinix Zero Flip","price":649.99},
+{"category":"Phone","name":"RedMagic 10 Pro","price":999.99},
+{"category":"Phone","name":"Meizu 22 Pro","price":899.99},
+{"category":"Phone","name":"ZTE Axon 70 Ultra","price":849.99},
 
 # ==========================
-# LAPTOPS
+# LAPTOP
 # ==========================
 
-{"category":"Laptop","name":"Dell Inspiron 16 Plus","price":1299.99},
-{"category":"Laptop","name":"HP OMEN 16 Gaming Laptop","price":1599.99},
-{"category":"Laptop","name":"Lenovo Yoga 9i","price":1799.99},
-{"category":"Laptop","name":"ASUS Vivobook S15 OLED","price":1099.99},
-{"category":"Laptop","name":"Microsoft Surface Laptop 7","price":1499.99},
+{"category":"Laptop","name":"Lenovo Legion Slim 7i","price":1899.99},
+{"category":"Laptop","name":"ASUS ProArt P16","price":2199.99},
+{"category":"Laptop","name":"Dell Precision 3591","price":2399.99},
+{"category":"Laptop","name":"Acer Predator Helios Neo 16","price":1699.99},
+{"category":"Laptop","name":"HP Pavilion Aero 13","price":1099.99},
 
 # ==========================
-# TABLETS
+# TABLET
 # ==========================
 
-{"category":"Tablet","name":"Apple iPad Air M3","price":699.99},
-{"category":"Tablet","name":"Samsung Galaxy Tab S10+","price":999.99},
-{"category":"Tablet","name":"OnePlus Pad 2","price":549.99},
-{"category":"Tablet","name":"HONOR MagicPad 2","price":649.99},
-{"category":"Tablet","name":"Lenovo Tab Plus","price":329.99},
+{"category":"Tablet","name":"Blackview Mega 8","price":279.99},
+{"category":"Tablet","name":"Teclast T65 Max","price":329.99},
+{"category":"Tablet","name":"Microsoft Surface Pro 11","price":1399.99},
+{"category":"Tablet","name":"Amazon Fire Max 11","price":229.99},
+{"category":"Tablet","name":"Lenovo Legion Y700 Tablet","price":549.99},
 
 # ==========================
-# WATCHES
+# WATCH
 # ==========================
 
-{"category":"Watch","name":"Garmin Instinct 3 Solar","price":499.99},
-{"category":"Watch","name":"COROS Pace Pro","price":349.99},
-{"category":"Watch","name":"Fitbit Sense 3","price":299.99},
-{"category":"Watch","name":"Suunto Race S","price":399.99},
-{"category":"Watch","name":"Casio Edifice ECB-2200","price":249.99},
+{"category":"Watch","name":"Withings ScanWatch 2","price":349.99},
+{"category":"Watch","name":"Mobvoi TicWatch Pro 5","price":329.99},
+{"category":"Watch","name":"Garmin Epix Pro Gen 2","price":899.99},
+{"category":"Watch","name":"Huawei Watch Fit 4 Pro","price":279.99},
+{"category":"Watch","name":"Fossil Gen 7 Smartwatch","price":299.99},
 
 # ==========================
-# CAMERAS
+# CAMERA
 # ==========================
 
-{"category":"Camera","name":"Sony A6700 Mirrorless Camera","price":1499.99},
-{"category":"Camera","name":"Canon PowerShot V10","price":429.99},
-{"category":"Camera","name":"Insta360 X4 Action Camera","price":499.99},
-{"category":"Camera","name":"DJI Action 5 Pro","price":399.99},
-{"category":"Camera","name":"Fujifilm Instax Mini 99","price":199.99},
+{"category":"Camera","name":"Canon EOS RP","price":1299.99},
+{"category":"Camera","name":"Sony FX30 Cinema Camera","price":1799.99},
+{"category":"Camera","name":"Nikon Coolpix P1100","price":1099.99},
+{"category":"Camera","name":"OM System OM-1 Mark II","price":2199.99},
+{"category":"Camera","name":"Leica D-Lux 8","price":1599.99},
 
 # ==========================
 # GAMING
 # ==========================
 
-{"category":"Gaming","name":"SteelSeries Apex Pro Keyboard","price":199.99},
-{"category":"Gaming","name":"HyperX Cloud III Wireless","price":169.99},
-{"category":"Gaming","name":"Logitech G502 X Plus Mouse","price":159.99},
-{"category":"Gaming","name":"Elgato Stream Deck XL","price":249.99},
-{"category":"Gaming","name":"Nintendo Switch Pro Controller","price":69.99},
-
-# ==========================
-# ELECTRONICS
-# ==========================
-
-{"category":"Electronics","name":"Sony SRS-XG300 Speaker","price":299.99},
-{"category":"Electronics","name":"Apple AirPods 4 ANC","price":179.99},
-{"category":"Electronics","name":"Samsung Galaxy Buds3 Pro","price":249.99},
-{"category":"Electronics","name":"DJI Mic 2 Wireless Microphone","price":349.99},
-{"category":"Electronics","name":"EcoFlow River 2 Portable Power Station","price":249.99},
+{"category":"Gaming","name":"Razer Wolverine V3 Pro Controller","price":199.99},
+{"category":"Gaming","name":"Thrustmaster T300 RS GT","price":449.99},
+{"category":"Gaming","name":"SteelSeries Arctis Nova Pro","price":349.99},
+{"category":"Gaming","name":"Logitech G Pro X Superlight 2","price":159.99},
+{"category":"Gaming","name":"MSI MAG 274QRF Gaming Monitor","price":399.99},
 
 # ==========================
 # COMPUTER
 # ==========================
 
-{"category":"Computer","name":"Kingston Fury Beast DDR5 32GB","price":149.99},
-{"category":"Computer","name":"Samsung 990 EVO Plus 2TB SSD","price":189.99},
-{"category":"Computer","name":"ASUS TUF RTX 5070 Graphics Card","price":699.99},
-{"category":"Computer","name":"AMD Ryzen 7 9800X3D Processor","price":479.99},
-{"category":"Computer","name":"MSI MAG B850 Tomahawk Motherboard","price":279.99},
-
-# ==========================
-# HOME & OFFICE
-# ==========================
-
-{"category":"Home & Office","name":"Ergonomic Mesh Office Chair","price":299.99},
-{"category":"Home & Office","name":"L-Shaped Computer Desk","price":249.99},
-{"category":"Home & Office","name":"Fireproof Document Safe","price":189.99},
-{"category":"Home & Office","name":"Adjustable Monitor Stand","price":69.99},
-{"category":"Home & Office","name":"Portable Whiteboard Easel","price":99.99},
+{"category":"Computer","name":"Corsair Vengeance DDR5 64GB","price":269.99},
+{"category":"Computer","name":"Gigabyte X870 AORUS Elite","price":329.99},
+{"category":"Computer","name":"Intel Arc B580 Graphics Card","price":449.99},
+{"category":"Computer","name":"Crucial T705 Gen5 SSD 2TB","price":289.99},
+{"category":"Computer","name":"Cooler Master MasterLiquid 360","price":169.99},
 
 # ==========================
 # APPLIANCES
 # ==========================
 
-{"category":"Appliances","name":"Bosch Series 8 Dishwasher","price":1199.99},
-{"category":"Appliances","name":"LG InstaView Refrigerator","price":2499.99},
-{"category":"Appliances","name":"Samsung Bespoke AI Washer","price":1499.99},
-{"category":"Appliances","name":"Ninja Creami Ice Cream Maker","price":229.99},
-{"category":"Appliances","name":"KitchenAid Artisan Stand Mixer","price":449.99},
+{"category":"Appliances","name":"Hisense Chest Freezer","price":749.99},
+{"category":"Appliances","name":"Panasonic Bread Maker","price":199.99},
+{"category":"Appliances","name":"Kenwood Chef XL Mixer","price":599.99},
+{"category":"Appliances","name":"Electrolux Vacuum Cleaner","price":349.99},
+{"category":"Appliances","name":"Haier Twin Tub Washing Machine","price":599.99},
 
+# ==========================
+# HOME & OFFICE
+# ==========================
+
+{"category":"Home & Office","name":"Adjustable Drafting Table","price":349.99},
+{"category":"Home & Office","name":"Minimalist Office Bookshelf","price":199.99},
+{"category":"Home & Office","name":"Rolling Storage Cabinet","price":169.99},
+{"category":"Home & Office","name":"Luxury Executive Sofa Chair","price":699.99},
+{"category":"Home & Office","name":"Glass Office Coffee Table","price":249.99},
+
+# ==========================
+# ELECTRONICS
+# ==========================
+
+{"category":"Electronics","name":"Netgear Nighthawk RS700 Router","price":699.99},
+{"category":"Electronics","name":"Ubiquiti UniFi Dream Machine Pro","price":499.99},
+{"category":"Electronics","name":"APC Smart UPS 1500VA","price":649.99},
+{"category":"Electronics","name":"BenQ TK700 4K Projector","price":1599.99},
+{"category":"Electronics","name":"ViewSonic VA2715 Monitor","price":189.99},
+
+
+
+# ==========================
+# PHONE
+# ==========================
+
+{"category":"Phone","name":"Honor Magic V3 Fold","price":1599.99},
+{"category":"Phone","name":"Motorola Razr 60 Ultra","price":1199.99},
+{"category":"Phone","name":"Tecno Camon 40 Premier","price":699.99},
+{"category":"Phone","name":"Infinix GT 30 Pro","price":549.99},
+{"category":"Phone","name":"Realme Narzo 80 Pro","price":429.99},
+
+# ==========================
+# LAPTOP
+# ==========================
+
+{"category":"Laptop","name":"ASUS ExpertBook B9","price":1999.99},
+{"category":"Laptop","name":"Dell Latitude 7450","price":1849.99},
+{"category":"Laptop","name":"HP ZBook Firefly 16","price":2299.99},
+{"category":"Laptop","name":"Samsung Galaxy Book5 Pro","price":1699.99},
+{"category":"Laptop","name":"Lenovo LOQ 15 Gaming Laptop","price":1299.99},
+
+# ==========================
+# TABLET
+# ==========================
+
+{"category":"Tablet","name":"Xiaomi Redmi Pad Pro 5G","price":379.99},
+{"category":"Tablet","name":"Huawei MatePad 12X","price":649.99},
+{"category":"Tablet","name":"Honor Pad X9 Pro","price":299.99},
+{"category":"Tablet","name":"Blackview Tab 18","price":319.99},
+{"category":"Tablet","name":"Lenovo Tab M11","price":229.99},
+
+# ==========================
+# WATCH
+# ==========================
+
+{"category":"Watch","name":"Garmin Fenix 8 Solar","price":1099.99},
+{"category":"Watch","name":"Casio G-Shock Rangeman","price":499.99},
+{"category":"Watch","name":"Citizen Tsuyosa Automatic","price":429.99},
+{"category":"Watch","name":"Seiko 5 Sports GMT","price":459.99},
+{"category":"Watch","name":"Huawei Watch D2","price":399.99},
+
+# ==========================
+# CAMERA
+# ==========================
+
+{"category":"Camera","name":"Canon EOS R100","price":699.99},
+{"category":"Camera","name":"Sony ZV-1 II","price":899.99},
+{"category":"Camera","name":"Panasonic Lumix G100D","price":749.99},
+{"category":"Camera","name":"DJI Mini 4 Pro Drone","price":999.99},
+{"category":"Camera","name":"Insta360 Ace Pro","price":449.99},
+
+# ==========================
+# GAMING
+# ==========================
+
+{"category":"Gaming","name":"ASUS TUF Gaming K3 Keyboard","price":89.99},
+{"category":"Gaming","name":"HyperX Pulsefire Haste 2","price":79.99},
+{"category":"Gaming","name":"Corsair HS80 RGB Wireless","price":149.99},
+{"category":"Gaming","name":"PlayStation VR2","price":549.99},
+{"category":"Gaming","name":"Xbox Elite Wireless Controller Series 2","price":179.99},
+
+# ==========================
+# COMPUTER
+# ==========================
+
+{"category":"Computer","name":"ASRock X870 Steel Legend Motherboard","price":299.99},
+{"category":"Computer","name":"Samsung 9100 Pro SSD 4TB","price":429.99},
+{"category":"Computer","name":"Kingston KC3000 2TB SSD","price":199.99},
+{"category":"Computer","name":"be quiet! Dark Rock Pro 5","price":109.99},
+{"category":"Computer","name":"Corsair iCUE 5000D Airflow Case","price":189.99},
+
+# ==========================
+# APPLIANCES
+# ==========================
+
+{"category":"Appliances","name":"LG CordZero Vacuum","price":699.99},
+{"category":"Appliances","name":"Bosch Series 6 Washing Machine","price":949.99},
+{"category":"Appliances","name":"Panasonic Steam Oven","price":549.99},
+{"category":"Appliances","name":"Philips LatteGo Coffee Machine","price":799.99},
+{"category":"Appliances","name":"TCL Smart Air Conditioner","price":899.99},
+
+# ==========================
+# HOME & OFFICE
+# ==========================
+
+{"category":"Home & Office","name":"Oak Executive Bookshelf","price":349.99},
+{"category":"Home & Office","name":"Electric Recliner Chair","price":799.99},
+{"category":"Home & Office","name":"Metal Filing Locker","price":219.99},
+{"category":"Home & Office","name":"Adjustable Study Desk","price":279.99},
+{"category":"Home & Office","name":"Modern TV Entertainment Unit","price":399.99},
+
+# ==========================
+# ELECTRONICS
+# ==========================
+
+{"category":"Electronics","name":"LG CineBeam Q Projector","price":1299.99},
+{"category":"Electronics","name":"Anker SOLIX C800 Power Station","price":649.99},
+{"category":"Electronics","name":"TP-Link Deco BE85 Mesh WiFi 7","price":999.99},
+{"category":"Electronics","name":"Synology BeeStation","price":249.99},
+{"category":"Electronics","name":"Dell UltraSharp 32 4K USB-C Hub Monitor","price":899.99},
 
 ]
 
