@@ -50,7 +50,7 @@ GENDER_CHOICES = [
 # =========================================================
 # PHONE NORMALIZER
 # =========================================================
-
+"""
 def normalize_phone_number(
     country_code,
     phone
@@ -105,7 +105,46 @@ def normalize_phone_number(
         raise forms.ValidationError(
             "Enter a valid phone number."
         )
+"""
 
+def normalize_phone_number(country_code, phone):
+    phone = (
+        phone.strip()
+        .replace(" ", "")
+        .replace("-", "")
+        .replace("(", "")
+        .replace(")", "")
+    )
+
+    # Remove leading +
+    if phone.startswith("+"):
+        phone = phone[1:]
+
+    # Remove selected country code if user typed it
+    code = country_code.lstrip("+")
+
+    if phone.startswith(code):
+        phone = phone[len(code):]
+
+    # Remove leading zero after country code
+    if phone.startswith("0"):
+        phone = phone[1:]
+
+    raw_phone = f"+{code}{phone}"
+
+    try:
+        parsed_phone = phonenumbers.parse(raw_phone, None)
+
+        if not phonenumbers.is_valid_number(parsed_phone):
+            raise forms.ValidationError("Enter a valid phone number.")
+
+        return phonenumbers.format_number(
+            parsed_phone,
+            phonenumbers.PhoneNumberFormat.E164,
+        )
+
+    except phonenumbers.NumberParseException:
+        raise forms.ValidationError("Enter a valid phone number.")
 
 # =========================================================
 # SIGNUP FORM
