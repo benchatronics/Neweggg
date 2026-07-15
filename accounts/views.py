@@ -431,7 +431,7 @@ def mobile_profile_view(request):
 
         messages.error(
             request,
-            "Please check and correct the errors below."
+            "Please check and correct the errors below. \n remove the country code if you have added it , \n country code is there by default"
         )
 
     else:
