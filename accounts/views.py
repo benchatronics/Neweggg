@@ -264,7 +264,7 @@ def settings_view(request):
 
         messages.error(
             request,
-            "Please correct the errors below."
+            "Please correct the errors below and also check your mobile number , if you added country code remove it."
         )
 
     else:
