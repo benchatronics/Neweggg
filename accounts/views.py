@@ -158,7 +158,7 @@ def change_password_view(request):
 
         messages.error(
             request,
-            "Please check and correct the errors below."
+            "Please check and correct the errors below. \nif you added country code your number remove it, because it is there by default"
         )
 
     if request.user_agent.is_mobile:
