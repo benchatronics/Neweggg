@@ -362,383 +362,687 @@ FEATURES = {
 PRODUCTS = [
 
 # ==========================
-# BEAUTY SALON EQUIPMENT
+# WELDING EQUIPMENT
 # ==========================
 
-{"category":"Beauty Salon Equipment","name":"Professional Barber Chair","price":899.99},
-{"category":"Beauty Salon Equipment","name":"Salon Shampoo Backwash Unit","price":1299.99},
-{"category":"Beauty Salon Equipment","name":"Professional Hair Steamer","price":349.99},
-{"category":"Beauty Salon Equipment","name":"Salon Styling Station","price":499.99},
-{"category":"Beauty Salon Equipment","name":"LED Makeup Vanity Mirror","price":249.99},
-{"category":"Beauty Salon Equipment","name":"Professional Nail Dust Collector","price":169.99},
-{"category":"Beauty Salon Equipment","name":"Electric Facial Steamer","price":199.99},
-{"category":"Beauty Salon Equipment","name":"Professional Wax Heater","price":69.99},
-{"category":"Beauty Salon Equipment","name":"Salon Rolling Trolley Cart","price":129.99},
-{"category":"Beauty Salon Equipment","name":"Hydraulic Salon Stool","price":149.99},
+{"category":"Welding Equipment","name":"MIG Welding Machine 250A","price":1499.99},
+{"category":"Welding Equipment","name":"TIG Welding Machine 200A","price":1799.99},
+{"category":"Welding Equipment","name":"Plasma Cutting Machine 60A","price":1899.99},
+{"category":"Welding Equipment","name":"Welding Positioner Table","price":1299.99},
+{"category":"Welding Equipment","name":"Auto Darkening Welding Helmet","price":169.99},
+{"category":"Welding Equipment","name":"Heavy Duty Welding Cart","price":299.99},
+{"category":"Welding Equipment","name":"Portable Welding Fume Extractor","price":999.99},
+{"category":"Welding Equipment","name":"Magnetic Welding Clamp Set","price":89.99},
+{"category":"Welding Equipment","name":"Welding Electrode Oven","price":649.99},
+{"category":"Welding Equipment","name":"Industrial Spot Welder","price":2299.99},
 
 # ==========================
-# BAKERY EQUIPMENT
+# HVAC EQUIPMENT
 # ==========================
 
-{"category":"Bakery Equipment","name":"Commercial Bread Oven","price":3499.99},
-{"category":"Bakery Equipment","name":"Planetary Dough Mixer","price":1899.99},
-{"category":"Bakery Equipment","name":"Commercial Dough Sheeter","price":2499.99},
-{"category":"Bakery Equipment","name":"Bakery Proofing Cabinet","price":1599.99},
-{"category":"Bakery Equipment","name":"Commercial Cake Display Fridge","price":2299.99},
-{"category":"Bakery Equipment","name":"Bread Slicing Machine","price":899.99},
-{"category":"Bakery Equipment","name":"Commercial Cookie Depositor","price":1699.99},
-{"category":"Bakery Equipment","name":"Commercial Spiral Mixer","price":2199.99},
-{"category":"Bakery Equipment","name":"Bakery Cooling Rack","price":299.99},
-{"category":"Bakery Equipment","name":"Commercial Cake Turner","price":159.99},
+{"category":"HVAC Equipment","name":"Portable Air Duct Blower","price":699.99},
+{"category":"HVAC Equipment","name":"Digital Refrigerant Manifold Gauge","price":349.99},
+{"category":"HVAC Equipment","name":"HVAC Vacuum Pump","price":499.99},
+{"category":"HVAC Equipment","name":"Refrigerant Recovery Machine","price":1899.99},
+{"category":"HVAC Equipment","name":"Coil Cleaning Machine","price":599.99},
+{"category":"HVAC Equipment","name":"Duct Leakage Tester","price":1299.99},
+{"category":"HVAC Equipment","name":"Portable Air Quality Meter","price":269.99},
+{"category":"HVAC Equipment","name":"HVAC Pipe Bender Kit","price":159.99},
+{"category":"HVAC Equipment","name":"Digital Clamp Thermometer","price":139.99},
+{"category":"HVAC Equipment","name":"Condensate Pump","price":219.99},
 
 # ==========================
-# CAR ACCESSORIES
+# RETAIL EQUIPMENT
 # ==========================
 
-{"category":"Car Accessories","name":"Portable Car Refrigerator","price":349.99},
-{"category":"Car Accessories","name":"Wireless Car Vacuum Cleaner","price":89.99},
-{"category":"Car Accessories","name":"Car Jump Starter Power Bank","price":149.99},
-{"category":"Car Accessories","name":"Digital Tire Inflator","price":79.99},
-{"category":"Car Accessories","name":"Car Seat Organizer","price":34.99},
-{"category":"Car Accessories","name":"Car Roof Cargo Box","price":699.99},
-{"category":"Car Accessories","name":"Universal Roof Rack","price":249.99},
-{"category":"Car Accessories","name":"Rear View Dash Camera","price":179.99},
-{"category":"Car Accessories","name":"Portable Car Air Purifier","price":69.99},
-{"category":"Car Accessories","name":"Wireless OBD2 Scanner","price":99.99},
+{"category":"Retail Equipment","name":"Retail Gondola Shelving","price":599.99},
+{"category":"Retail Equipment","name":"Glass Display Showcase","price":899.99},
+{"category":"Retail Equipment","name":"Checkout Counter","price":999.99},
+{"category":"Retail Equipment","name":"Shopping Basket Set","price":149.99},
+{"category":"Retail Equipment","name":"Retail Price Tag Gun","price":49.99},
+{"category":"Retail Equipment","name":"Queue Barrier Stand","price":129.99},
+{"category":"Retail Equipment","name":"Promotional Display Rack","price":249.99},
+{"category":"Retail Equipment","name":"Retail Security Mirror","price":89.99},
+{"category":"Retail Equipment","name":"Countertop Display Stand","price":79.99},
+{"category":"Retail Equipment","name":"Merchandise Display Spinner","price":199.99},
 
 # ==========================
-# POWER EQUIPMENT
+# FISH FARMING EQUIPMENT
 # ==========================
 
-{"category":"Power Equipment","name":"Portable Diesel Generator 8kVA","price":2499.99},
-{"category":"Power Equipment","name":"Portable Petrol Generator 5kVA","price":1199.99},
-{"category":"Power Equipment","name":"Inverter Generator 3.5kVA","price":1499.99},
-{"category":"Power Equipment","name":"Solar Inverter 5kW","price":1899.99},
-{"category":"Power Equipment","name":"Lithium Solar Battery 10kWh","price":3999.99},
-{"category":"Power Equipment","name":"Solar Charge Controller MPPT","price":299.99},
-{"category":"Power Equipment","name":"Automatic Voltage Regulator","price":199.99},
-{"category":"Power Equipment","name":"Portable Power Distribution Box","price":499.99},
-{"category":"Power Equipment","name":"Industrial Battery Charger","price":699.99},
-{"category":"Power Equipment","name":"Portable Welding Generator","price":2899.99},
+{"category":"Fish Farming Equipment","name":"Fish Pond Aerator","price":1199.99},
+{"category":"Fish Farming Equipment","name":"Automatic Fish Feeder","price":399.99},
+{"category":"Fish Farming Equipment","name":"Water Quality Test Kit","price":169.99},
+{"category":"Fish Farming Equipment","name":"Fish Grading Basket","price":89.99},
+{"category":"Fish Farming Equipment","name":"Pond Water Pump","price":799.99},
+{"category":"Fish Farming Equipment","name":"Floating Fish Cage","price":2499.99},
+{"category":"Fish Farming Equipment","name":"Aquaculture Oxygen Generator","price":3299.99},
+{"category":"Fish Farming Equipment","name":"Fish Harvest Net","price":149.99},
+{"category":"Fish Farming Equipment","name":"Pond Water Filter System","price":999.99},
+{"category":"Fish Farming Equipment","name":"Digital Dissolved Oxygen Meter","price":459.99},
 
 # ==========================
-# HOTEL SUPPLIES
+# POS EQUIPMENT
 # ==========================
 
-{"category":"Hotel Supplies","name":"Hotel Luggage Trolley","price":699.99},
-{"category":"Hotel Supplies","name":"Electronic Hotel Room Safe","price":249.99},
-{"category":"Hotel Supplies","name":"Commercial Housekeeping Cart","price":599.99},
-{"category":"Hotel Supplies","name":"Hotel Mini Refrigerator","price":349.99},
-{"category":"Hotel Supplies","name":"Hotel Key Card Encoder","price":499.99},
-{"category":"Hotel Supplies","name":"Commercial Linen Cart","price":399.99},
-{"category":"Hotel Supplies","name":"Hotel Room Service Trolley","price":649.99},
-{"category":"Hotel Supplies","name":"Luxury Hotel Bathrobe Set","price":129.99},
-{"category":"Hotel Supplies","name":"Hotel Door Number Sign Set","price":59.99},
-{"category":"Hotel Supplies","name":"Commercial Laundry Cart","price":349.99},
+{"category":"POS Equipment","name":"15 Inch POS Touchscreen Terminal","price":999.99},
+{"category":"POS Equipment","name":"Thermal Receipt Printer","price":189.99},
+{"category":"POS Equipment","name":"USB Barcode Scanner","price":89.99},
+{"category":"POS Equipment","name":"Cash Drawer Heavy Duty","price":169.99},
+{"category":"POS Equipment","name":"Customer Pole Display","price":129.99},
+{"category":"POS Equipment","name":"Wireless Barcode Scanner","price":149.99},
+{"category":"POS Equipment","name":"POS Card Reader","price":249.99},
+{"category":"POS Equipment","name":"Portable POS Terminal","price":699.99},
+{"category":"POS Equipment","name":"Barcode Label Printer","price":299.99},
+{"category":"POS Equipment","name":"POS Keyboard with Magnetic Reader","price":219.99},
 
 # ==========================
-# INDUSTRIAL EQUIPMENT
+# WOODWORKING EQUIPMENT
 # ==========================
 
-{"category":"Industrial Equipment","name":"Air Compressor 100L","price":899.99},
-{"category":"Industrial Equipment","name":"Industrial Air Dryer","price":1199.99},
-{"category":"Industrial Equipment","name":"Hydraulic Press 20 Ton","price":1499.99},
-{"category":"Industrial Equipment","name":"Electric Chain Hoist 2 Ton","price":899.99},
-{"category":"Industrial Equipment","name":"Manual Pallet Jack","price":499.99},
-{"category":"Industrial Equipment","name":"Electric Pallet Truck","price":2999.99},
-{"category":"Industrial Equipment","name":"Forklift Safety Cage","price":899.99},
-{"category":"Industrial Equipment","name":"Industrial Workbench","price":599.99},
-{"category":"Industrial Equipment","name":"Heavy Duty Storage Shelving","price":399.99},
-{"category":"Industrial Equipment","name":"Industrial Tool Cabinet","price":699.99},
+{"category":"Woodworking Equipment","name":"Cabinet Table Saw","price":2499.99},
+{"category":"Woodworking Equipment","name":"Thickness Planer 13 Inch","price":899.99},
+{"category":"Woodworking Equipment","name":"Wood Jointer Machine","price":1499.99},
+{"category":"Woodworking Equipment","name":"Floor Standing Band Saw","price":1699.99},
+{"category":"Woodworking Equipment","name":"Wood Lathe Machine","price":1299.99},
+{"category":"Woodworking Equipment","name":"Drum Sanding Machine","price":1899.99},
+{"category":"Woodworking Equipment","name":"Dust Collection System","price":999.99},
+{"category":"Woodworking Equipment","name":"Router Table Station","price":649.99},
+{"category":"Woodworking Equipment","name":"Edge Banding Machine","price":2999.99},
+{"category":"Woodworking Equipment","name":"Wood Mortising Machine","price":1199.99},
 
 # ==========================
-# LAB EQUIPMENT
+# CONSTRUCTION EQUIPMENT
 # ==========================
 
-{"category":"Lab Equipment","name":"Digital Laboratory Microscope","price":799.99},
-{"category":"Lab Equipment","name":"Laboratory Centrifuge","price":1299.99},
-{"category":"Lab Equipment","name":"Digital Laboratory Balance","price":599.99},
-{"category":"Lab Equipment","name":"Magnetic Stirrer Hot Plate","price":249.99},
-{"category":"Lab Equipment","name":"Laboratory Incubator","price":1499.99},
-{"category":"Lab Equipment","name":"Laboratory Water Bath","price":499.99},
-{"category":"Lab Equipment","name":"Laboratory pH Meter","price":199.99},
-{"category":"Lab Equipment","name":"Digital Refractometer","price":299.99},
-{"category":"Lab Equipment","name":"Laboratory Pipette Set","price":179.99},
-{"category":"Lab Equipment","name":"Glass Beaker Set","price":69.99},
+{"category":"Construction Equipment","name":"Concrete Power Trowel","price":2299.99},
+{"category":"Construction Equipment","name":"Plate Compactor Machine","price":1499.99},
+{"category":"Construction Equipment","name":"Concrete Vibrator","price":499.99},
+{"category":"Construction Equipment","name":"Rebar Cutting Machine","price":1899.99},
+{"category":"Construction Equipment","name":"Rebar Bending Machine","price":1999.99},
+{"category":"Construction Equipment","name":"Portable Cement Mixer","price":999.99},
+{"category":"Construction Equipment","name":"Laser Level System","price":449.99},
+{"category":"Construction Equipment","name":"Scaffolding Frame Set","price":1299.99},
+{"category":"Construction Equipment","name":"Brick Cutting Saw","price":1599.99},
+{"category":"Construction Equipment","name":"Concrete Core Drill Machine","price":1699.99},
 
 # ==========================
-# RESTAURANT EQUIPMENT
+# BEEKEEPING EQUIPMENT
 # ==========================
 
-{"category":"Restaurant Equipment","name":"Commercial Pizza Oven","price":2499.99},
-{"category":"Restaurant Equipment","name":"Commercial Meat Grinder","price":899.99},
-{"category":"Restaurant Equipment","name":"Commercial Dough Mixer","price":1699.99},
-{"category":"Restaurant Equipment","name":"Commercial Juice Dispenser","price":399.99},
-{"category":"Restaurant Equipment","name":"Commercial Ice Maker","price":1299.99},
-{"category":"Restaurant Equipment","name":"Commercial Display Fridge","price":1899.99},
-{"category":"Restaurant Equipment","name":"Commercial Shawarma Machine","price":999.99},
-{"category":"Restaurant Equipment","name":"Commercial Popcorn Machine","price":499.99},
-{"category":"Restaurant Equipment","name":"Commercial Cotton Candy Machine","price":599.99},
-{"category":"Restaurant Equipment","name":"Commercial Waffle Maker","price":449.99},
+{"category":"Beekeeping Equipment","name":"Langstroth Beehive Kit","price":299.99},
+{"category":"Beekeeping Equipment","name":"Electric Honey Extractor","price":899.99},
+{"category":"Beekeeping Equipment","name":"Bee Smoker Stainless Steel","price":49.99},
+{"category":"Beekeeping Equipment","name":"Protective Beekeeping Suit","price":139.99},
+{"category":"Beekeeping Equipment","name":"Bee Hive Tool Set","price":39.99},
+{"category":"Beekeeping Equipment","name":"Honey Uncapping Knife","price":59.99},
+{"category":"Beekeeping Equipment","name":"Queen Bee Rearing Kit","price":149.99},
+{"category":"Beekeeping Equipment","name":"Bee Feeder Box","price":34.99},
+{"category":"Beekeeping Equipment","name":"Honey Storage Bucket","price":69.99},
+{"category":"Beekeeping Equipment","name":"Bee Frame Holder","price":44.99},
 
 # ==========================
-# AGRICULTURE
+# AUTO REPAIR EQUIPMENT
 # ==========================
 
-{"category":"Agriculture","name":"Petrol Water Pump","price":699.99},
-{"category":"Agriculture","name":"Motorized Knapsack Sprayer","price":299.99},
-{"category":"Agriculture","name":"Seed Planting Machine","price":1499.99},
-{"category":"Agriculture","name":"Mini Power Tiller","price":2299.99},
-{"category":"Agriculture","name":"Grain Moisture Meter","price":249.99},
-{"category":"Agriculture","name":"Electric Corn Sheller","price":899.99},
-{"category":"Agriculture","name":"Rice Milling Machine","price":4999.99},
-{"category":"Agriculture","name":"Feed Pellet Machine","price":1799.99},
-{"category":"Agriculture","name":"Solar Water Pump Kit","price":2199.99},
-{"category":"Agriculture","name":"Portable Milking Machine","price":999.99},
+{"category":"Auto Repair Equipment","name":"2 Post Vehicle Lift","price":4999.99},
+{"category":"Auto Repair Equipment","name":"Hydraulic Transmission Jack","price":699.99},
+{"category":"Auto Repair Equipment","name":"Engine Hoist Crane","price":899.99},
+{"category":"Auto Repair Equipment","name":"Engine Stand Heavy Duty","price":249.99},
+{"category":"Auto Repair Equipment","name":"Brake Disc Lathe Machine","price":3599.99},
+{"category":"Auto Repair Equipment","name":"Injector Cleaning Machine","price":1499.99},
+{"category":"Auto Repair Equipment","name":"Battery Load Tester","price":199.99},
+{"category":"Auto Repair Equipment","name":"Radiator Pressure Tester","price":169.99},
+{"category":"Auto Repair Equipment","name":"Engine Compression Tester","price":149.99},
+{"category":"Auto Repair Equipment","name":"Wheel Alignment System","price":8999.99},
 
 # ==========================
-# MARINE
+# SOLAR EQUIPMENT
 # ==========================
 
-{"category":"Marine","name":"Inflatable Rescue Boat","price":3999.99},
-{"category":"Marine","name":"Electric Outboard Motor","price":1899.99},
-{"category":"Marine","name":"Marine GPS Navigator","price":799.99},
-{"category":"Marine","name":"Fish Finder Sonar","price":699.99},
-{"category":"Marine","name":"Marine VHF Radio","price":399.99},
-{"category":"Marine","name":"Boat Anchor Kit","price":199.99},
-{"category":"Marine","name":"Boat Safety Life Jacket","price":79.99},
-{"category":"Marine","name":"Waterproof Dry Storage Box","price":89.99},
-{"category":"Marine","name":"Marine Compass","price":149.99},
-{"category":"Marine","name":"Boat Steering Wheel Kit","price":299.99},
-
-
-# ==========================
-# PHOTOGRAPHY ACCESSORIES
-# ==========================
-
-{"category":"Photography Accessories","name":"Carbon Fiber Camera Tripod","price":249.99},
-{"category":"Photography Accessories","name":"Professional Camera Monopod","price":129.99},
-{"category":"Photography Accessories","name":"Camera Sling Bag","price":79.99},
-{"category":"Photography Accessories","name":"Professional Camera Backpack","price":159.99},
-{"category":"Photography Accessories","name":"Portable LED Video Light","price":119.99},
-{"category":"Photography Accessories","name":"Wireless Camera Remote","price":39.99},
-{"category":"Photography Accessories","name":"Camera Cleaning Kit Deluxe","price":34.99},
-{"category":"Photography Accessories","name":"128GB CFexpress Memory Card","price":199.99},
-{"category":"Photography Accessories","name":"Camera Battery Grip","price":169.99},
-{"category":"Photography Accessories","name":"Photography Reflector Kit","price":69.99},
+{"category":"Solar Equipment","name":"Monocrystalline Solar Panel 550W","price":329.99},
+{"category":"Solar Equipment","name":"Portable Solar Generator","price":1499.99},
+{"category":"Solar Equipment","name":"Hybrid Solar Inverter 10kW","price":2899.99},
+{"category":"Solar Equipment","name":"Lithium Battery Cabinet","price":2399.99},
+{"category":"Solar Equipment","name":"Solar Panel Mounting Rail Kit","price":229.99},
+{"category":"Solar Equipment","name":"MC4 Connector Kit","price":39.99},
+{"category":"Solar Equipment","name":"Solar Cable 100m Roll","price":179.99},
+{"category":"Solar Equipment","name":"DC Circuit Breaker Box","price":149.99},
+{"category":"Solar Equipment","name":"Solar Panel Cleaning Brush","price":119.99},
+{"category":"Solar Equipment","name":"Portable Solar Power Station","price":999.99},
 
 # ==========================
-# SMART CLASSROOM
+# WOODWORKING EQUIPMENT
 # ==========================
 
-{"category":"Smart Classroom","name":"Interactive Smart Whiteboard 75 Inch","price":3299.99},
-{"category":"Smart Classroom","name":"Classroom Document Camera","price":499.99},
-{"category":"Smart Classroom","name":"Wireless Classroom Microphone","price":249.99},
-{"category":"Smart Classroom","name":"Student Response Clicker Set","price":399.99},
-{"category":"Smart Classroom","name":"Digital Classroom Timer","price":69.99},
-{"category":"Smart Classroom","name":"Portable Classroom Speaker","price":149.99},
-{"category":"Smart Classroom","name":"Educational Coding Robot","price":299.99},
-{"category":"Smart Classroom","name":"STEM Robotics Kit","price":249.99},
-{"category":"Smart Classroom","name":"Digital Attendance Scanner","price":599.99},
-{"category":"Smart Classroom","name":"Interactive Learning Tablet","price":349.99},
+{"category":"Woodworking Equipment","name":"Cabinet Table Saw","price":2499.99},
+{"category":"Woodworking Equipment","name":"Thickness Planer 13 Inch","price":899.99},
+{"category":"Woodworking Equipment","name":"Wood Jointer Machine","price":1499.99},
+{"category":"Woodworking Equipment","name":"Floor Standing Band Saw","price":1699.99},
+{"category":"Woodworking Equipment","name":"Wood Lathe Machine","price":1299.99},
+{"category":"Woodworking Equipment","name":"Drum Sanding Machine","price":1899.99},
+{"category":"Woodworking Equipment","name":"Dust Collection System","price":999.99},
+{"category":"Woodworking Equipment","name":"Router Table Station","price":649.99},
+{"category":"Woodworking Equipment","name":"Edge Banding Machine","price":2999.99},
+{"category":"Woodworking Equipment","name":"Wood Mortising Machine","price":1199.99},
 
 # ==========================
-# BARBER SUPPLIES
+# CONSTRUCTION EQUIPMENT
 # ==========================
 
-{"category":"Barber Supplies","name":"Professional Hair Clipper","price":179.99},
-{"category":"Barber Supplies","name":"Cordless Hair Trimmer","price":129.99},
-{"category":"Barber Supplies","name":"Professional Barber Cape","price":24.99},
-{"category":"Barber Supplies","name":"Barber Tool Organizer","price":59.99},
-{"category":"Barber Supplies","name":"Professional Hair Dryer","price":149.99},
-{"category":"Barber Supplies","name":"Straight Razor Kit","price":69.99},
-{"category":"Barber Supplies","name":"Barber Neck Duster","price":19.99},
-{"category":"Barber Supplies","name":"Clipper Blade Set","price":39.99},
-{"category":"Barber Supplies","name":"Professional Barber Mirror","price":89.99},
-{"category":"Barber Supplies","name":"Hair Cutting Comb Set","price":29.99},
+{"category":"Construction Equipment","name":"Concrete Power Trowel","price":2299.99},
+{"category":"Construction Equipment","name":"Plate Compactor Machine","price":1499.99},
+{"category":"Construction Equipment","name":"Concrete Vibrator","price":499.99},
+{"category":"Construction Equipment","name":"Rebar Cutting Machine","price":1899.99},
+{"category":"Construction Equipment","name":"Rebar Bending Machine","price":1999.99},
+{"category":"Construction Equipment","name":"Portable Cement Mixer","price":999.99},
+{"category":"Construction Equipment","name":"Laser Level System","price":449.99},
+{"category":"Construction Equipment","name":"Scaffolding Frame Set","price":1299.99},
+{"category":"Construction Equipment","name":"Brick Cutting Saw","price":1599.99},
+{"category":"Construction Equipment","name":"Concrete Core Drill Machine","price":1699.99},
 
 # ==========================
-# FIRE SAFETY
+# BEEKEEPING EQUIPMENT
 # ==========================
 
-{"category":"Fire Safety","name":"Fire Extinguisher 6kg","price":79.99},
-{"category":"Fire Safety","name":"Fire Blanket","price":39.99},
-{"category":"Fire Safety","name":"Emergency Escape Ladder","price":149.99},
-{"category":"Fire Safety","name":"Fire Hose Reel","price":499.99},
-{"category":"Fire Safety","name":"Emergency Exit Sign LED","price":69.99},
-{"category":"Fire Safety","name":"Fire Alarm Bell","price":59.99},
-{"category":"Fire Safety","name":"Fire Hydrant Valve","price":99.99},
-{"category":"Fire Safety","name":"Fire Resistant Gloves","price":49.99},
-{"category":"Fire Safety","name":"Emergency Fire Axe","price":79.99},
-{"category":"Fire Safety","name":"Fire Equipment Cabinet","price":299.99},
+{"category":"Beekeeping Equipment","name":"Langstroth Beehive Kit","price":299.99},
+{"category":"Beekeeping Equipment","name":"Electric Honey Extractor","price":899.99},
+{"category":"Beekeeping Equipment","name":"Bee Smoker Stainless Steel","price":49.99},
+{"category":"Beekeeping Equipment","name":"Protective Beekeeping Suit","price":139.99},
+{"category":"Beekeeping Equipment","name":"Bee Hive Tool Set","price":39.99},
+{"category":"Beekeeping Equipment","name":"Honey Uncapping Knife","price":59.99},
+{"category":"Beekeeping Equipment","name":"Queen Bee Rearing Kit","price":149.99},
+{"category":"Beekeeping Equipment","name":"Bee Feeder Box","price":34.99},
+{"category":"Beekeeping Equipment","name":"Honey Storage Bucket","price":69.99},
+{"category":"Beekeeping Equipment","name":"Bee Frame Holder","price":44.99},
 
 # ==========================
-# PACKAGING SUPPLIES
+# AUTO REPAIR EQUIPMENT
 # ==========================
 
-{"category":"Packaging Supplies","name":"Industrial Tape Dispenser","price":49.99},
-{"category":"Packaging Supplies","name":"Heavy Duty Packaging Tape Pack","price":24.99},
-{"category":"Packaging Supplies","name":"Bubble Wrap Roll","price":59.99},
-{"category":"Packaging Supplies","name":"Stretch Film Roll","price":39.99},
-{"category":"Packaging Supplies","name":"Corrugated Shipping Box Pack","price":79.99},
-{"category":"Packaging Supplies","name":"Thermal Shipping Label Roll","price":29.99},
-{"category":"Packaging Supplies","name":"Portable Label Printer","price":169.99},
-{"category":"Packaging Supplies","name":"Industrial Heat Shrink Gun","price":129.99},
-{"category":"Packaging Supplies","name":"Carton Strapping Machine","price":899.99},
-{"category":"Packaging Supplies","name":"Automatic Vacuum Packaging Machine","price":1599.99},
+{"category":"Auto Repair Equipment","name":"2 Post Vehicle Lift","price":4999.99},
+{"category":"Auto Repair Equipment","name":"Hydraulic Transmission Jack","price":699.99},
+{"category":"Auto Repair Equipment","name":"Engine Hoist Crane","price":899.99},
+{"category":"Auto Repair Equipment","name":"Engine Stand Heavy Duty","price":249.99},
+{"category":"Auto Repair Equipment","name":"Brake Disc Lathe Machine","price":3599.99},
+{"category":"Auto Repair Equipment","name":"Injector Cleaning Machine","price":1499.99},
+{"category":"Auto Repair Equipment","name":"Battery Load Tester","price":199.99},
+{"category":"Auto Repair Equipment","name":"Radiator Pressure Tester","price":169.99},
+{"category":"Auto Repair Equipment","name":"Engine Compression Tester","price":149.99},
+{"category":"Auto Repair Equipment","name":"Wheel Alignment System","price":8999.99},
 
+# ==========================
+# SOLAR EQUIPMENT
+# ==========================
+
+{"category":"Solar Equipment","name":"Monocrystalline Solar Panel 550W","price":329.99},
+{"category":"Solar Equipment","name":"Portable Solar Generator","price":1499.99},
+{"category":"Solar Equipment","name":"Hybrid Solar Inverter 10kW","price":2899.99},
+{"category":"Solar Equipment","name":"Lithium Battery Cabinet","price":2399.99},
+{"category":"Solar Equipment","name":"Solar Panel Mounting Rail Kit","price":229.99},
+{"category":"Solar Equipment","name":"MC4 Connector Kit","price":39.99},
+{"category":"Solar Equipment","name":"Solar Cable 100m Roll","price":179.99},
+{"category":"Solar Equipment","name":"DC Circuit Breaker Box","price":149.99},
+{"category":"Solar Equipment","name":"Solar Panel Cleaning Brush","price":119.99},
+{"category":"Solar Equipment","name":"Portable Solar Power Station","price":999.99},
 
 
 # ==========================
-# DENTAL EQUIPMENT
+# CNC EQUIPMENT
 # ==========================
 
-{"category":"Dental Equipment","name":"Portable Dental Chair","price":2499.99},
-{"category":"Dental Equipment","name":"Dental LED Curing Light","price":299.99},
-{"category":"Dental Equipment","name":"Ultrasonic Dental Scaler","price":499.99},
-{"category":"Dental Equipment","name":"Dental Air Compressor","price":1499.99},
-{"category":"Dental Equipment","name":"Dental X-Ray Viewer","price":399.99},
-{"category":"Dental Equipment","name":"Dental Instrument Sterilizer","price":699.99},
-{"category":"Dental Equipment","name":"Dental Instrument Kit","price":229.99},
-{"category":"Dental Equipment","name":"Dental Mobile Cabinet","price":899.99},
-{"category":"Dental Equipment","name":"Dental LED Examination Light","price":549.99},
-{"category":"Dental Equipment","name":"Dental Suction Unit","price":1299.99},
+{"category":"CNC Equipment","name":"CNC Router Machine 1325","price":8999.99},
+{"category":"CNC Equipment","name":"Desktop CNC Milling Machine","price":4599.99},
+{"category":"CNC Equipment","name":"CNC Plasma Cutting Table","price":7499.99},
+{"category":"CNC Equipment","name":"CNC Wood Engraving Machine","price":3999.99},
+{"category":"CNC Equipment","name":"CNC Lathe Machine","price":12499.99},
+{"category":"CNC Equipment","name":"Automatic Tool Changer Spindle","price":1699.99},
+{"category":"CNC Equipment","name":"CNC Rotary Axis Attachment","price":999.99},
+{"category":"CNC Equipment","name":"CNC Vacuum Hold Down Table","price":2499.99},
+{"category":"CNC Equipment","name":"Industrial CNC Controller","price":1399.99},
+{"category":"CNC Equipment","name":"CNC Machine Coolant System","price":699.99},
 
 # ==========================
-# COFFEE SHOP EQUIPMENT
+# GLASS & ALUMINUM EQUIPMENT
 # ==========================
 
-{"category":"Coffee Shop Equipment","name":"Commercial Espresso Machine","price":3999.99},
-{"category":"Coffee Shop Equipment","name":"Commercial Coffee Grinder","price":1299.99},
-{"category":"Coffee Shop Equipment","name":"Coffee Bean Roaster","price":2999.99},
-{"category":"Coffee Shop Equipment","name":"Commercial Milk Frother","price":699.99},
-{"category":"Coffee Shop Equipment","name":"Coffee Knock Box","price":49.99},
-{"category":"Coffee Shop Equipment","name":"Coffee Tamper Set","price":39.99},
-{"category":"Coffee Shop Equipment","name":"Commercial Blender","price":499.99},
-{"category":"Coffee Shop Equipment","name":"Cold Brew Coffee Maker","price":199.99},
-{"category":"Coffee Shop Equipment","name":"Coffee Syrup Display Rack","price":129.99},
-{"category":"Coffee Shop Equipment","name":"Commercial Beverage Dispenser","price":699.99},
+{"category":"Glass & Aluminum Equipment","name":"Glass Edge Polishing Machine","price":6999.99},
+{"category":"Glass & Aluminum Equipment","name":"Automatic Glass Cutter","price":4899.99},
+{"category":"Glass & Aluminum Equipment","name":"Glass Lifting Suction Device","price":699.99},
+{"category":"Glass & Aluminum Equipment","name":"Aluminum Profile Cutting Saw","price":2499.99},
+{"category":"Glass & Aluminum Equipment","name":"Corner Crimping Machine","price":3599.99},
+{"category":"Glass & Aluminum Equipment","name":"Glass Sandblasting Cabinet","price":4299.99},
+{"category":"Glass & Aluminum Equipment","name":"Aluminum Punching Machine","price":2899.99},
+{"category":"Glass & Aluminum Equipment","name":"Glass Washing Machine","price":8999.99},
+{"category":"Glass & Aluminum Equipment","name":"Insulated Glass Production Table","price":6999.99},
+{"category":"Glass & Aluminum Equipment","name":"Portable Glass Vacuum Lifter","price":1199.99},
 
 # ==========================
-# LIVESTOCK EQUIPMENT
+# WASTE MANAGEMENT EQUIPMENT
 # ==========================
 
-{"category":"Livestock Equipment","name":"Automatic Poultry Feeder","price":299.99},
-{"category":"Livestock Equipment","name":"Automatic Poultry Drinker","price":199.99},
-{"category":"Livestock Equipment","name":"Egg Incubator 128 Eggs","price":699.99},
-{"category":"Livestock Equipment","name":"Electric Sheep Shearing Machine","price":349.99},
-{"category":"Livestock Equipment","name":"Livestock Weighing Scale","price":1199.99},
-{"category":"Livestock Equipment","name":"Chicken Brooder Heater","price":249.99},
-{"category":"Livestock Equipment","name":"Animal Ear Tag Applicator","price":69.99},
-{"category":"Livestock Equipment","name":"Livestock Feeding Trough","price":179.99},
-{"category":"Livestock Equipment","name":"Cattle Water Trough","price":229.99},
-{"category":"Livestock Equipment","name":"Electric Fence Energizer","price":499.99},
+{"category":"Waste Management Equipment","name":"Industrial Waste Compactor","price":9999.99},
+{"category":"Waste Management Equipment","name":"Hydraulic Cardboard Baler","price":7499.99},
+{"category":"Waste Management Equipment","name":"Plastic Bottle Crusher","price":3299.99},
+{"category":"Waste Management Equipment","name":"Organic Waste Shredder","price":2999.99},
+{"category":"Waste Management Equipment","name":"Industrial Garbage Bin 1100L","price":399.99},
+{"category":"Waste Management Equipment","name":"Commercial Recycling Station","price":599.99},
+{"category":"Waste Management Equipment","name":"Waste Bin Tipping Lift","price":2499.99},
+{"category":"Waste Management Equipment","name":"Drum Crusher Machine","price":5499.99},
+{"category":"Waste Management Equipment","name":"Industrial Can Compactor","price":2199.99},
+{"category":"Waste Management Equipment","name":"Waste Sorting Conveyor","price":15999.99},
 
 # ==========================
-# PRINTING EQUIPMENT
+# BROADCASTING EQUIPMENT
 # ==========================
 
-{"category":"Printing Equipment","name":"Large Format Plotter Printer","price":4999.99},
-{"category":"Printing Equipment","name":"Vinyl Cutting Plotter","price":1599.99},
-{"category":"Printing Equipment","name":"Heat Press Machine 15x15","price":499.99},
-{"category":"Printing Equipment","name":"Mug Heat Press Machine","price":299.99},
-{"category":"Printing Equipment","name":"Cap Heat Press Machine","price":249.99},
-{"category":"Printing Equipment","name":"Sublimation Printer","price":999.99},
-{"category":"Printing Equipment","name":"Laminating Machine A3","price":199.99},
-{"category":"Printing Equipment","name":"Electric Paper Creasing Machine","price":699.99},
-{"category":"Printing Equipment","name":"Book Binding Machine","price":349.99},
-{"category":"Printing Equipment","name":"Industrial Label Printer","price":799.99},
+{"category":"Broadcasting Equipment","name":"4K Studio Video Switcher","price":2999.99},
+{"category":"Broadcasting Equipment","name":"Broadcast Camera Control Unit","price":4899.99},
+{"category":"Broadcasting Equipment","name":"Studio Teleprompter","price":1299.99},
+{"category":"Broadcasting Equipment","name":"Broadcast Audio Mixer","price":1999.99},
+{"category":"Broadcasting Equipment","name":"Rack Mount Video Encoder","price":1599.99},
+{"category":"Broadcasting Equipment","name":"Professional Studio Monitor Speaker","price":899.99},
+{"category":"Broadcasting Equipment","name":"Wireless IFB Communication System","price":1399.99},
+{"category":"Broadcasting Equipment","name":"Broadcast Equipment Rack Cabinet","price":799.99},
+{"category":"Broadcasting Equipment","name":"Studio Boom Microphone Stand","price":189.99},
+{"category":"Broadcasting Equipment","name":"Broadcast Waveform Monitor","price":3499.99},
 
 # ==========================
-# REFRIGERATION
+# 3D PRINTING EQUIPMENT
 # ==========================
 
-{"category":"Refrigeration","name":"Commercial Chest Freezer","price":1499.99},
-{"category":"Refrigeration","name":"Glass Door Beverage Cooler","price":1899.99},
-{"category":"Refrigeration","name":"Commercial Ice Cream Freezer","price":1699.99},
-{"category":"Refrigeration","name":"Walk-In Cold Room Panel","price":6999.99},
-{"category":"Refrigeration","name":"Commercial Blast Chiller","price":3999.99},
-{"category":"Refrigeration","name":"Undercounter Refrigerator","price":1199.99},
-{"category":"Refrigeration","name":"Display Cake Refrigerator","price":2499.99},
-{"category":"Refrigeration","name":"Commercial Wine Cooler","price":1499.99},
-{"category":"Refrigeration","name":"Double Door Upright Freezer","price":2899.99},
-{"category":"Refrigeration","name":"Mini Display Beverage Fridge","price":699.99},
+{"category":"3D Printing Equipment","name":"Industrial FDM 3D Printer","price":5499.99},
+{"category":"3D Printing Equipment","name":"Large Format Resin 3D Printer","price":3999.99},
+{"category":"3D Printing Equipment","name":"3D Printer Filament Dryer","price":199.99},
+{"category":"3D Printing Equipment","name":"Automatic Filament Spool Holder","price":89.99},
+{"category":"3D Printing Equipment","name":"3D Printer Enclosure Cabinet","price":349.99},
+{"category":"3D Printing Equipment","name":"Resin Washing Station","price":299.99},
+{"category":"3D Printing Equipment","name":"UV Resin Curing Chamber","price":269.99},
+{"category":"3D Printing Equipment","name":"Industrial PLA Filament 5kg","price":139.99},
+{"category":"3D Printing Equipment","name":"High Speed 3D Printer Nozzle Kit","price":69.99},
+{"category":"3D Printing Equipment","name":"3D Printer Build Plate","price":119.99},
 
 
 # ==========================
-# PHARMACY EQUIPMENT
+# VETERINARY EQUIPMENT
 # ==========================
 
-{"category":"Pharmacy Equipment","name":"Automatic Tablet Counter","price":2499.99},
-{"category":"Pharmacy Equipment","name":"Prescription Label Printer","price":699.99},
-{"category":"Pharmacy Equipment","name":"Medicine Dispensing Cabinet","price":1799.99},
-{"category":"Pharmacy Equipment","name":"Pharmacy Refrigerator","price":1499.99},
-{"category":"Pharmacy Equipment","name":"Digital Pill Counter","price":899.99},
-{"category":"Pharmacy Equipment","name":"Medicine Storage Shelf","price":349.99},
-{"category":"Pharmacy Equipment","name":"Medicine Trolley","price":399.99},
-{"category":"Pharmacy Equipment","name":"Electronic Prescription Scanner","price":599.99},
-{"category":"Pharmacy Equipment","name":"Controlled Drug Safe","price":1299.99},
-{"category":"Pharmacy Equipment","name":"Capsule Filling Machine","price":2899.99},
+{"category":"Veterinary Equipment","name":"Veterinary Examination Table","price":1499.99},
+{"category":"Veterinary Equipment","name":"Animal Operating Table","price":3299.99},
+{"category":"Veterinary Equipment","name":"Veterinary Ultrasound Scanner","price":7999.99},
+{"category":"Veterinary Equipment","name":"Animal Infusion Pump","price":899.99},
+{"category":"Veterinary Equipment","name":"Veterinary Oxygen Concentrator","price":1599.99},
+{"category":"Veterinary Equipment","name":"Animal Cage Stainless Steel","price":799.99},
+{"category":"Veterinary Equipment","name":"Veterinary Surgical Light","price":1899.99},
+{"category":"Veterinary Equipment","name":"Pet Recovery Cage","price":699.99},
+{"category":"Veterinary Equipment","name":"Animal Dental Unit","price":6499.99},
+{"category":"Veterinary Equipment","name":"Portable Veterinary Monitor","price":2299.99},
 
 # ==========================
-# LAUNDRY EQUIPMENT
+# OPTICAL EQUIPMENT
 # ==========================
 
-{"category":"Laundry Equipment","name":"Commercial Washing Machine","price":3299.99},
-{"category":"Laundry Equipment","name":"Commercial Tumble Dryer","price":2999.99},
-{"category":"Laundry Equipment","name":"Industrial Garment Press","price":1199.99},
-{"category":"Laundry Equipment","name":"Commercial Steam Press","price":1599.99},
-{"category":"Laundry Equipment","name":"Laundry Folding Table","price":449.99},
-{"category":"Laundry Equipment","name":"Laundry Sorting Cart","price":299.99},
-{"category":"Laundry Equipment","name":"Industrial Clothes Rack","price":249.99},
-{"category":"Laundry Equipment","name":"Coin Operated Washer","price":3599.99},
-{"category":"Laundry Equipment","name":"Coin Operated Dryer","price":3399.99},
-{"category":"Laundry Equipment","name":"Laundry Detergent Dispenser","price":189.99},
+{"category":"Optical Equipment","name":"Auto Lens Edging Machine","price":7499.99},
+{"category":"Optical Equipment","name":"Digital Lensmeter","price":2299.99},
+{"category":"Optical Equipment","name":"Auto Refractometer","price":4899.99},
+{"category":"Optical Equipment","name":"Optical Frame Heater","price":299.99},
+{"category":"Optical Equipment","name":"Pupil Distance Meter","price":699.99},
+{"category":"Optical Equipment","name":"Trial Lens Set","price":899.99},
+{"category":"Optical Equipment","name":"Optometry Examination Chair","price":2999.99},
+{"category":"Optical Equipment","name":"Visual Acuity Chart LED","price":249.99},
+{"category":"Optical Equipment","name":"Slit Lamp Microscope","price":5999.99},
+{"category":"Optical Equipment","name":"Lens Ultrasonic Cleaner","price":399.99},
 
 # ==========================
-# PETROL STATION EQUIPMENT
+# TATTOO EQUIPMENT
 # ==========================
 
-{"category":"Petrol Station Equipment","name":"Fuel Dispensing Pump","price":4899.99},
-{"category":"Petrol Station Equipment","name":"Digital Fuel Flow Meter","price":699.99},
-{"category":"Petrol Station Equipment","name":"Underground Fuel Tank Monitor","price":1999.99},
-{"category":"Petrol Station Equipment","name":"Air Compressor for Tyres","price":899.99},
-{"category":"Petrol Station Equipment","name":"Tyre Inflation Station","price":1199.99},
-{"category":"Petrol Station Equipment","name":"Fuel Nozzle Set","price":149.99},
-{"category":"Petrol Station Equipment","name":"Fuel Hose Reel","price":299.99},
-{"category":"Petrol Station Equipment","name":"Oil Drain Tank","price":399.99},
-{"category":"Petrol Station Equipment","name":"Vehicle Service Ramp","price":899.99},
-{"category":"Petrol Station Equipment","name":"Wheel Balancing Machine","price":2499.99},
+{"category":"Tattoo Equipment","name":"Professional Tattoo Machine Kit","price":499.99},
+{"category":"Tattoo Equipment","name":"Wireless Tattoo Pen","price":399.99},
+{"category":"Tattoo Equipment","name":"Tattoo Power Supply","price":169.99},
+{"category":"Tattoo Equipment","name":"Adjustable Tattoo Chair","price":999.99},
+{"category":"Tattoo Equipment","name":"Tattoo Workstation Cabinet","price":799.99},
+{"category":"Tattoo Equipment","name":"LED Tattoo Examination Lamp","price":229.99},
+{"category":"Tattoo Equipment","name":"Tattoo Ink Storage Rack","price":119.99},
+{"category":"Tattoo Equipment","name":"Portable Tattoo Arm Rest","price":159.99},
+{"category":"Tattoo Equipment","name":"Professional Tattoo Foot Pedal","price":59.99},
+{"category":"Tattoo Equipment","name":"Tattoo Needle Cartridge Organizer","price":89.99},
 
 # ==========================
-# WAREHOUSE EQUIPMENT
+# SPA EQUIPMENT
 # ==========================
 
-{"category":"Warehouse Equipment","name":"Electric Forklift","price":18999.99},
-{"category":"Warehouse Equipment","name":"Reach Truck Forklift","price":22999.99},
-{"category":"Warehouse Equipment","name":"Warehouse Rolling Ladder","price":699.99},
-{"category":"Warehouse Equipment","name":"Heavy Duty Pallet Rack","price":899.99},
-{"category":"Warehouse Equipment","name":"Warehouse Platform Trolley","price":299.99},
-{"category":"Warehouse Equipment","name":"Barcode Inventory Scanner","price":349.99},
-{"category":"Warehouse Equipment","name":"Industrial Shrink Wrapper","price":1599.99},
-{"category":"Warehouse Equipment","name":"Warehouse Packing Table","price":649.99},
-{"category":"Warehouse Equipment","name":"Hydraulic Lift Table","price":1299.99},
-{"category":"Warehouse Equipment","name":"Warehouse Safety Barrier","price":249.99},
+{"category":"Spa Equipment","name":"Luxury Spa Massage Bed","price":1599.99},
+{"category":"Spa Equipment","name":"Hot Stone Massage Warmer","price":249.99},
+{"category":"Spa Equipment","name":"Facial Steamer Professional","price":699.99},
+{"category":"Spa Equipment","name":"Hydro Facial Machine","price":4299.99},
+{"category":"Spa Equipment","name":"Spa Towel Warmer Cabinet","price":399.99},
+{"category":"Spa Equipment","name":"Portable Massage Table Deluxe","price":499.99},
+{"category":"Spa Equipment","name":"Aromatherapy Diffuser Tower","price":199.99},
+{"category":"Spa Equipment","name":"Foot Spa Therapy Chair","price":1899.99},
+{"category":"Spa Equipment","name":"Professional Wax Heater","price":129.99},
+{"category":"Spa Equipment","name":"LED Facial Therapy Mask","price":349.99},
 
 # ==========================
-# TEXTILE EQUIPMENT
+# METALWORKING EQUIPMENT
 # ==========================
 
-{"category":"Textile Equipment","name":"Industrial Sewing Machine","price":1499.99},
-{"category":"Textile Equipment","name":"Embroidery Machine","price":3999.99},
-{"category":"Textile Equipment","name":"Fabric Cutting Machine","price":1199.99},
-{"category":"Textile Equipment","name":"Industrial Overlock Machine","price":999.99},
-{"category":"Textile Equipment","name":"Button Attaching Machine","price":1499.99},
-{"category":"Textile Equipment","name":"Fabric Inspection Machine","price":2899.99},
-{"category":"Textile Equipment","name":"Automatic Thread Trimmer","price":699.99},
-{"category":"Textile Equipment","name":"Steam Garment Finisher","price":899.99},
-{"category":"Textile Equipment","name":"Industrial Fabric Roller","price":599.99},
-{"category":"Textile Equipment","name":"Pattern Cutting Table","price":999.99},
+{"category":"Metalworking Equipment","name":"Hydraulic Metal Shearing Machine","price":9499.99},
+{"category":"Metalworking Equipment","name":"Metal Band Saw Machine","price":2899.99},
+{"category":"Metalworking Equipment","name":"Sheet Metal Rolling Machine","price":4999.99},
+{"category":"Metalworking Equipment","name":"Hydraulic Press Brake","price":14999.99},
+{"category":"Metalworking Equipment","name":"Magnetic Drill Press","price":799.99},
+{"category":"Metalworking Equipment","name":"Industrial Bench Grinder","price":599.99},
+{"category":"Metalworking Equipment","name":"Pipe Threading Machine","price":1999.99},
+{"category":"Metalworking Equipment","name":"Metal Surface Grinding Machine","price":6999.99},
+{"category":"Metalworking Equipment","name":"Horizontal Metal Cutting Saw","price":2499.99},
+{"category":"Metalworking Equipment","name":"Industrial Tube Bending Machine","price":5999.99},
+
+
+
+# ==========================
+# DRONE EQUIPMENT
+# ==========================
+
+{"category":"Drone Equipment","name":"Professional Survey Drone","price":8999.99},
+{"category":"Drone Equipment","name":"Agricultural Spraying Drone","price":15999.99},
+{"category":"Drone Equipment","name":"Thermal Imaging Drone","price":12999.99},
+{"category":"Drone Equipment","name":"Drone Landing Pad","price":89.99},
+{"category":"Drone Equipment","name":"Drone Battery Charging Hub","price":299.99},
+{"category":"Drone Equipment","name":"Drone Remote Controller","price":799.99},
+{"category":"Drone Equipment","name":"Drone Propeller Set","price":59.99},
+{"category":"Drone Equipment","name":"Drone Carrying Backpack","price":189.99},
+{"category":"Drone Equipment","name":"Drone Battery Pack","price":249.99},
+{"category":"Drone Equipment","name":"Drone Signal Range Extender","price":149.99},
+
+# ==========================
+# TELESCOPE EQUIPMENT
+# ==========================
+
+{"category":"Telescope Equipment","name":"Computerized Reflector Telescope","price":2499.99},
+{"category":"Telescope Equipment","name":"Refractor Astronomy Telescope","price":1299.99},
+{"category":"Telescope Equipment","name":"Dobsonian Telescope 10 Inch","price":1899.99},
+{"category":"Telescope Equipment","name":"Motorized Equatorial Mount","price":1699.99},
+{"category":"Telescope Equipment","name":"Astronomy Eyepiece Kit","price":349.99},
+{"category":"Telescope Equipment","name":"Telescope Finder Scope","price":149.99},
+{"category":"Telescope Equipment","name":"Portable Telescope Tripod","price":299.99},
+{"category":"Telescope Equipment","name":"Solar Telescope Filter","price":129.99},
+{"category":"Telescope Equipment","name":"CCD Astronomy Camera","price":999.99},
+{"category":"Telescope Equipment","name":"Astronomical Star Tracker","price":799.99},
+
+# ==========================
+# ELECTRICAL SUPPLIES
+# ==========================
+
+{"category":"Electrical Supplies","name":"Automatic Transfer Switch 100A","price":699.99},
+{"category":"Electrical Supplies","name":"Distribution Board 24 Way","price":249.99},
+{"category":"Electrical Supplies","name":"Industrial Circuit Breaker","price":119.99},
+{"category":"Electrical Supplies","name":"Copper Cable Lug Kit","price":69.99},
+{"category":"Electrical Supplies","name":"Cable Tray System","price":499.99},
+{"category":"Electrical Supplies","name":"Electrical Insulation Tester","price":399.99},
+{"category":"Electrical Supplies","name":"Industrial Extension Cable Reel","price":179.99},
+{"category":"Electrical Supplies","name":"Digital Phase Sequence Tester","price":159.99},
+{"category":"Electrical Supplies","name":"Electrical Junction Box","price":49.99},
+{"category":"Electrical Supplies","name":"Industrial Power Socket Panel","price":229.99},
+
+# ==========================
+# PLUMBING SUPPLIES
+# ==========================
+
+{"category":"Plumbing Supplies","name":"PEX Pipe Expansion Tool","price":499.99},
+{"category":"Plumbing Supplies","name":"Electric Pipe Threading Machine","price":2499.99},
+{"category":"Plumbing Supplies","name":"Drain Cleaning Machine","price":1199.99},
+{"category":"Plumbing Supplies","name":"Hydro Jet Drain Cleaner","price":3999.99},
+{"category":"Plumbing Supplies","name":"Pipe Leak Detection Kit","price":799.99},
+{"category":"Plumbing Supplies","name":"Copper Pipe Cutter","price":89.99},
+{"category":"Plumbing Supplies","name":"Pipe Freezing Kit","price":649.99},
+{"category":"Plumbing Supplies","name":"Plumbing Inspection Camera","price":1499.99},
+{"category":"Plumbing Supplies","name":"PVC Pipe Welding Machine","price":699.99},
+{"category":"Plumbing Supplies","name":"Water Pressure Test Pump","price":329.99},
+
+# ==========================
+# CASH HANDLING EQUIPMENT
+# ==========================
+
+{"category":"Cash Handling Equipment","name":"Mixed Bill Money Counter","price":999.99},
+{"category":"Cash Handling Equipment","name":"Coin Counting Machine","price":699.99},
+{"category":"Cash Handling Equipment","name":"Counterfeit Money Detector","price":199.99},
+{"category":"Cash Handling Equipment","name":"Cash Deposit Drawer","price":349.99},
+{"category":"Cash Handling Equipment","name":"Cash Handling Trolley","price":899.99},
+{"category":"Cash Handling Equipment","name":"Currency Bundling Machine","price":1599.99},
+{"category":"Cash Handling Equipment","name":"Cash Deposit Safe Box","price":1499.99},
+{"category":"Cash Handling Equipment","name":"Electronic Cash Register","price":699.99},
+{"category":"Cash Handling Equipment","name":"Bank Coin Wrapper Machine","price":549.99},
+{"category":"Cash Handling Equipment","name":"Currency Vacuum Packing Machine","price":1199.99},
+
+
+# ==========================
+# EVENT EQUIPMENT
+# ==========================
+
+{"category":"Event Equipment","name":"Portable Stage Platform","price":2499.99},
+{"category":"Event Equipment","name":"Aluminum Stage Truss System","price":3999.99},
+{"category":"Event Equipment","name":"Professional Podium Lectern","price":699.99},
+{"category":"Event Equipment","name":"Foldable Banquet Table","price":229.99},
+{"category":"Event Equipment","name":"Premium Banquet Chair","price":89.99},
+{"category":"Event Equipment","name":"VIP Crowd Control Barrier","price":159.99},
+{"category":"Event Equipment","name":"Outdoor Event Canopy Tent","price":1299.99},
+{"category":"Event Equipment","name":"Portable Ticket Booth","price":1899.99},
+{"category":"Event Equipment","name":"Stage Safety Barrier","price":349.99},
+{"category":"Event Equipment","name":"Event Registration Counter","price":899.99},
+
+# ==========================
+# STAGE LIGHTING EQUIPMENT
+# ==========================
+
+{"category":"Stage Lighting Equipment","name":"Moving Head Beam Light","price":799.99},
+{"category":"Stage Lighting Equipment","name":"LED PAR Stage Light","price":179.99},
+{"category":"Stage Lighting Equipment","name":"DMX Lighting Controller","price":649.99},
+{"category":"Stage Lighting Equipment","name":"Laser Stage Light Projector","price":499.99},
+{"category":"Stage Lighting Equipment","name":"Professional Follow Spot Light","price":1599.99},
+{"category":"Stage Lighting Equipment","name":"LED Blinder Light","price":349.99},
+{"category":"Stage Lighting Equipment","name":"Stage Fog Machine","price":269.99},
+{"category":"Stage Lighting Equipment","name":"Bubble Effect Machine","price":229.99},
+{"category":"Stage Lighting Equipment","name":"Snow Effect Machine","price":499.99},
+{"category":"Stage Lighting Equipment","name":"DMX Signal Splitter","price":149.99},
+
+# ==========================
+# AUDIO EQUIPMENT
+# ==========================
+
+{"category":"Audio Equipment","name":"Digital Audio Mixer 32 Channel","price":3499.99},
+{"category":"Audio Equipment","name":"Professional Line Array Speaker","price":2299.99},
+{"category":"Audio Equipment","name":"Powered Subwoofer 18 Inch","price":1399.99},
+{"category":"Audio Equipment","name":"Wireless Handheld Microphone System","price":699.99},
+{"category":"Audio Equipment","name":"Digital Audio Processor","price":999.99},
+{"category":"Audio Equipment","name":"Rack Mount Power Amplifier","price":1299.99},
+{"category":"Audio Equipment","name":"Portable PA Speaker System","price":999.99},
+{"category":"Audio Equipment","name":"Audio Snake Cable 32 Channel","price":449.99},
+{"category":"Audio Equipment","name":"Professional Stage Monitor Speaker","price":699.99},
+{"category":"Audio Equipment","name":"Wireless In Ear Monitoring System","price":899.99},
+
+# ==========================
+# SUPERMARKET EQUIPMENT
+# ==========================
+
+{"category":"Supermarket Equipment","name":"Supermarket Checkout Conveyor","price":3499.99},
+{"category":"Supermarket Equipment","name":"Shopping Cart 100L","price":199.99},
+{"category":"Supermarket Equipment","name":"Produce Display Rack","price":799.99},
+{"category":"Supermarket Equipment","name":"Open Display Chiller","price":4999.99},
+{"category":"Supermarket Equipment","name":"Shopping Basket Trolley","price":169.99},
+{"category":"Supermarket Equipment","name":"Electronic Price Display","price":79.99},
+{"category":"Supermarket Equipment","name":"Vegetable Display Stand","price":699.99},
+{"category":"Supermarket Equipment","name":"Bakery Display Shelf","price":899.99},
+{"category":"Supermarket Equipment","name":"Impulse Checkout Rack","price":299.99},
+{"category":"Supermarket Equipment","name":"Shopping Cart Organizer","price":399.99},
+
+# ==========================
+# BUTCHERY EQUIPMENT
+# ==========================
+
+{"category":"Butchery Equipment","name":"Commercial Bone Saw Machine","price":2699.99},
+{"category":"Butchery Equipment","name":"Stainless Steel Butcher Table","price":899.99},
+{"category":"Butchery Equipment","name":"Meat Band Saw","price":3299.99},
+{"category":"Butchery Equipment","name":"Commercial Meat Tenderizer","price":1499.99},
+{"category":"Butchery Equipment","name":"Sausage Filling Machine","price":699.99},
+{"category":"Butchery Equipment","name":"Meat Vacuum Tumbler","price":2899.99},
+{"category":"Butchery Equipment","name":"Commercial Meat Slicer","price":999.99},
+{"category":"Butchery Equipment","name":"Meat Hanging Rail System","price":799.99},
+{"category":"Butchery Equipment","name":"Stainless Steel Meat Hook Set","price":129.99},
+{"category":"Butchery Equipment","name":"Commercial Meat Mincer","price":1599.99},
+
+
+# ==========================
+# ICE CREAM SHOP EQUIPMENT
+# ==========================
+
+{"category":"Ice Cream Shop Equipment","name":"Soft Serve Ice Cream Machine","price":4299.99},
+{"category":"Ice Cream Shop Equipment","name":"Gelato Display Freezer","price":5999.99},
+{"category":"Ice Cream Shop Equipment","name":"Ice Cream Cone Dispenser","price":79.99},
+{"category":"Ice Cream Shop Equipment","name":"Milkshake Blender Station","price":899.99},
+{"category":"Ice Cream Shop Equipment","name":"Commercial Waffle Cone Maker","price":1299.99},
+{"category":"Ice Cream Shop Equipment","name":"Ice Cream Topping Station","price":999.99},
+{"category":"Ice Cream Shop Equipment","name":"Ice Cream Dipping Cabinet","price":3499.99},
+{"category":"Ice Cream Shop Equipment","name":"Frozen Yogurt Machine","price":3899.99},
+{"category":"Ice Cream Shop Equipment","name":"Ice Cream Scoop Warmer","price":149.99},
+{"category":"Ice Cream Shop Equipment","name":"Commercial Blast Freezer","price":4999.99},
+
+# ==========================
+# JUICE BAR EQUIPMENT
+# ==========================
+
+{"category":"Juice Bar Equipment","name":"Commercial Cold Press Juicer","price":2499.99},
+{"category":"Juice Bar Equipment","name":"High Speed Blender","price":799.99},
+{"category":"Juice Bar Equipment","name":"Automatic Citrus Juicer","price":1499.99},
+{"category":"Juice Bar Equipment","name":"Fruit Display Refrigerator","price":2899.99},
+{"category":"Juice Bar Equipment","name":"Commercial Ice Crusher","price":699.99},
+{"category":"Juice Bar Equipment","name":"Smoothie Preparation Station","price":1899.99},
+{"category":"Juice Bar Equipment","name":"Stainless Steel Juice Dispenser","price":499.99},
+{"category":"Juice Bar Equipment","name":"Fresh Fruit Cutting Table","price":799.99},
+{"category":"Juice Bar Equipment","name":"Commercial Blender Sound Enclosure","price":299.99},
+{"category":"Juice Bar Equipment","name":"Beverage Cup Sealing Machine","price":899.99},
+
+# ==========================
+# OFFICE RECEPTION EQUIPMENT
+# ==========================
+
+{"category":"Office Reception Equipment","name":"Digital Visitor Check-In Kiosk","price":2499.99},
+{"category":"Office Reception Equipment","name":"Reception Queue Management System","price":3299.99},
+{"category":"Office Reception Equipment","name":"Visitor Badge Printer","price":999.99},
+{"category":"Office Reception Equipment","name":"Reception Brochure Display Stand","price":199.99},
+{"category":"Office Reception Equipment","name":"Digital Welcome Display Screen","price":1499.99},
+{"category":"Office Reception Equipment","name":"Reception Counter Bell","price":29.99},
+{"category":"Office Reception Equipment","name":"Visitor Sign-In Tablet","price":499.99},
+{"category":"Office Reception Equipment","name":"Reception Literature Rack","price":249.99},
+{"category":"Office Reception Equipment","name":"Reception Name Plate Holder","price":24.99},
+{"category":"Office Reception Equipment","name":"Digital Appointment Display Board","price":1299.99},
+
+# ==========================
+# RECYCLING EQUIPMENT
+# ==========================
+
+{"category":"Recycling Equipment","name":"Plastic Recycling Granulator","price":11999.99},
+{"category":"Recycling Equipment","name":"Industrial Paper Shredder","price":4999.99},
+{"category":"Recycling Equipment","name":"Plastic Washing Line","price":18999.99},
+{"category":"Recycling Equipment","name":"Plastic Pelletizing Machine","price":24999.99},
+{"category":"Recycling Equipment","name":"Glass Bottle Crusher","price":6999.99},
+{"category":"Recycling Equipment","name":"Metal Scrap Baler","price":14999.99},
+{"category":"Recycling Equipment","name":"Aluminum Can Crusher","price":3299.99},
+{"category":"Recycling Equipment","name":"Industrial Conveyor Separator","price":8499.99},
+{"category":"Recycling Equipment","name":"Magnetic Scrap Separator","price":4599.99},
+{"category":"Recycling Equipment","name":"Recycling Sorting Table","price":1699.99},
+
+# ==========================
+# GOLF EQUIPMENT
+# ==========================
+
+{"category":"Golf Equipment","name":"Complete Golf Club Set","price":1499.99},
+{"category":"Golf Equipment","name":"Golf Stand Bag","price":249.99},
+{"category":"Golf Equipment","name":"Electric Golf Push Cart","price":999.99},
+{"category":"Golf Equipment","name":"Laser Golf Rangefinder","price":399.99},
+{"category":"Golf Equipment","name":"Golf Practice Net","price":199.99},
+{"category":"Golf Equipment","name":"Portable Golf Hitting Mat","price":159.99},
+{"category":"Golf Equipment","name":"Golf Ball Collection Basket","price":89.99},
+{"category":"Golf Equipment","name":"Golf Swing Trainer","price":149.99},
+{"category":"Golf Equipment","name":"Golf Club Travel Case","price":229.99},
+{"category":"Golf Equipment","name":"Automatic Golf Ball Dispenser","price":1899.99},
+
+# ==========================
+# ARCHERY EQUIPMENT
+# ==========================
+
+{"category":"Archery Equipment","name":"Recurve Bow Kit","price":399.99},
+{"category":"Archery Equipment","name":"Compound Hunting Bow","price":899.99},
+{"category":"Archery Equipment","name":"Carbon Arrow Set 12 Pack","price":149.99},
+{"category":"Archery Equipment","name":"Archery Target Stand","price":229.99},
+{"category":"Archery Equipment","name":"Foam Archery Target Block","price":189.99},
+{"category":"Archery Equipment","name":"Bow Sight with Fiber Optics","price":119.99},
+{"category":"Archery Equipment","name":"Bow Release Aid","price":79.99},
+{"category":"Archery Equipment","name":"Archery Arm Guard","price":29.99},
+{"category":"Archery Equipment","name":"Arrow Quiver","price":59.99},
+{"category":"Archery Equipment","name":"Bow String Wax Kit","price":19.99},
+
+# ==========================
+# BILLIARDS EQUIPMENT
+# ==========================
+
+{"category":"Billiards Equipment","name":"Professional Pool Table 8ft","price":2499.99},
+{"category":"Billiards Equipment","name":"Pool Cue Stick Premium","price":169.99},
+{"category":"Billiards Equipment","name":"Billiard Ball Set","price":129.99},
+{"category":"Billiards Equipment","name":"Wall Mounted Cue Rack","price":99.99},
+{"category":"Billiards Equipment","name":"Pool Table Cover","price":89.99},
+{"category":"Billiards Equipment","name":"Pool Cue Case","price":79.99},
+{"category":"Billiards Equipment","name":"Cue Tip Repair Kit","price":39.99},
+{"category":"Billiards Equipment","name":"Pool Table Brush","price":24.99},
+{"category":"Billiards Equipment","name":"Cue Chalk Set","price":14.99},
+{"category":"Billiards Equipment","name":"Bridge Cue Stick","price":69.99},
+
+# ==========================
+# DIVING EQUIPMENT
+# ==========================
+
+{"category":"Diving Equipment","name":"Scuba Diving Tank 12L","price":499.99},
+{"category":"Diving Equipment","name":"Scuba Regulator Set","price":699.99},
+{"category":"Diving Equipment","name":"Buoyancy Control Device","price":549.99},
+{"category":"Diving Equipment","name":"Dive Computer Watch","price":899.99},
+{"category":"Diving Equipment","name":"Full Face Diving Mask","price":199.99},
+{"category":"Diving Equipment","name":"Open Heel Dive Fins","price":149.99},
+{"category":"Diving Equipment","name":"Wetsuit 5mm Adult","price":249.99},
+{"category":"Diving Equipment","name":"Underwater Dive Torch","price":129.99},
+{"category":"Diving Equipment","name":"Surface Marker Buoy","price":59.99},
+{"category":"Diving Equipment","name":"Mesh Diving Gear Bag","price":79.99},
+
+# ==========================
+# BAKERY ACCESSORIES
+# ==========================
+
+{"category":"Bakery Accessories","name":"Cake Decorating Turntable","price":69.99},
+{"category":"Bakery Accessories","name":"Silicone Baking Mat Set","price":39.99},
+{"category":"Bakery Accessories","name":"Pastry Piping Kit","price":49.99},
+{"category":"Bakery Accessories","name":"Commercial Bread Proofing Basket","price":59.99},
+{"category":"Bakery Accessories","name":"Cake Display Dome","price":89.99},
+{"category":"Bakery Accessories","name":"Baking Cooling Rack","price":34.99},
+{"category":"Bakery Accessories","name":"Adjustable Cake Leveler","price":29.99},
+{"category":"Bakery Accessories","name":"Rolling Dough Pin","price":24.99},
+{"category":"Bakery Accessories","name":"Pastry Scraper Set","price":19.99},
+{"category":"Bakery Accessories","name":"Cookie Cutter Collection","price":39.99},
+
+# ==========================
+# CLEANING EQUIPMENT
+# ==========================
+
+{"category":"Cleaning Equipment","name":"Ride On Floor Scrubber","price":8499.99},
+{"category":"Cleaning Equipment","name":"Industrial Wet Dry Vacuum","price":1299.99},
+{"category":"Cleaning Equipment","name":"High Pressure Steam Cleaner","price":1899.99},
+{"category":"Cleaning Equipment","name":"Automatic Floor Sweeper","price":5499.99},
+{"category":"Cleaning Equipment","name":"Commercial Carpet Extractor","price":2499.99},
+{"category":"Cleaning Equipment","name":"Battery Powered Floor Polisher","price":1699.99},
+{"category":"Cleaning Equipment","name":"Window Cleaning Pole System","price":399.99},
+{"category":"Cleaning Equipment","name":"Janitorial Cleaning Cart","price":499.99},
+{"category":"Cleaning Equipment","name":"Industrial Mop Wringer Bucket","price":129.99},
+{"category":"Cleaning Equipment","name":"Touchless Hand Sanitizer Dispenser","price":99.99},
+
+
 
 ]
 
