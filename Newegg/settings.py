@@ -91,6 +91,7 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     "livechat",
     "channels",
+    "languages",
 ]
 
 

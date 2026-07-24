@@ -1,5 +1,8 @@
 {% extends "base/base.html" %}
 {% load static %}
+{% load i18n %}
+{% load language_tags %}
+
 
 {% block title %}
 {{ product.name }}
@@ -160,11 +163,15 @@
     <div>
 
         <div class="product-category">
-            {{ product.category.name }}
+
+            {% if product.category %}
+    {% translate product.category "name" %}
+{% endif %}
+
         </div>
 
         <h1 class="product-title">
-            {{ product.name }}
+            {% translate product "name" %}
         </h1>
 
         <div class="product-rating">
@@ -234,7 +241,17 @@
 
     <div class="section-body">
 
-        {{ product.description|default:"No description available." }}
+        {% if product.description %}
+
+    {% translate product "description" %}
+
+{% else %}
+
+    {% trans "No description available." %}
+
+{% endif %}
+
+
 
     </div>
 
