@@ -6,14 +6,16 @@ from transformers import MarianTokenizer
 
 
 DEVICE = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
+    "cuda"
+    if torch.cuda.is_available()
+    else "cpu"
 )
 
 
 @lru_cache(maxsize=20)
 def load_translation_model(model_name):
     """
-    Load a MarianMT model once and keep it in memory.
+    Load and cache a MarianMT model.
     """
 
     tokenizer = MarianTokenizer.from_pretrained(
@@ -35,10 +37,12 @@ class LanguageTranslator:
     """
     High-performance MarianMT translator.
 
-    - Models are cached.
-    - Uses GPU automatically when available.
-    - Runs in inference mode.
-    - Batch translates efficiently.
+    Features
+    --------
+    - Models cached in memory.
+    - Automatic GPU support.
+    - CPU friendly.
+    - Fast greedy decoding.
     """
 
     def translate(
@@ -46,9 +50,6 @@ class LanguageTranslator:
         text,
         model_name,
     ):
-        """
-        Translate a single string.
-        """
 
         if not text:
             return ""
@@ -63,10 +64,10 @@ class LanguageTranslator:
         self,
         texts,
         model_name,
-        batch_size=64,
+        batch_size=16,
     ):
         """
-        Translate multiple strings efficiently.
+        Translate many texts efficiently.
         """
 
         if not texts:
@@ -84,9 +85,20 @@ class LanguageTranslator:
             batch_size,
         ):
 
-            batch = texts[
-                start:start + batch_size
+            batch = [
+
+                text
+
+                for text in texts[
+                    start:start + batch_size
+                ]
+
+                if text
+
             ]
+
+            if not batch:
+                continue
 
             encoded = tokenizer(
                 batch,
@@ -97,19 +109,45 @@ class LanguageTranslator:
             )
 
             encoded = {
+
                 key: value.to(DEVICE)
+
                 for key, value in encoded.items()
+
             }
 
             generated = model.generate(
-                **encoded
+
+                **encoded,
+
+                max_new_tokens=256,
+
+                num_beams=1,
+
+                do_sample=False,
+
+                early_stopping=True,
+
+                use_cache=True,
+
             )
 
             translated.extend(
+
                 tokenizer.batch_decode(
+
                     generated,
+
                     skip_special_tokens=True,
+
+                    clean_up_tokenization_spaces=True,
+
                 )
+
             )
+
+            if DEVICE.type == "cuda":
+
+                torch.cuda.empty_cache()
 
         return translated
