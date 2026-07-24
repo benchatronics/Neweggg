@@ -11,11 +11,13 @@ class TranslationManager:
     """
     Universal translation engine.
 
-    Optimizations:
-    - Bulk create/update.
-    - Skip already translated records.
-    - Batch translation.
-    - Minimal database queries.
+    Features
+    --------
+    - Bulk create/update
+    - Batch translation
+    - Skip already translated text
+    - Automatically retranslate if source text changes
+    - Minimal database queries
     """
 
     def __init__(self):
@@ -107,13 +109,16 @@ class TranslationManager:
 
                     for obj in chunk:
 
-                        text = getattr(
-                            obj,
-                            field_name,
-                            "",
-                        )
+                        source_text = (
+                            getattr(
+                                obj,
+                                field_name,
+                                "",
+                            )
+                            or ""
+                        ).strip()
 
-                        if not text:
+                        if not source_text:
                             continue
 
                         key = (
@@ -121,18 +126,21 @@ class TranslationManager:
                             field_name,
                         )
 
+                        translation = existing_map.get(
+                            key
+                        )
+
                         if (
                             not force
-                            and key in existing_map
-                            and existing_map[
-                                key
-                            ].status
-                            == Translation.STATUS_TRANSLATED
+                            and translation
+                            and not translation.needs_retranslation(
+                                source_text
+                            )
                         ):
                             continue
 
                         objects.append(obj)
-                        texts.append(text)
+                        texts.append(source_text)
 
                     if not texts:
                         continue
@@ -150,6 +158,15 @@ class TranslationManager:
 
                         for obj in objects:
 
+                            source_text = (
+                                getattr(
+                                    obj,
+                                    field_name,
+                                    "",
+                                )
+                                or ""
+                            ).strip()
+
                             key = (
                                 obj.pk,
                                 field_name,
@@ -166,7 +183,12 @@ class TranslationManager:
                                     object_id=obj.pk,
                                     language=language,
                                     field_name=field_name,
+                                    source_text=source_text,
                                 )
+
+                            else:
+
+                                translation.source_text = source_text
 
                             translation.status = (
                                 Translation.STATUS_FAILED
@@ -195,7 +217,8 @@ class TranslationManager:
                         if new_failed:
 
                             Translation.objects.bulk_create(
-                                new_failed
+                                new_failed,
+                                batch_size=500,
                             )
 
                         if existing_failed:
@@ -203,20 +226,32 @@ class TranslationManager:
                             Translation.objects.bulk_update(
                                 existing_failed,
                                 [
+                                    "source_text",
                                     "status",
                                     "error_message",
                                 ],
+                                batch_size=500,
                             )
 
                         continue
 
                     creates = []
+
                     updates = []
 
                     for obj, translated_text in zip(
                         objects,
                         translated,
                     ):
+
+                        source_text = (
+                            getattr(
+                                obj,
+                                field_name,
+                                "",
+                            )
+                            or ""
+                        ).strip()
 
                         key = (
                             obj.pk,
@@ -241,6 +276,8 @@ class TranslationManager:
 
                                     field_name=field_name,
 
+                                    source_text=source_text,
+
                                     translated_text=translated_text,
 
                                     status=Translation.STATUS_TRANSLATED,
@@ -254,6 +291,10 @@ class TranslationManager:
                             )
 
                         else:
+
+                            translation.source_text = (
+                                source_text
+                            )
 
                             translation.translated_text = (
                                 translated_text
@@ -283,6 +324,7 @@ class TranslationManager:
                         Translation.objects.bulk_update(
                             updates,
                             [
+                                "source_text",
                                 "translated_text",
                                 "status",
                                 "error_message",

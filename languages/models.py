@@ -92,6 +92,12 @@ class Translation(models.Model):
         max_length=100,
     )
 
+    # NEW
+    source_text = models.TextField(
+        blank=True,
+        help_text="Original text that produced this translation.",
+    )
+
     translated_text = models.TextField(
         blank=True,
     )
@@ -163,7 +169,27 @@ class Translation(models.Model):
                     "field_name",
                 ]
             ),
+            models.Index(
+                fields=[
+                    "content_type",
+                    "object_id",
+                    "language",
+                    "field_name",
+                ]
+            ),
         ]
+
+    def needs_retranslation(self, current_text):
+        """
+        Returns True if the source text has changed.
+        """
+
+        current_text = (current_text or "").strip()
+
+        return (
+            self.status != self.STATUS_TRANSLATED
+            or self.source_text != current_text
+        )
 
     def __str__(self):
         return (
