@@ -9,7 +9,13 @@ from .utils import translate_batch
 
 class TranslationManager:
     """
-    Universal translation engine for any configured model.
+    Universal translation engine.
+
+    Optimizations:
+    - Bulk create/update.
+    - Skip already translated records.
+    - Batch translation.
+    - Minimal database queries.
     """
 
     def __init__(self):
@@ -26,10 +32,6 @@ class TranslationManager:
         fields,
         force=False,
     ):
-        """
-        Translate a single model instance.
-        """
-
         self.translate_queryset(
             queryset=instance.__class__.objects.filter(
                 pk=instance.pk
@@ -44,18 +46,14 @@ class TranslationManager:
         queryset,
         fields,
         force=False,
-        chunk_size=200,
+        chunk_size=500,
     ):
-        """
-        Translate a queryset using batch translation.
-
-        - Processes records in chunks.
-        - Translates one field for many objects at once.
-        - Much faster than translating one object at a time.
-        """
 
         model = queryset.model
-        content_type = ContentType.objects.get_for_model(model)
+
+        content_type = ContentType.objects.get_for_model(
+            model
+        )
 
         total = queryset.count()
 
@@ -64,7 +62,7 @@ class TranslationManager:
 
         processed = 0
 
-        while True:
+        while processed < total:
 
             chunk = list(
                 queryset[
@@ -75,7 +73,32 @@ class TranslationManager:
             if not chunk:
                 break
 
+            object_ids = [
+                obj.pk
+                for obj in chunk
+            ]
+
+            now = timezone.now()
+
             for language in self.languages:
+
+                existing = Translation.objects.filter(
+                    content_type=content_type,
+                    language=language,
+                    object_id__in=object_ids,
+                    field_name__in=fields,
+                )
+
+                existing_map = {
+
+                    (
+                        t.object_id,
+                        t.field_name,
+                    ): t
+
+                    for t in existing
+
+                }
 
                 for field_name in fields:
 
@@ -93,6 +116,21 @@ class TranslationManager:
                         if not text:
                             continue
 
+                        key = (
+                            obj.pk,
+                            field_name,
+                        )
+
+                        if (
+                            not force
+                            and key in existing_map
+                            and existing_map[
+                                key
+                            ].status
+                            == Translation.STATUS_TRANSLATED
+                        ):
+                            continue
+
                         objects.append(obj)
                         texts.append(text)
 
@@ -101,87 +139,156 @@ class TranslationManager:
 
                     try:
 
-                        translated_texts = translate_batch(
+                        translated = translate_batch(
                             texts,
                             language,
                         )
 
                     except Exception as exc:
 
+                        failed = []
+
                         for obj in objects:
 
-                            translation, _ = (
-                                Translation.objects.get_or_create(
+                            key = (
+                                obj.pk,
+                                field_name,
+                            )
+
+                            translation = existing_map.get(
+                                key
+                            )
+
+                            if translation is None:
+
+                                translation = Translation(
                                     content_type=content_type,
                                     object_id=obj.pk,
                                     language=language,
                                     field_name=field_name,
-                                    defaults={
-                                        "status": Translation.STATUS_PENDING,
-                                    },
                                 )
-                            )
 
                             translation.status = (
                                 Translation.STATUS_FAILED
                             )
 
-                            translation.error_message = str(exc)
+                            translation.error_message = str(
+                                exc
+                            )
 
-                            translation.save(
-                                update_fields=[
+                            failed.append(
+                                translation
+                            )
+
+                        new_failed = [
+                            t
+                            for t in failed
+                            if t.pk is None
+                        ]
+
+                        existing_failed = [
+                            t
+                            for t in failed
+                            if t.pk
+                        ]
+
+                        if new_failed:
+
+                            Translation.objects.bulk_create(
+                                new_failed
+                            )
+
+                        if existing_failed:
+
+                            Translation.objects.bulk_update(
+                                existing_failed,
+                                [
                                     "status",
                                     "error_message",
-                                    "updated_at",
-                                ]
+                                ],
                             )
 
                         continue
 
+                    creates = []
+                    updates = []
+
                     for obj, translated_text in zip(
                         objects,
-                        translated_texts,
+                        translated,
                     ):
 
-                        translation, _ = (
-                            Translation.objects.get_or_create(
-                                content_type=content_type,
-                                object_id=obj.pk,
-                                language=language,
-                                field_name=field_name,
-                                defaults={
-                                    "status": Translation.STATUS_PENDING,
-                                },
+                        key = (
+                            obj.pk,
+                            field_name,
+                        )
+
+                        translation = existing_map.get(
+                            key
+                        )
+
+                        if translation is None:
+
+                            creates.append(
+
+                                Translation(
+
+                                    content_type=content_type,
+
+                                    object_id=obj.pk,
+
+                                    language=language,
+
+                                    field_name=field_name,
+
+                                    translated_text=translated_text,
+
+                                    status=Translation.STATUS_TRANSLATED,
+
+                                    translated_at=now,
+
+                                    error_message="",
+
+                                )
+
                             )
+
+                        else:
+
+                            translation.translated_text = (
+                                translated_text
+                            )
+
+                            translation.status = (
+                                Translation.STATUS_TRANSLATED
+                            )
+
+                            translation.error_message = ""
+
+                            translation.translated_at = now
+
+                            updates.append(
+                                translation
+                            )
+
+                    if creates:
+
+                        Translation.objects.bulk_create(
+                            creates,
+                            batch_size=500,
                         )
 
-                        if (
-                            not force
-                            and translation.status
-                            == Translation.STATUS_TRANSLATED
-                        ):
-                            continue
+                    if updates:
 
-                        translation.translated_text = translated_text
-
-                        translation.status = (
-                            Translation.STATUS_TRANSLATED
-                        )
-
-                        translation.error_message = ""
-
-                        translation.translated_at = (
-                            timezone.now()
-                        )
-
-                        translation.save(
-                            update_fields=[
+                        Translation.objects.bulk_update(
+                            updates,
+                            [
                                 "translated_text",
                                 "status",
                                 "error_message",
                                 "translated_at",
-                                "updated_at",
-                            ]
+                            ],
+                            batch_size=500,
                         )
 
             processed += len(chunk)

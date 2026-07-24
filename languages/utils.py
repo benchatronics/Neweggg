@@ -8,22 +8,28 @@ def translate_text(
     text,
     language,
 ):
+    """
+    Translate a single string.
+    """
 
     if not text:
         return ""
 
-    if language.code == "en":
-        return text
+    text = str(text).strip()
 
-    if not language.model_name:
+    if not text:
+        return ""
+
+    if (
+        language is None
+        or language.code == "en"
+        or not language.model_name
+    ):
         return text
 
     return translator.translate(
-
         text,
-
         language.model_name,
-
     )
 
 
@@ -31,20 +37,30 @@ def translate_batch(
     texts,
     language,
 ):
+    """
+    Translate multiple strings.
+    """
 
     if not texts:
         return []
 
-    if language.code == "en":
-        return texts
+    cleaned = [
+        str(text).strip()
+        if text else ""
+        for text in texts
+    ]
 
-    if not language.model_name:
-        return texts
+    if (
+        language is None
+        or language.code == "en"
+        or not language.model_name
+    ):
+        return cleaned
+
+    if not any(cleaned):
+        return cleaned
 
     return translator.translate_batch(
-
-        texts,
-
+        cleaned,
         language.model_name,
-
     )
