@@ -26,6 +26,14 @@ LANGUAGE_CONFIG = {
         "country_code": "it",
     },
 
+
+    "th": {
+        "name": "Thai",
+        "country_code": "th",
+    },
+
+
+
     "pt": {
         "name": "Portuguese",
         "country_code": "pt",

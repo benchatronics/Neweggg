@@ -76,6 +76,7 @@ INSTALLED_APPS = [
     "captcha",
     "django_user_agents",
     "translator",
+    "parler",
 
     # Local Apps
     "homepage",
@@ -93,6 +94,44 @@ INSTALLED_APPS = [
     "channels",
     "languages",
 ]
+
+
+
+PARLER_DEFAULT_LANGUAGE_CODE = "en"
+
+PARLER_ENABLE_CACHING = True
+
+PARLER_LANGUAGES = {
+
+    None: (
+
+        {"code": "en"},
+
+        {"code": "fr"},
+
+        {"code": "de"},
+
+        {"code": "es"},
+
+        {"code": "pt"},
+
+        {"code": "it"},
+
+        {"code": "th"},
+
+        {"code": "ar"},
+
+    ),
+
+    "default": {
+
+        "fallbacks": ["en"],
+
+        "hide_untranslated": False,
+
+    },
+
+}
 
 
 # =========================================================
@@ -341,6 +380,21 @@ if not DEBUG:
 
     X_FRAME_OPTIONS = "DENY"
 
+
+"""
+LANGUAGES = [
+
+    ("en", "English"),
+    ("fr", "French"),
+    ("de", "German"),
+    ("es", "Spanish"),
+    ("pt", "Portuguese"),
+    ("it", "Italian"),
+    ("th", "Thai"),
+    ("ar", "Arabic"),
+
+]
+"""
 
 # =========================================================
 # DEFAULT PRIMARY KEY FIELD

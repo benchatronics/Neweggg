@@ -133,12 +133,29 @@ class Store(models.Model):
 # =========================================================
 # WAREHOUSE CATEGORY
 # =========================================================
+from parler.models import (
+    TranslatableModel,
+    TranslatedFields,
+)
+from parler.utils.context import switch_language
 
-class WarehouseCategory(models.Model):
 
-    name = models.CharField(
-        max_length=100,
-        unique=True
+from django.utils.text import slugify
+from parler.models import (
+    TranslatableModel,
+    TranslatedFields,
+)
+from parler.utils.context import switch_language
+
+
+class WarehouseCategory(TranslatableModel):
+
+    translations = TranslatedFields(
+
+        name=models.CharField(
+            max_length=100,
+        ),
+
     )
 
     slug = models.SlugField(
@@ -147,7 +164,7 @@ class WarehouseCategory(models.Model):
 
         unique=True,
 
-        blank=True
+        blank=True,
 
     )
 
@@ -157,7 +174,7 @@ class WarehouseCategory(models.Model):
 
         blank=True,
 
-        null=True
+        null=True,
 
     )
 
@@ -171,32 +188,49 @@ class WarehouseCategory(models.Model):
 
     class Meta:
 
-        verbose_name_plural = (
-            "Warehouse Categories"
-        )
-
-        ordering = ["name"]
+        verbose_name_plural = "Warehouse Categories"
 
     def save(self, *args, **kwargs):
 
+        # Automatically generate slug from the English name
         if not self.slug:
 
-            self.slug = slugify(
-                self.name
-            )
+            with switch_language(self, "en"):
+
+                if self.name:
+
+                    self.slug = slugify(self.name)
 
         super().save(*args, **kwargs)
 
     def __str__(self):
 
-        return self.name
+        return (
+            self.safe_translation_getter(
+                "name",
+                any_language=True,
+            )
+            or "Unnamed Category"
+        )
 
 
 # =========================================================
 # WAREHOUSE PRODUCT
 # =========================================================
 
-class WarehouseProduct(models.Model):
+class WarehouseProduct(TranslatableModel):
+
+    translations = TranslatedFields(
+
+        name=models.CharField(
+            max_length=150,
+        ),
+
+        description=models.TextField(
+            blank=True,
+        ),
+
+    )
 
     category = models.ForeignKey(
 
@@ -212,22 +246,14 @@ class WarehouseProduct(models.Model):
 
     )
 
-    name = models.CharField(
-        max_length=150
-    )
-
     slug = models.SlugField(
 
         max_length=180,
 
         unique=True,
 
-        blank=True
+        blank=True,
 
-    )
-
-    description = models.TextField(
-        blank=True
     )
 
     image = models.ImageField(
@@ -236,14 +262,17 @@ class WarehouseProduct(models.Model):
 
         blank=True,
 
-        null=True
+        null=True,
 
     )
 
     image_url = models.URLField(
-    blank=True,
-    default="",
-    max_length=1000,
+
+        blank=True,
+
+        default="",
+
+        max_length=1000,
 
     )
 
@@ -255,7 +284,7 @@ class WarehouseProduct(models.Model):
 
         max_digits=12,
 
-        decimal_places=2
+        decimal_places=2,
 
     )
 
@@ -270,10 +299,15 @@ class WarehouseProduct(models.Model):
         blank=True,
 
     )
+
     estimated_profit = models.DecimalField(
+
         max_digits=12,
+
         decimal_places=2,
-        default=Decimal("0.00")
+
+        default=Decimal("0.00"),
+
     )
 
     estimated_shipping_fee = models.DecimalField(
@@ -282,7 +316,7 @@ class WarehouseProduct(models.Model):
 
         decimal_places=2,
 
-        default=Decimal("0.00")
+        default=Decimal("0.00"),
 
     )
 
@@ -292,7 +326,7 @@ class WarehouseProduct(models.Model):
 
         decimal_places=2,
 
-        default=Decimal("0.00")
+        default=Decimal("0.00"),
 
     )
 
@@ -306,7 +340,7 @@ class WarehouseProduct(models.Model):
 
         decimal_places=1,
 
-        default=0.0
+        default=0.0,
 
     )
 
@@ -390,13 +424,19 @@ class WarehouseProduct(models.Model):
 
         ]
 
+    # =====================================================
+    # HELPERS
+    # =====================================================
 
     @property
     def display_image(self):
+
         if self.image:
             return self.image.url
+
         if self.image_url:
             return self.image_url
+
         return None
 
     @property
@@ -406,45 +446,62 @@ class WarehouseProduct(models.Model):
 
     @property
     def remaining_stock(self):
-        remaining = (
-            self.warehouse_stock
-            - self.order_count
-        )
+
+        remaining = self.warehouse_stock - self.order_count
 
         return max(remaining, 0)
 
-    """
+    # =====================================================
+    # SAVE
+    # =====================================================
+
     def save(self, *args, **kwargs):
 
         if not self.slug:
 
-            self.slug = slugify(
-                self.name
+            english_name = self.safe_translation_getter(
+                "name",
+                language_code="en",
             )
 
+            if english_name:
+
+                base_slug = slugify(english_name)
+
+                slug = base_slug
+
+                counter = 1
+
+                while WarehouseProduct.objects.exclude(
+                    pk=self.pk
+                ).filter(
+                    slug=slug
+                ).exists():
+
+                    slug = f"{base_slug}-{counter}"
+
+                    counter += 1
+
+                self.slug = slug
+
         super().save(*args, **kwargs)
 
-    """
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            base_slug = slugify(self.name)
-            slug = base_slug
-            counter = 1
-
-            while WarehouseProduct.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-                slug = f"{base_slug}-{counter}"
-                counter += 1
-
-            self.slug = slug
-
-        super().save(*args, **kwargs)
-
-
+    # =====================================================
+    # STRING
+    # =====================================================
 
     def __str__(self):
 
-        return self.name
+        return (
+
+            self.safe_translation_getter(
+                "name",
+                any_language=True,
+            )
+
+            or "Unnamed Product"
+
+        )
 
 
 # =========================================================

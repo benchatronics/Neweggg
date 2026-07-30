@@ -1,4 +1,10 @@
-from django.contrib import admin
+
+from parler.admin import TranslatableAdmin
+from .forms import WarehouseProductAdminForm, WarehouseCategoryAdminForm
+from django.contrib import admin, messages
+from django.core.exceptions import ValidationError
+
+
 
 from .warehouse_store_model import (
     Store,
@@ -6,6 +12,35 @@ from .warehouse_store_model import (
     WarehouseProduct,
     StoreProduct,
 )
+
+
+
+@admin.register(WarehouseCategory)
+class WarehouseCategoryAdmin(TranslatableAdmin):
+
+    form = WarehouseCategoryAdminForm
+
+    readonly_fields = (
+        "slug",
+    )
+
+    list_display = (
+        "name",
+        "slug",
+        "is_active",
+    )
+
+    list_filter = (
+        "is_active",
+    )
+
+    search_fields = (
+        "translations__name",
+    )
+
+    ordering = (
+        "translations__name",
+    )
 
 
 @admin.register(Store)
@@ -87,33 +122,11 @@ class StoreAdmin(admin.ModelAdmin):
     )
 
 
-@admin.register(WarehouseCategory)
-class WarehouseCategoryAdmin(admin.ModelAdmin):
-    list_display = (
-        "name",
-        "slug",
-        "is_active",
-    )
-
-    list_filter = (
-        "is_active",
-    )
-
-    search_fields = (
-        "name",
-    )
-
-    prepopulated_fields = {
-        "slug": ("name",)
-    }
-
-    ordering = (
-        "name",
-    )
-
-
 @admin.register(WarehouseProduct)
-class WarehouseProductAdmin(admin.ModelAdmin):
+class WarehouseProductAdmin(TranslatableAdmin):
+
+    form = WarehouseProductAdminForm
+
     list_display = (
         "name",
         "category",
@@ -132,19 +145,16 @@ class WarehouseProductAdmin(admin.ModelAdmin):
     )
 
     search_fields = (
-        "name",
-        "category__name",
+        "translations__name",
+        "category__translations__name",
     )
 
     readonly_fields = (
+        "slug",
         "import_count",
         "created_at",
         "updated_at",
     )
-
-    prepopulated_fields = {
-        "slug": ("name",)
-    }
 
     ordering = (
         "-created_at",
@@ -169,7 +179,7 @@ class WarehouseProductAdmin(admin.ModelAdmin):
             {
                 "fields": (
                     "price",
-                     "estimated_profit",
+                    "estimated_profit",
                     "old_price",
                     "rating",
                     "rating_count",
@@ -205,6 +215,8 @@ class WarehouseProductAdmin(admin.ModelAdmin):
             },
         ),
     )
+
+
 
 
 @admin.register(StoreProduct)
